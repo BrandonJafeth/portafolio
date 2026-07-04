@@ -335,5 +335,44 @@
         "url": "https://www.typescriptlang.org/"
       }
     ]
+  },
+  {
+    "id": 14,
+    "title": "Chagui Photography",
+    "description": "Full-stack solution for a photographer: public site built with Astro 5 (SSR on Cloudflare Workers) featuring Ken Burns hero, touch-swipe lightbox, editorial carousel, drag-scroll testimonials, and Cloudinary on-the-fly transforms; plus a Next.js 16 / React 19 admin panel with Supabase, drag & drop reordering, client-side image compression, and custom session middleware.",
+    "image": "https://res.cloudinary.com/dkwvaxxdw/image/upload/v1783141711/501shots_so_ou2tgn.jpg",
+    "hoverImage": "https://res.cloudinary.com/dkwvaxxdw/image/upload/v1783141710/488shots_so_ggfj9v.jpg",
+    "link": "https://photographicchagui.com/",
+    "repo": "",
+    "tags": [
+      {
+        "name": "Astro",
+        "url": "https://astro.build/"
+      },
+      {
+        "name": "Next.js",
+        "url": "https://nextjs.org"
+      },
+      {
+        "name": "React",
+        "url": "https://react.dev"
+      },
+      {
+        "name": "Supabase",
+        "url": "https://supabase.com/"
+      },
+      {
+        "name": "TanStack Query",
+        "url": "https://tanstack.com/query"
+      },
+      {
+        "name": "Tailwind CSS",
+        "url": "https://tailwindcss.com/"
+      },
+      {
+        "name": "TypeScript",
+        "url": "https://www.typescriptlang.org/"
+      }
+    ]
   }
 ]

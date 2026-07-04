@@ -88,6 +88,10 @@
     "project13": {
       "title": "Librería F. Chagui",
       "description": "Solución full-stack para librería local en San José, Hatillo. Sitio web público en Astro para visibilidad en línea, y panel CRM en Next.js para gestionar categorías, productos, reseñas y usuarios — respaldado por Supabase."
+    },
+    "project14": {
+      "title": "Chagui Photography",
+      "description": "Solución full-stack para un fotógrafo: sitio público en Astro 5 con SSR sobre Cloudflare Workers, hero con Ken Burns, lightbox táctil, carrusel editorial, testimonios con drag-scroll e imágenes vía Cloudinary; más un panel administrativo en Next.js 16 / React 19 con Supabase, reorder por drag & drop, compresión de imágenes en cliente y middleware de sesión propio."
     }
   },
   "contact": {
