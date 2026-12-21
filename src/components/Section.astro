@@ -1,0 +1,24 @@
+---
+/** Sección con índice mono ("02 — Servicios") en la columna estrecha y contenido en la ancha. */
+interface Props {
+  number?: string;
+  /** Se omite cuando sería igual al H2 */
+  index?: string;
+  id?: string;
+  light?: boolean;
+  class?: string;
+}
+const { number, index, id, light = false, class: className } = Astro.props;
+---
+
+<section id={id} class:list={[light && 'on-light bg-surface-light text-background', className]}>
+  <div class="wrap reveal grid gap-x-6 gap-y-6 py-20 md:grid-cols-12 md:py-28">
+    <p class:list={['technical-label md:col-span-3 md:pt-4', light && 'text-muted-ink!']}>
+      {[number && `${number} —`, index].filter(Boolean).join(' ')}
+    </p>
+    <div class="md:col-span-9">
+      <slot />
+    </div>
+    <slot name="wide" />
+  </div>
+</section>

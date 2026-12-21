@@ -1,0 +1,57 @@
+// @ts-check
+import { defineConfig, envField } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+import vercel from '@astrojs/vercel';
+import tailwindcss from '@tailwindcss/vite';
+import { alternatesFor } from './src/i18n/routes.ts';
+
+const site = 'https://www.brandoncarrillo.dev';
+
+export default defineConfig({
+  site,
+  output: 'static',
+  adapter: vercel(),
+  trailingSlash: 'never',
+  // En Vercel, Astro arma la URL del request sin el dominio real y su chequeo de origen bloquearía el
+  // formulario sin JavaScript. /api/contact compara Origin con Host por su cuenta.
+  security: { checkOrigin: false },
+  build: { inlineStylesheets: 'always' },
+  i18n: {
+    locales: ['es', 'en'],
+    defaultLocale: 'es',
+    routing: { prefixDefaultLocale: false },
+  },
+  redirects: {
+    // Rutas del sitio anterior
+    '/about': { status: 301, destination: '/experiencia' },
+    '/work': { status: 301, destination: '/proyectos' },
+    '/resume': { status: 301, destination: '/experiencia' },
+    '/BrandonCarrillo_Cv.pdf': { status: 301, destination: '/cv/brandon-carrillo-cv-es.pdf' },
+  },
+  env: {
+    schema: {
+      RESEND_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+      RESEND_FROM: envField.string({ context: 'server', access: 'secret', optional: true }),
+      TURNSTILE_SECRET_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+      PUBLIC_TURNSTILE_SITE_KEY: envField.string({ context: 'client', access: 'public', optional: true }),
+    },
+  },
+  integrations: [
+    sitemap({
+      filter: (page) => !/\/(404|gracias|thanks)\/?$/.test(page),
+      serialize(item) {
+        const path = new URL(item.url).pathname;
+        const alt = alternatesFor(path);
+        if (alt) {
+          item.links = [
+            { lang: 'es-CR', url: site + alt.es },
+            { lang: 'en', url: site + alt.en },
+            { lang: 'x-default', url: site + alt.es },
+          ];
+        }
+        return item;
+      },
+    }),
+  ],
+  vite: { plugins: [tailwindcss()] },
+});

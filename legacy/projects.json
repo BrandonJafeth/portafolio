@@ -26,7 +26,6 @@
       }
     ]
   },
-
   {
     "id": 2,
     "title": "Course Manage",
@@ -44,7 +43,8 @@
         "name": "Node.js",
         "url": "https://nodejs.org/en"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "id": 3,
@@ -75,7 +75,8 @@
         "name": "Tailwind CSS",
         "url": "https://tailwindcss.com/"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "id": 4,
@@ -106,7 +107,8 @@
         "name": "Tailwind CSS",
         "url": "https://tailwindcss.com/"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "id": 5,
@@ -128,7 +130,8 @@
         "name": "Oracle APEX",
         "url": "https://apex.oracle.com/"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "id": 6,
@@ -231,8 +234,7 @@
         "url": "https://www.typescriptlang.org/"
       }
     ]
-  }
-  ,
+  },
   {
     "id": 10,
     "title": "Jireh Adventure",
@@ -242,7 +244,7 @@
     "link": "https://jirehadventure.com/",
     "repo": "",
     "tags": [
- {
+      {
         "name": "Astro",
         "url": "https://astro.build/"
       },
@@ -254,9 +256,9 @@
         "name": "TypeScript",
         "url": "https://www.typescriptlang.org/"
       }
-    ]
-  }
-  ,
+    ],
+    "hidden": true
+  },
   {
     "id": 11,
     "title": "One Out Solutions",
@@ -266,7 +268,7 @@
     "link": "https://solutions.oneoutcr.net/",
     "repo": "",
     "tags": [
-    {
+      {
         "name": "Astro",
         "url": "https://astro.build/"
       },
@@ -278,9 +280,9 @@
         "name": "TypeScript",
         "url": "https://www.typescriptlang.org/"
       }
-    ]
-  }
-  ,
+    ],
+    "hidden": true
+  },
   {
     "id": 12,
     "title": "One Out Creative",
@@ -302,9 +304,9 @@
         "name": "TypeScript",
         "url": "https://www.typescriptlang.org/"
       }
-    ]
-  }
-  ,
+    ],
+    "hidden": true
+  },
   {
     "id": 13,
     "title": "Librería F. Chagui",

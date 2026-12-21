@@ -1,0 +1,106 @@
+---
+import { PUBLIC_TURNSTILE_SITE_KEY } from 'astro:env/client';
+import { site } from '@/data/site';
+import { t, type Lang } from '@/i18n';
+import { reasons } from '@/lib/contact';
+
+/** Funciona sin JS (POST normal). Con JS, envía por fetch y muestra el estado aquí mismo. */
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { form } = t(lang).contact;
+const label = 'mb-2 block font-semibold';
+const error = 'mt-2 text-sm text-error';
+---
+
+<form action="/api/contact" method="post" class="grid gap-6" data-contact-form data-turnstile={PUBLIC_TURNSTILE_SITE_KEY} data-lang={lang}>
+  {
+    /* Avisos de la versión sin JS: el servidor redirige a /contacto#error-… y :target los muestra */
+    (['form', 'captcha', 'send'] as const).map((key) => (
+      <p id={`error-${key}`} class="hidden border border-error p-4 target:block" role="alert">
+        {form.errors[key]}
+        {key === 'send' && (
+          <a class="link" href={`mailto:${site.email}`}>
+            {site.email}
+          </a>
+        )}
+      </p>
+    ))
+  }
+  <input type="hidden" name="lang" value={lang} />
+  <div class="absolute -left-[9999px]" aria-hidden="true">
+    <label>{form.honeypot}<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <div class="grid gap-6 sm:grid-cols-2">
+    <div>
+      <label class={label} for="name">{form.name}</label>
+      <input class="field" id="name" name="name" autocomplete="name" required minlength="2" maxlength="50" aria-describedby="name-error" />
+      <p class={error} id="name-error" data-error="name" hidden>{form.errors.name}</p>
+    </div>
+    <div>
+      <label class={label} for="email">{form.email}</label>
+      <input class="field" id="email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="email-error" />
+      <p class={error} id="email-error" data-error="email" hidden>{form.errors.email}</p>
+    </div>
+  </div>
+  <fieldset aria-describedby="reason-error">
+    <legend class={label}>{form.reason}</legend>
+    <div class="flex flex-wrap gap-x-6">
+      {
+        reasons.map((reason) => (
+          <label class="flex min-h-11 cursor-pointer items-center gap-2.5">
+            <input
+              type="radio"
+              name="reason"
+              value={reason}
+              checked={reason === (lang === 'es' ? 'project' : 'job')}
+              required
+              class="size-4 accent-primary"
+            />
+            {form.reasons[reason]}
+          </label>
+        ))
+      }
+    </div>
+    <p class={error} id="reason-error" data-error="reason" hidden>{form.errors.reason}</p>
+  </fieldset>
+  <div>
+    <label class={label} for="message">{form.message}</label>
+    <textarea
+      class="field min-h-40 resize-y"
+      id="message"
+      name="message"
+      rows="6"
+      required
+      minlength="10"
+      maxlength="1000"
+      aria-describedby="message-hint message-error"></textarea>
+    <p class="mt-2 text-sm text-muted" id="message-hint">{form.messageHint}</p>
+    <p class={error} id="message-error" data-error="message" hidden>{form.errors.message}</p>
+  </div>
+  {PUBLIC_TURNSTILE_SITE_KEY && <div data-turnstile-box class="empty:hidden" />}
+  <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+    <button class="btn btn-primary" data-submit data-sending={form.sending}>{form.send}</button>
+    <p role="status" data-status data-success={form.success} class="text-primary"></p>
+  </div>
+  {
+    (['form', 'captcha', 'send'] as const).map((key) => (
+      <p class="border border-error p-4" role="alert" data-form-error={key} hidden>
+        {form.errors[key]}
+        {key === 'send' && (
+          <a class="link" href={`mailto:${site.email}`}>
+            {site.email}
+          </a>
+        )}
+      </p>
+    ))
+  }
+</form>
+
+<script>
+  import { setupContactForm } from '@/lib/contact-form';
+
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) setupContactForm(form);
+</script>

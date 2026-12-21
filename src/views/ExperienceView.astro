@@ -1,0 +1,134 @@
+---
+import Icon from '@/components/Icon.astro';
+import Todo from '@/components/Todo.astro';
+import { site } from '@/data/site';
+import { getPath, otherLang, t, type Lang } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { joinDots } from '@/lib/projects';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { experience: text, common } = t(lang);
+const cvs = [lang, otherLang(lang)].flatMap((l) => (site.cv[l] ? [{ href: site.cv[l], label: common.downloadCv[l] }] : []));
+const row = 'reveal grid gap-x-6 gap-y-6 border-t border-border py-12 md:grid-cols-12 md:py-16';
+const heading = 'text-[24px] tracking-[-0.03em] md:col-span-3 md:text-[28px]';
+const item = 'grid gap-x-6 gap-y-1 border-t border-border py-5 first:border-t-0 first:pt-0 last:pb-0 md:grid-cols-9';
+---
+
+<BaseLayout lang={lang} title={text.seo.title} description={text.seo.description}>
+  <div class="wrap pt-14 pb-16 md:pt-20 md:pb-20">
+    <h1>{text.h1}</h1>
+    <p class="mt-6 max-w-[62ch] text-lg text-muted md:text-xl md:leading-[1.6]">{text.text}</p>
+    <Todo lang={lang} items={text.lookingTodo} />
+    <div class="mt-9 flex flex-wrap items-center gap-3">
+      {
+        cvs.map(({ href, label }, i) => (
+          <a class:list={['btn', i === 0 ? 'btn-primary' : 'btn-secondary']} href={href} download>
+            {label}
+            <Icon name="download" />
+          </a>
+        ))
+      }
+      {
+        [
+          ['GitHub', site.links.github],
+          ['LinkedIn', site.links.linkedin],
+        ].map(([label, href]) => (
+          <a class="btn btn-secondary" href={href} target="_blank" rel="noopener">
+            {label}
+            <Icon name="external" size={16} />
+            <span class="sr-only">{common.newTab}</span>
+          </a>
+        ))
+      }
+    </div>
+    <Todo lang={lang} items={site.cv.en ? [] : ['CV actualizado en español e inglés (public/cv/)']} />
+  </div>
+
+  <div class="wrap pb-20 md:pb-28">
+    <section class={row}>
+      <h2 class={heading}>{text.timelineTitle}</h2>
+      <ol class="md:col-span-9">
+        {
+          text.timeline.map(({ date, role, place, text: detail }) => (
+            <li class="grid gap-x-6 gap-y-2 border-t border-border py-8 first:border-t-0 first:pt-0 last:pb-0 md:grid-cols-9">
+              <p class="technical-label md:col-span-2 md:pt-1.5">{date}</p>
+              <div class="md:col-span-7">
+                <h3>{role}</h3>
+                <p class="mt-1">{place}</p>
+                {detail && <p class="mt-3 max-w-[60ch] text-muted">{detail}</p>}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class={row}>
+      <h2 class={heading}>{text.stackTitle}</h2>
+      <dl class="font-mono text-sm md:col-span-9">
+        {
+          text.stack.map(([group, tools]) => (
+            <div class={item}>
+              <dt class="text-muted md:col-span-2">{group}</dt>
+              <dd class="leading-[1.8] md:col-span-7">{joinDots(tools.split(' · '))}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section class={row}>
+      <h2 class={heading}>{text.educationTitle}</h2>
+      <ul class="md:col-span-9">
+        {
+          text.education.map(([degree, school, date]) => (
+            <li class={item}>
+              <p class="technical-label md:col-span-2 md:pt-1">{date}</p>
+              <p class="md:col-span-7">
+                <span class="font-semibold">{degree}</span> <span class="text-muted">· {school}</span>
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class={row}>
+      <h2 class={heading}>{text.certsTitle}</h2>
+      <ul class="md:col-span-9">
+        {text.certs.map((cert) => <li class="border-t border-border py-4 first:border-t-0 first:pt-0 last:pb-0">{cert}</li>)}
+      </ul>
+    </section>
+
+    <section class={row}>
+      <h2 class={heading}>{text.languagesTitle}</h2>
+      <div class="md:col-span-9">
+        <p>{text.languages}</p>
+        <Todo lang={lang} items={text.languagesTodo} />
+      </div>
+    </section>
+
+    {
+      site.dataPortfolio.live && (
+        <section class={row}>
+          <h2 class={heading}>{text.otherTitle}</h2>
+          <a class="link-arrow md:col-span-9" href={site.dataPortfolio.url} target="_blank" rel="noopener">
+            {text.other}
+            <Icon name="external" size={16} />
+            <span class="sr-only">{common.newTab}</span>
+          </a>
+        </section>
+      )
+    }
+
+    <div class="border-t border-border pt-6">
+      <a class="link-arrow text-lg" href={getPath('projects', lang)}>
+        {text.projectsLink}
+        <Icon name="arrow" class="arrow" />
+      </a>
+    </div>
+  </div>
+</BaseLayout>

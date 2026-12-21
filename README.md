@@ -1,32 +1,42 @@
-# Portafolio Personal
+# brandoncarrillo.dev
 
-¡Bienvenido a mi portafolio! 🚀
+Portafolio de Brandon Carrillo: sitios web y sistemas a la medida para negocios en Costa Rica.
+Astro 5, Tailwind CSS v4 y TypeScript. Sitio estático en español (`/`) e inglés (`/en`), sin frameworks en el cliente; lo único que corre en servidor es `/api/contact`.
 
-Este es un proyecto en el que expreso quién soy, como estudiante de Ingeniería en Sistemas, y donde muestro mis proyectos, habilidades y un poco más sobre mí.
+## Comandos
 
-## Tecnologías Utilizadas
+```bash
+npm install
+npm run dev      # desarrollo; aquí se ven los datos pendientes ("Pendiente: …")
+npm run check    # tipos
+npm test         # enlaces de WhatsApp, longitudes de SEO, portadas, pares ES/EN y formulario
+npm run build    # genera .vercel/output
+```
 
-Este portafolio ha sido desarrollado utilizando las siguientes tecnologías y herramientas:
+## Dónde se cambia cada cosa
 
-- [React](https://reactjs.org/)
-- [Next.js](https://nextjs.org/)
-- [Framer Motion](https://www.framer.com/motion/)
-- [TypeScript](https://www.typescriptlang.org/)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [Zod](https://zod.dev/)
-- [React Query](https://tanstack.com/query/latest)
+| Qué | Dónde |
+| --- | --- |
+| Contacto, redes, disponibilidad, CV, mensajes de WhatsApp | `src/data/site.ts` |
+| Textos de la interfaz | `src/i18n/es.ts` y `src/i18n/en.ts` |
+| Casos de estudio | `src/content/projects/{es,en}/<slug>.md` |
+| Capturas | `src/assets/projects/<slug>/` |
+| Reseñas | `src/data/reviews.json` (texto tal cual está en Google) |
+| Colores y tipografía | `src/styles/global.css` |
+| Rutas en cada idioma | `src/i18n/routes.ts` |
 
-## Funcionalidades
+Para agregar un proyecto: crear el `.md` en los dos idiomas con el mismo nombre de archivo y poner la portada (16:10) en `src/assets/projects/<slug>/cover.webp`. `hidden: true` lo saca del sitio sin borrarlo.
 
-- 💼 **Proyectos**: Una sección donde presento mis proyectos destacados.
-- 👨‍💻 **Sobre mí**: Información sobre mi experiencia, estudios y habilidades.
-- 🎨 **Animaciones**: Interacciones dinámicas y animaciones fluidas gracias a Framer Motion.
-- 🌐 **Responsive**: Diseño adaptable para desktops, tablets y dispositivos móviles.
+## Variables de entorno
 
-## Instalación
+Ver `.env.example`. Se configuran en Vercel:
 
-Si deseas ejecutar este proyecto localmente, sigue estos pasos:
+- `RESEND_API_KEY`: envío de correos. Sin ella el formulario muestra un error y ofrece el correo directo.
+- `RESEND_FROM`: remitente, de un dominio verificado en Resend.
+- `PUBLIC_TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY`: antispam de Cloudflare. La pública se incluye al compilar: después de cambiarla hay que volver a desplegar.
 
-1. Clona este repositorio:
-   ```bash
-   git clone https://github.com/BrandonJafeth/portafolio.git
+El correo de confirmación solo se envía cuando Turnstile verificó a la persona.
+
+## Contenido del sitio anterior
+
+`legacy/` guarda los datos, traducciones y plantillas de correo de la versión en Next.js. No se usa en el sitio.

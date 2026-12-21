@@ -1,0 +1,23 @@
+---
+import { t, type Lang } from '@/i18n';
+
+/** Pendientes de Brandon: visibles solo con `npm run dev`, nunca en el build. */
+interface Props {
+  lang: Lang;
+  items: string | string[];
+}
+const { lang, items } = Astro.props;
+const list = [items].flat();
+---
+
+{
+  import.meta.env.DEV && list.length > 0 && (
+    <ul class="mt-4 list-none border border-dashed border-border-interactive p-3 font-mono text-xs text-error">
+      {list.map((item) => (
+        <li>
+          {t(lang).common.todo}: {item}
+        </li>
+      ))}
+    </ul>
+  )
+}

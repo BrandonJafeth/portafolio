@@ -1,0 +1,62 @@
+---
+import ContactForm from '@/components/ContactForm.astro';
+import CopyEmail from '@/components/CopyEmail.astro';
+import Icon from '@/components/Icon.astro';
+import { site, waLink } from '@/data/site';
+import { t, type Lang } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { contact, common } = t(lang);
+const handle = (url: string) => new URL(url).pathname.split('/').filter(Boolean).at(-1);
+const links = [
+  { label: contact.rows.whatsapp, text: site.whatsapp.display, href: waLink('home', lang) },
+  { label: 'LinkedIn', text: handle(site.links.linkedin), href: site.links.linkedin },
+  { label: 'GitHub', text: handle(site.links.github), href: site.links.github },
+];
+const cell = 'grid grid-cols-[5.25rem_1fr] items-center max-sm:text-[15px] sm:grid-cols-[6.5rem_1fr] border-t border-border py-1.5';
+---
+
+<BaseLayout lang={lang} title={contact.seo.title} description={contact.seo.description}>
+  <div class="wrap pt-14 pb-20 md:pt-20 md:pb-28">
+    <h1>{contact.h1}</h1>
+    <p class="mt-6 max-w-[52ch] text-lg text-muted md:text-xl md:leading-[1.6]">{contact.text}</p>
+    <div class="mt-12 grid gap-x-6 gap-y-16 md:mt-16 lg:grid-cols-12">
+      <dl class="flex flex-col self-start border-b border-border lg:col-span-5">
+        <div class:list={[cell, lang === 'es' && 'order-1']}>
+          <dt class="technical-label">{contact.rows.email}</dt>
+          <dd><CopyEmail lang={lang} /></dd>
+        </div>
+        {
+          links.map(({ label, text, href }, i) => (
+            <div class:list={[cell, i > 0 && 'order-2']}>
+              <dt class="technical-label">{label}</dt>
+              <dd>
+                <a class="inline-flex min-h-11 items-center gap-1.5 underline-offset-4 hover:underline" href={href} target="_blank" rel="noopener">
+                  {text}
+                  <Icon name="external" size={14} />
+                  <span class="sr-only">{common.newTab}</span>
+                </a>
+              </dd>
+            </div>
+          ))
+        }
+        <div class:list={[cell, 'order-3']}>
+          <dt class="technical-label">{contact.rows.location}</dt>
+          <dd class="py-2">{contact.location}</dd>
+        </div>
+        <div class:list={[cell, 'order-3']}>
+          <dt class="technical-label">{contact.rows.time}</dt>
+          <dd class="py-2 font-mono text-sm leading-7"><span data-clock class="tabular-nums"></span> GMT-6</dd>
+        </div>
+      </dl>
+      <section class="lg:col-span-6 lg:col-start-7" aria-labelledby="form-title">
+        <h2 id="form-title" class="mb-8 text-[24px] tracking-[-0.03em] md:text-[28px]">{contact.form.title}</h2>
+        <ContactForm lang={lang} />
+      </section>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,237 @@
+---
+import { getImage, Image } from 'astro:assets';
+import portrait from '@/assets/brandon-carrillo.webp';
+import ContactCta from '@/components/ContactCta.astro';
+import Icon from '@/components/Icon.astro';
+import ReviewList from '@/components/ReviewList.astro';
+import Section from '@/components/Section.astro';
+import Shot from '@/components/Shot.astro';
+import Todo from '@/components/Todo.astro';
+import { cvFor, site, waLink } from '@/data/site';
+import { getPath, getProjectPath, t, type Lang } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getProjects, joinDots } from '@/lib/projects';
+import { homeSchema } from '@/lib/schema';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { home, common } = t(lang);
+const { facts, work, services, about } = home;
+const cv = cvFor(lang);
+const [lead, ...rest] = (await getProjects(lang)).filter((p) => p.data.featured);
+const schemaImage = await getImage({ src: portrait, format: 'jpg', width: 900 });
+
+const paths = [
+  {
+    ...home.paths.business,
+    href: getPath('services', lang),
+    alt: { href: waLink('home', lang), label: home.paths.business.alt, external: true },
+  },
+  {
+    ...home.paths.hiring,
+    href: getPath('experience', lang),
+    alt: cv && { href: cv.href, label: common.downloadCv[cv.lang], external: false },
+  },
+];
+// En inglés llega sobre todo quien contrata: ese camino va primero
+if (lang === 'en') paths.reverse();
+
+const factRows = [
+  { label: facts.base, value: facts.baseValue },
+  { label: facts.stack, value: joinDots(facts.stackValue.split(' · ')) },
+  {
+    label: facts.reviews,
+    value: facts.reviewsValue(site.google.rating[lang], site.google.count),
+    href: site.links.googleProfile,
+  },
+  { label: facts.languages, value: facts.languagesValue },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={home.seo.title}
+  description={home.seo.description}
+  schema={homeSchema(new URL(schemaImage.src, site.url).href)}
+>
+  <section class="hero-grid border-b border-border">
+    <div class="wrap grid gap-x-6 gap-y-10 pt-14 pb-16 md:pt-20 md:pb-24 lg:grid-cols-12 lg:gap-y-12">
+      <div class="lg:col-span-12">
+        <p class="technical-label uppercase">{home.label}</p>
+        <h1 class="mt-6 lg:text-[clamp(42px,5.3vw,76px)]">{home.h1[0]} <span class="lg:block">{home.h1[1]}</span></h1>
+      </div>
+      <div class="lg:col-span-8">
+        <p class="max-w-[56ch] text-lg text-muted md:text-xl md:leading-[1.6]">{home.text}</p>
+        <div class="mt-10 grid border border-border bg-background sm:grid-cols-2">
+          {
+            paths.map((path) => (
+              <div class="flex flex-col p-6 not-first:border-t not-first:border-border sm:not-first:border-t-0 sm:not-first:border-l md:p-7">
+                <h2 class="text-[22px] tracking-[-0.03em]">{path.title}</h2>
+                <p class="mt-2 mb-5 text-muted">{path.text}</p>
+                <a class="link-arrow mt-auto self-start" href={path.href}>
+                  {path.main}
+                  <Icon name="arrow" class="arrow" />
+                </a>
+                {path.alt && (
+                  <a
+                    class="inline-flex min-h-11 items-center gap-2 self-start underline-offset-4 hover:underline"
+                    href={path.alt.href}
+                    target={path.alt.external ? '_blank' : undefined}
+                    rel={path.alt.external ? 'noopener' : undefined}
+                    download={path.alt.external ? undefined : true}
+                  >
+                    {path.alt.label}
+                    <Icon name={path.alt.external ? 'external' : 'download'} size={16} class="shrink-0" />
+                    {path.alt.external && <span class="sr-only">{common.newTab}</span>}
+                  </a>
+                )}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <div class="lg:col-span-4 lg:pl-6">
+        <dl class="font-mono text-[13px] leading-[1.6]">
+          {
+            site.availability.open && (
+              <div class="grid grid-cols-[6.5rem_1fr] border-t border-border py-3.5">
+                <dt class="text-muted">{facts.status}</dt>
+                <dd class="flex items-center gap-2">
+                  <span class="size-1.5 rounded-full bg-primary" />
+                  {site.availability.short[lang]}
+                </dd>
+              </div>
+            )
+          }
+          {
+            factRows.map(({ label, value, href }) => (
+              <div class="grid grid-cols-[6.5rem_1fr] border-t border-border py-3.5 last:border-b">
+                <dt class="text-muted">{label}</dt>
+                <dd>
+                  {href ? (
+                    <a class="link" href={href} target="_blank" rel="noopener">
+                      {value}
+                      <span class="sr-only">{common.newTab}</span>
+                    </a>
+                  ) : (
+                    value
+                  )}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+        <Todo lang={lang} items={facts.languagesTodo} />
+      </div>
+    </div>
+  </section>
+
+  <Section number="01">
+    <h2>{work.title}</h2>
+    <p class="mt-4 text-lg text-muted">{work.text}</p>
+    <div slot="wide" class="mt-6 md:col-span-12 md:mt-8">
+      <article class="group relative grid gap-x-6 gap-y-6 border-t border-border pt-6 pb-10 md:grid-cols-12 md:pb-14">
+        <div class="md:col-span-8">
+          <Shot
+            src={lead.data.cover!}
+            alt={lead.data.coverAlt!}
+            sizes="(min-width: 1320px) 820px, (min-width: 768px) 63vw, 92vw"
+            class="w-full"
+          />
+        </div>
+        <div class="flex flex-col md:col-span-4">
+          <p class="technical-label">1</p>
+          <h3 class="mt-3 text-[clamp(26px,2.6vw,36px)] leading-[1.12] tracking-[-0.035em]">
+            <a class="after:absolute after:inset-0" href={getProjectPath(lead.data.slug, lang)}>{lead.data.title}</a>
+          </h3>
+          <p class="mt-4 text-muted md:text-lg">{lead.data.summary}</p>
+          <p class="technical-label mt-6">{joinDots(lead.data.stack)}</p>
+          <span class="link-arrow mt-4 md:mt-auto" aria-hidden="true">
+            {work.viewCase}
+            <Icon name="arrow" class="arrow" />
+          </span>
+        </div>
+      </article>
+      {
+        rest.map(({ data }, i) => (
+          <article class="group relative grid items-center gap-x-6 gap-y-5 border-t border-border py-6 transition-[background-color,box-shadow] md:hover:row-hover md:grid-cols-12 md:py-7">
+            <div class="grid items-center gap-y-3 md:col-span-4 md:grid-cols-[3.5rem_1fr]">
+              <span class="technical-label">{i + 2}</span>
+              <Shot
+                src={data.cover!}
+                alt={data.coverAlt!}
+                sizes="(min-width: 1320px) 340px, (min-width: 768px) 27vw, 92vw"
+                widths={[340, 480, 680, 900]}
+                class="w-full"
+              />
+            </div>
+            <div class="md:col-span-6">
+              <h3>
+                <a class="after:absolute after:inset-0" href={getProjectPath(data.slug, lang)}>
+                  {data.title}
+                </a>
+              </h3>
+              <p class="mt-2 max-w-[56ch] text-muted">{data.summary}</p>
+              <p class="technical-label mt-3">{joinDots(data.stack)}</p>
+            </div>
+            <span class="link-arrow md:col-span-2 md:justify-self-end md:pr-5" aria-hidden="true">
+              {work.viewCase}
+              <Icon name="arrow" class="arrow" />
+            </span>
+          </article>
+        ))
+      }
+      <div class="border-t border-border pt-6">
+        <a class="link-arrow text-lg" href={getPath('projects', lang)}>
+          {work.all}
+          <Icon name="arrow" class="arrow" />
+        </a>
+      </div>
+    </div>
+  </Section>
+
+  <Section number="02" index={services.index} class="border-t border-border">
+    <h2>{services.title}</h2>
+    <dl class="mt-10 md:mt-14">
+      {
+        services.rows.map(([title, text]) => (
+          <div class="grid gap-x-6 gap-y-2 border-t border-border py-6 last:border-b md:grid-cols-9 md:py-8">
+            <dt class="text-xl leading-[1.3] font-semibold tracking-[-0.02em] md:col-span-4 md:text-2xl">{title}</dt>
+            <dd class="max-w-[52ch] text-muted md:col-span-5 md:text-lg">{text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <a class="link-arrow mt-8 text-lg" href={getPath('services', lang)}>
+      {services.link}
+      <Icon name="arrow" class="arrow" />
+    </a>
+  </Section>
+
+  <ReviewList lang={lang} number="03" />
+
+  <Section number="04">
+    <div class="grid gap-x-6 gap-y-10 md:grid-cols-9">
+      <div class="md:col-span-5">
+        <h2>{about.title}</h2>
+        <p class="mt-6 text-muted md:text-lg">{about.text}</p>
+        <a class="link-arrow mt-6 text-lg" href={getPath('experience', lang)}>
+          {about.link}
+          <Icon name="arrow" class="arrow" />
+        </a>
+      </div>
+      <Image
+        src={portrait}
+        alt={about.photoAlt}
+        widths={[360, 540, 720, 900]}
+        sizes="(min-width: 768px) 300px, 92vw"
+        quality={78}
+        class="shot w-full max-w-sm md:col-span-3 md:col-start-7"
+      />
+    </div>
+  </Section>
+
+  <ContactCta lang={lang} />
+</BaseLayout>

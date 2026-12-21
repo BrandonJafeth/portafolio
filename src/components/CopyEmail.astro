@@ -1,0 +1,52 @@
+---
+import Icon from './Icon.astro';
+import { site } from '@/data/site';
+import { t, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { common } = t(Astro.props.lang);
+---
+
+<span class="inline-flex flex-wrap items-center gap-x-3">
+  <a href={`mailto:${site.email}`} class="inline-flex min-h-11 items-center break-all text-foreground underline-offset-4 hover:underline">{site.email}</a>
+  <button
+    type="button"
+    class="group/copy inline-flex min-h-11 min-w-24 items-center gap-1.5 font-mono text-xs text-primary hover:text-primary-hover"
+    aria-label={common.copyLabel}
+    data-copy={site.email}
+    data-done={common.copied}
+    data-fail={common.copyFail}
+  >
+    <Icon name="copy" size={14} class="group-data-copied/copy:hidden" />
+    <Icon name="check" size={14} class="hidden group-data-copied/copy:block" />
+    <span data-copy-text>{common.copy}</span>
+  </button>
+  <span class="sr-only" role="status" data-copy-status></span>
+</span>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+    const text = button.querySelector<HTMLElement>('[data-copy-text]')!;
+    const status = button.parentElement!.querySelector<HTMLElement>('[data-copy-status]')!;
+    const initial = text.textContent!;
+    let timer = 0;
+    button.addEventListener('click', async () => {
+      let message = button.dataset.done!;
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy!);
+        button.setAttribute('data-copied', '');
+      } catch {
+        message = button.dataset.fail!;
+      }
+      text.textContent = status.textContent = message;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        button.removeAttribute('data-copied');
+        text.textContent = initial;
+        status.textContent = '';
+      }, 2000);
+    });
+  });
+</script>
