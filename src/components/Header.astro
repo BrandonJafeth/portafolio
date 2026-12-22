@@ -2,7 +2,6 @@
 import Icon from './Icon.astro';
 import LangSwitch from './LangSwitch.astro';
 import Logo from './Logo.astro';
-import StatusBar from './StatusBar.astro';
 import { site, waLink } from '@/data/site';
 import { getPath, t, type Lang } from '@/i18n';
 
@@ -20,9 +19,8 @@ const links = (['projects', 'services', 'experience', 'contact'] as const).map((
 const cta = lang === 'es' ? { href: waLink('home', 'es'), external: true } : { href: getPath('contact', 'en'), external: false };
 ---
 
-<StatusBar lang={lang} />
 <header
-  class="sticky top-0 z-40 border-b border-transparent bg-background/95 transition-colors data-scrolled:border-border"
+  class="site-header sticky top-0 z-40 border-b border-transparent bg-background transition-colors data-scrolled:border-border"
   data-header
 >
   <div class="wrap flex h-16 items-center gap-6">

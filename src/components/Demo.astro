@@ -1,0 +1,110 @@
+---
+import Icon from './Icon.astro';
+import { t, type Lang } from '@/i18n';
+
+/**
+ * Demostración corta de un servicio, hecha con HTML y CSS. Corre una vez al entrar en pantalla
+ * y otra al pasar el cursor. Sin JavaScript o con movimiento reducido se ve el final, completo.
+ */
+interface Props {
+  kind: 'site' | 'system' | 'auto' | 'care';
+  lang: Lang;
+  class?: string;
+}
+const { kind, lang, class: className } = Astro.props;
+const { demos } = t(lang);
+const icons = ['form', 'mail', 'sheet'] as const;
+---
+
+<div class:list={['demo', `demo-${kind}`, className]} aria-hidden="true" data-demo>
+  {
+    kind === 'site' && (
+      <div class="demo-stack">
+        <p class="demo-search">
+          <Icon name="search" />
+          <span class="demo-type" style={`--n:${demos.site.search.length}`}>{demos.site.search}</span>
+        </p>
+        <p class="demo-result">
+          <span>libreriafchagui.com</span>
+          <b>Librería y Bazar Chaguí</b>
+        </p>
+        <p class="demo-bubble">{demos.site.message}</p>
+      </div>
+    )
+  }
+  {
+    kind === 'system' && (
+      <div class="demo-stack demo-card">
+        <p class="demo-state">
+          <span>{demos.system.offline}</span>
+          <span>{demos.system.online}</span>
+        </p>
+        {demos.system.rows.map(([label, value], i) => (
+          <p class="demo-row" style={`--i:${i}`}>
+            <span class="demo-check">
+              <Icon name="check" size={14} />
+            </span>
+            {label}
+            <b>{value}</b>
+          </p>
+        ))}
+      </div>
+    )
+  }
+  {
+    kind === 'auto' && (
+      <ol class="demo-flow">
+        {demos.auto.map((label, i) => (
+          <li style={`--i:${i}`}>
+            <span class="demo-node">
+              <Icon name={icons[i]} size={24} />
+            </span>
+            {label}
+          </li>
+        ))}
+      </ol>
+    )
+  }
+  {
+    kind === 'care' && (
+      <div class="demo-stack demo-card">
+        <p class="demo-month">{demos.care.month}</p>
+        {demos.care.rows.map((label, i) => (
+          <p class="demo-row" style={`--i:${i}`}>
+            <span class="demo-check">
+              <Icon name="check" size={14} />
+            </span>
+            {label}
+          </p>
+        ))}
+      </div>
+    )
+  }
+</div>
+
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const { isIntersecting, target } of entries) {
+          if (!isIntersecting) continue;
+          seen.unobserve(target);
+          target.setAttribute('data-demo', 'play');
+        }
+      },
+      { threshold: 0.55 },
+    );
+    for (const el of document.querySelectorAll<HTMLElement>('[data-demo]')) {
+      // Espera en el primer cuadro hasta que se ve
+      el.dataset.demo = 'ready';
+      seen.observe(el);
+      (el.closest('.group') ?? el).addEventListener('pointerenter', (event) => {
+        if ((event as PointerEvent).pointerType !== 'mouse' || el.dataset.demo !== 'play') return;
+        if (el.getAnimations({ subtree: true }).some((a) => a.playState === 'running')) return;
+        el.dataset.demo = '';
+        void el.offsetWidth;
+        el.dataset.demo = 'play';
+      });
+    }
+  }
+</script>

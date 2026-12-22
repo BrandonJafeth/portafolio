@@ -6,6 +6,8 @@ summary: "Cash register app for selling printed photos at events. It keeps worki
 seoTitle: "Offline event cash register | Brandon Carrillo"
 types: [system]
 featured: true
+short: Event POS
+layers: ["React + Capacitor", "Sells offline, syncs on its own", "Supabase"]
 order: 1
 status: private
 year: 2026
@@ -18,8 +20,8 @@ stack:
   - "Supabase"
   - "TanStack Query"
   - "Zustand"
-cover: caja-eventos-photographic-chagui/cover.webp
-coverAlt: "Three screens of the app: selling by package, three sales queued offline, and the monthly report"
+cover: caja-eventos-photographic-chagui/pantalla.webp
+coverAlt: "Sales screen of the app with the manager’s menu and the photo packages"
 gallery:
   - src: caja-eventos-photographic-chagui/venta.webp
     alt: "Sales screen with packages of 1 to 10 photos and cash or SINPE payment"

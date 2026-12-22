@@ -32,72 +32,88 @@ export const es = {
     stars: (n: number) => `${n} de 5 estrellas`,
     todo: 'Pendiente',
   },
+  demos: {
+    site: { search: 'librería en Hatillo', message: 'Hola, ¿tienen cuadernos?' },
+    system: {
+      offline: 'Sin señal: 3 ventas en cola',
+      online: 'Todo al día',
+      rows: [
+        ['1 foto', '₡2 000'],
+        ['3 fotos', '₡5 000'],
+        ['5 fotos', '₡7 500'],
+      ],
+    },
+    auto: ['Llega un formulario', 'Sale el correo', 'Queda en la hoja'],
+    care: { month: 'Este mes', rows: ['Precios al día', 'Respaldo hecho', 'Fotos nuevas'] },
+  },
+  secrets: {
+    garrobo: 'Encontraste al garrobo.',
+    puravida: '¡Pura vida! Salió el sol en el pueblo.',
+    monograma: 'Lo desarmaste. Tranquilo, se arma solo.',
+    count: 'Secreto {n} de {total}.',
+  },
   home: {
     seo: {
       title: 'Brandon Carrillo | Desarrollador full stack en Costa Rica',
       description:
         'Sitios web y sistemas a la medida para negocios en Guanacaste y Costa Rica. Astro, React, Next.js, Supabase y .NET. Proyectos reales y reseñas.',
     },
-    label: 'Full stack developer — Nicoya, Costa Rica',
     h1: ['Construyo sitios web y sistemas', 'que los negocios usan todos los días.'],
-    text: 'Soy Brandon Carrillo, ingeniero en sistemas. Diseño, programo y mantengo sitios, paneles administrativos y herramientas a la medida para negocios en Costa Rica.',
-    paths: {
-      business: {
-        title: 'Tengo un negocio',
-        text: 'Necesito un sitio web o un sistema.',
-        main: 'Ver servicios',
-        alt: 'Escribir por WhatsApp',
-      },
-      hiring: {
-        title: 'Busco talento',
-        text: 'Quiero ver tu experiencia y tu CV.',
-        main: 'Ver experiencia',
-      },
+    text: 'Soy Brandon Carrillo. Diseño, programo y mantengo sitios y sistemas a la medida.',
+    paths: { business: 'Tengo un negocio', hiring: 'Busco talento' },
+    rating: (rating: string) => `${rating} en Google`,
+    demo: 'Demo con datos de prueba',
+    stackLabel: 'Proyectos en línea',
+    game: {
+      alt: 'Pueblo en 3D con cuatro negocios. Cada edificio muestra en una pantalla el sitio o sistema real de ese cliente.',
+      intro: 'Cada edificio es un cliente real. Elige uno o ponte a manejar.',
+      play: 'Jugar',
+      loading: 'Cargando…',
+      quit: 'Salir',
+      helpKeys: 'Se fue la luz. Maneja con las flechas o WASD y pon cada negocio en línea.',
+      helpTouch: 'Se fue la luz. Toca un negocio o la calle para manejar y ponerlo en línea.',
+      count: '{n} de {total} en línea',
+      online: 'en línea',
+      won: 'Todo el pueblo en línea en',
+      best: 'Tu mejor tiempo:',
+      record: 'Es tu mejor tiempo.',
+      next: 'Ahora el tuyo',
+      again: 'Jugar otra vez',
+      close: 'Cerrar',
     },
-    facts: {
-      status: 'Estado',
-      base: 'Base',
-      baseValue: 'Nicoya, CR · GMT-6',
-      stack: 'Stack',
-      stackValue: 'Astro · React · Next.js · TypeScript · Supabase · .NET',
-      reviews: 'Reseñas',
-      reviewsValue: (rating: string, count: number) => `${rating} en Google (${count})`,
-      languages: 'Idiomas',
-      languagesValue: 'Español · Inglés',
-      languagesTodo: 'nivel actual de inglés',
+    badge: {
+      flip: 'Voltear el gafete',
+      role: 'Desarrollador full stack',
+      back: 'Si encontraste este gafete, escríbeme. Contesto yo, no un bot.',
     },
     work: {
       title: 'Trabajo seleccionado',
-      text: 'Proyectos en producción, con clientes reales.',
       viewCase: 'Ver caso',
       all: 'Ver todos los proyectos',
     },
     services: {
-      index: 'Servicios',
       title: 'Qué puedo hacer por tu negocio',
       rows: [
-        ['Sitios web', 'Páginas rápidas, pensadas para que te encuentren en Google y te escriban por WhatsApp.'],
-        ['Sistemas a la medida', 'Paneles administrativos, catálogos, puntos de venta y herramientas internas.'],
+        ['Sitios web', 'Landing pages, sitios completos y tiendas en línea para que te encuentren en Google y te escriban.'],
+        ['Sistemas a la medida', 'Paneles, CRM, puntos de venta y apps internas, incluso sin internet.'],
+        ['Automatizaciones', 'Lo que hoy copias a mano pasa solo de un lado a otro.'],
         ['Mantenimiento', 'Cambios, contenido nuevo y soporte mensual después de publicar.'],
       ],
-      link: 'Ver servicios y proceso',
     },
     reviews: {
-      index: 'Reseñas',
       title: 'Lo que dicen los clientes',
-      label: (rating: string, count: number) => `${rating} en Google · ${count} reseñas`,
       ask: '¿Trabajamos juntos? Déjame una reseña',
     },
     about: {
+      now: 'Hoy',
       title: 'Sobre mí',
-      text: 'Soy Bachiller en Ingeniería en Sistemas de Información por la Universidad Nacional de Costa Rica y estoy cursando la licenciatura. Trabajo por mi cuenta desde Nicoya con negocios de todo el país: desde la primera reunión hasta el mantenimiento. Antes trabajé con Oracle APEX y PL/SQL en CRCCODING y fui tutor académico en la UNA.',
+      text: 'Ingeniero en sistemas de la Universidad Nacional. Trabajo desde Nicoya con negocios de todo el país, de la primera reunión al mantenimiento.',
       photoAlt: 'Retrato de Brandon Carrillo',
       link: 'Ver experiencia completa',
     },
     contact: {
       title: '¿Tienes un proyecto en mente?',
       text: 'Cuéntame qué necesitas. Respondo el mismo día hábil.',
-      todo: 'confirmar que la promesa de responder el mismo día hábil es real',
     },
   },
   projects: {
@@ -107,7 +123,6 @@ export const es = {
         'Sitios web, sistemas y paneles administrativos en producción para negocios de Costa Rica. Qué necesitaba cada cliente, qué construí y cómo.',
     },
     h1: 'Proyectos',
-    text: 'Sitios y sistemas en producción. Cada caso explica qué necesitaba el cliente, qué construí y cómo.',
     filterLabel: 'Filtrar por tipo',
     filterParam: 'tipo',
     filters: {
@@ -118,7 +133,6 @@ export const es = {
     },
     countOne: '1 proyecto',
     countMany: '{n} proyectos',
-    cols: { year: 'Año', project: 'Proyecto', type: 'Tipo', stack: 'Stack', status: 'Estado' },
     types: { web: 'Sitio web', system: 'Sistema', academic: 'Académico' },
     status: {
       live: 'En línea',
@@ -131,7 +145,6 @@ export const es = {
     inProgress: 'En desarrollo',
     caseUi: {
       role: 'Rol',
-      year: 'Año',
       client: 'Cliente',
       via: (v: string) => `vía ${v}`,
       team: 'Equipo',
@@ -142,6 +155,7 @@ export const es = {
       specLabel: 'Ficha técnica',
       metrics: 'Datos',
       gallery: 'Capturas',
+      phases: 'Cuánto tomó cada fase',
       visit: 'Ver sitio',
       code: 'Código',
       next: 'Siguiente proyecto',
@@ -153,7 +167,7 @@ export const es = {
     seo: {
       title: 'Desarrollo web para negocios en Costa Rica | B. Carrillo',
       description:
-        'Sitios web, sistemas a la medida y mantenimiento para negocios en Guanacaste y todo Costa Rica. Trabajo directo conmigo, por WhatsApp.',
+        'Sitios web, tiendas en línea, sistemas y automatizaciones para negocios en Guanacaste y todo Costa Rica. Cotiza por WhatsApp.',
     },
     h1: 'Desarrollo web para negocios en Costa Rica',
     text: 'Trabajas directamente conmigo, de la primera reunión al mantenimiento.',
@@ -162,7 +176,7 @@ export const es = {
     list: [
       {
         title: 'Sitios web',
-        text: 'Para negocios que necesitan que los encuentren y les escriban: profesionales, comercios, eventos.',
+        text: 'Landing pages, sitios completos y tiendas en línea para negocios que necesitan que los encuentren y les escriban.',
         includes: 'Diseño a la medida, textos ordenados, SEO local, WhatsApp directo, Google Maps, carga rápida.',
         examples: [
           ['Jessica Ramírez Psicóloga', 'jessica-ramirez-psicologa'],
@@ -173,7 +187,7 @@ export const es = {
       },
       {
         title: 'Sistemas a la medida',
-        text: 'Paneles administrativos, catálogos con inventario, puntos de venta y apps internas, incluso para trabajar sin internet.',
+        text: 'Paneles administrativos, CRM, catálogos con inventario, puntos de venta y apps internas, incluso para trabajar sin internet.',
         includes: '',
         examples: [
           ['Caja para eventos', 'caja-eventos-photographic-chagui'],
@@ -183,15 +197,122 @@ export const es = {
         ],
       },
       {
+        title: 'Automatizaciones',
+        text: 'Conecto los formularios, correos y hojas de cálculo que ya usas para que nadie tenga que copiar datos a mano.',
+        includes: 'Hechas con n8n o a la medida, según el caso.',
+        examples: [],
+      },
+      {
         title: 'Mantenimiento',
         text: 'Cambios, contenido nuevo, respaldos y soporte después de publicar, con una cuota mensual.',
         includes: '',
         examples: [],
       },
     ],
-    pricingTitle: 'Precios',
-    pricing: 'Cada proyecto se cotiza según lo que necesitas. Escríbeme y te respondo con una propuesta.',
-    pricingTodo: 'decidir si se publica “desde ₡…” por servicio',
+    /** {0}, {1} y {2} son las respuestas elegidas */
+    quote: {
+      title: 'Arma tu cotización',
+      template: 'Hola Brandon, vi tu página. Necesito {0}. {1} {2}',
+      groups: [
+        {
+          label: '¿Qué necesitas?',
+          options: [
+            ['Sitio completo', 'un sitio web completo'],
+            ['Landing page', 'una landing page'],
+            ['Tienda en línea', 'una tienda en línea'],
+            ['Sistema o CRM', 'un sistema a la medida'],
+            ['Automatización', 'automatizar un proceso'],
+            ['Mantenimiento', 'mantenimiento para mi sitio'],
+          ],
+        },
+        {
+          label: '¿Qué tienes hoy?',
+          options: [
+            ['Nada todavía', 'Empiezo desde cero.'],
+            ['Un sitio', 'Ya tengo un sitio y quiero mejorarlo.'],
+            ['Redes sociales', 'Hoy lo manejo todo en redes sociales.'],
+            ['Hojas de cálculo', 'Hoy lo llevo en hojas de cálculo.'],
+          ],
+        },
+        {
+          label: '¿Para cuándo?',
+          options: [
+            ['Lo antes posible', 'Me urge.'],
+            ['En uno o dos meses', 'Lo quiero para dentro de uno o dos meses.'],
+            ['Sin prisa', 'No tengo prisa.'],
+          ],
+        },
+      ],
+    },
+    pricing: 'Elige y te digo desde cuánto. El mensaje queda listo para enviar.',
+    /** Los montos están en src/data/prices.ts, en el mismo orden */
+    prices: {
+      title: 'Precios',
+      text: 'Son precios de partida, sin incluir el dominio. El monto final depende de lo que necesites y va por escrito en la propuesta.',
+      from: 'Desde',
+      month: 'al mes',
+      groups: [
+        {
+          title: 'Sitio completo',
+          rows: [
+            ['Informativo', 'Hasta 3 páginas: inicio, nosotros y contacto.'],
+            ['Corporativo', 'Hasta 6 páginas.'],
+            ['Administrable', 'Con panel para cambiar textos e imágenes.'],
+            ['Multiidioma', 'Con traducciones, SEO avanzado y animaciones.'],
+          ],
+        },
+        {
+          title: 'Landing page',
+          rows: [
+            ['Básica', 'De 1 a 3 secciones.'],
+            ['Estándar', 'De 4 a 6 secciones.'],
+            ['Avanzada', '7 secciones o más, con animaciones y SEO básico.'],
+            ['Con integraciones', 'Formularios, WhatsApp y correo conectados.'],
+          ],
+        },
+        {
+          title: 'Tienda en línea',
+          rows: [
+            ['Inicial', 'Menos de 30 productos, con pagos locales.'],
+            ['Estándar', 'Menos de 100 productos, con filtros e inventario.'],
+            ['Avanzada', 'Sincroniza existencias, ERP y correos de mercadeo.'],
+            ['Multivendedor', 'Varios vendedores y logística propia.'],
+          ],
+        },
+        {
+          title: 'Sistema o CRM',
+          rows: [
+            ['CRM inicial', 'Todos tus contactos en un solo lugar.'],
+            ['CRM con WhatsApp', 'Asigna clientes y manda recordatorios.'],
+            ['Sistema a la medida', 'Hecho para la forma en que trabaja tu negocio.'],
+            ['ERP completo', 'Toda la gestión de la empresa en un sistema.'],
+          ],
+        },
+        {
+          title: 'Automatización',
+          rows: [
+            ['Flujo básico', 'Por ejemplo, de un formulario a una hoja de cálculo, con aviso por correo.'],
+            ['Captación de clientes', 'Conecta WhatsApp, CRM y campañas.'],
+            ['Varios procesos', 'Conecta facturación, soporte, ventas y métricas.'],
+            ['Servidor n8n propio', 'Montaje en la nube y mantenimiento.'],
+          ],
+        },
+        {
+          title: 'Mantenimiento',
+          rows: [
+            ['Soporte web', 'Mejoras de seguridad y cambios pequeños.'],
+            ['Soporte y SEO', 'Incluye trabajo mensual para subir en Google.'],
+          ],
+        },
+        {
+          title: 'Apps',
+          rows: [
+            ['Diseño de la app', 'Prototipo interactivo en Figma.'],
+            ['Primera versión', 'App para iOS y Android.'],
+          ],
+        },
+      ],
+    },
     process: {
       title: 'Cómo trabajo',
       steps: [
@@ -206,9 +327,10 @@ export const es = {
       /** Sin respuesta (null) = pendiente de Brandon; solo se ve en desarrollo */
       items: [
         ['¿Trabajas con negocios fuera de Guanacaste?', 'Sí. Trabajo remoto con negocios de todo Costa Rica.'],
-        ['¿El dominio y el sitio quedan a mi nombre?', null],
-        ['¿Puedo actualizar el contenido yo mismo?', null],
-        ['¿Cuánto tarda un sitio?', null],
+        ['¿Cuánto cuesta un sitio web?', 'Una landing page cuesta desde ₡75 000. Un sitio completo, desde ₡250 000, y una tienda en línea, desde ₡450 000. El dominio lo pagas tú aparte.'],
+        ['¿El dominio y el sitio quedan a mi nombre?', 'Sí, los dos quedan a tu nombre. El costo del dominio corre por tu cuenta.'],
+        ['¿Puedo actualizar el contenido yo mismo?', 'Sí. Al publicar te enseño a usarlo.'],
+        ['¿Cuánto tarda un sitio?', 'Depende de la web que quieras y de sus requerimientos. En la propuesta te doy los tiempos por escrito.'],
       ] as [string, string | null][],
     },
     cta: '¿Hablamos de tu proyecto?',
@@ -217,51 +339,77 @@ export const es = {
     seo: {
       title: 'Experiencia y CV | Brandon Carrillo',
       description:
-        'Desarrollador full stack en Costa Rica: proyectos freelance en producción, Oracle APEX, PL/SQL y backend en .NET. Trayectoria, educación, stack y CV.',
+        'Desarrollador full stack y analista programador .NET en Costa Rica: C#, SQL Server, Oracle PL/SQL, React y TypeScript. Trayectoria, educación y CV.',
     },
     h1: 'Experiencia',
-    text: 'Desarrollador full stack con experiencia en proyectos freelance en producción, Oracle APEX/PL/SQL y backend en .NET. Bachiller en Ingeniería en Sistemas de Información (UNA, 2026).',
-    lookingTodo: 'completar “Busco…”: tipo de rol, remoto, tiempo completo',
+    text: 'Más de 2 años analizando, diseñando y construyendo sistemas con C#, .NET, SQL Server y TypeScript.',
+    lookingLabel: 'Busco',
+    looking: 'Puesto de desarrollador full stack o analista de datos',
     timelineTitle: 'Trayectoria',
     timeline: [
       {
-        date: '2023 — hoy',
+        date: 'Ene 2024 — hoy',
         role: 'Desarrollador full stack freelance',
-        place: 'Remoto (Nicoya, CR)',
-        text: 'Sitios, paneles, CRMs y sistemas para negocios. Desde 2026 por cuenta propia; antes, dentro de One Out Solutions.',
+        place: 'One Out Solutions · Guanacaste',
+        points: [
+          'Punto de venta de escritorio para librerías: ventas, inventario, apartados e impresión de tiquetes.',
+          'Sitio y panel de una librería con más de 700 productos, en producción y con mejoras continuas.',
+          'Registro de ventas y tiquetes que reemplazó un proceso manual en Excel.',
+          'Base de datos del sistema administrativo de una constructora en SQL Server: modelo en 3FN, procedimientos, vistas y triggers en T-SQL.',
+        ] as string[],
       },
       {
         date: 'Jul — Nov 2025',
-        role: 'Full Stack / Oracle APEX Developer',
+        role: 'Ingeniero de software',
         place: 'CRCCODING · Heredia',
-        text: 'Landing de billetera digital, mejoras de interfaces en Oracle APEX, PL/SQL y un proceso ETL.',
+        points: [
+          'Procedimientos almacenados y validaciones en PL/SQL sobre Oracle, con arquitectura multiempresa.',
+          'Módulo ETL de Excel a Oracle que eliminó el ingreso manual, registro por registro.',
+          'Optimización de consultas SQL para grandes volúmenes de información.',
+        ] as string[],
+      },
+      {
+        date: 'Mar 2024 — Jun 2025',
+        role: 'Desarrollador full stack .NET',
+        place: 'Hogar de Ancianos Nuestra Señora del Rosario · Santa Cruz',
+        points: [
+          'Todo el backend en C# con ASP.NET Core y Entity Framework: API REST de más de 60 controladores.',
+          'Notificaciones en tiempo real con SignalR, reportes en PDF, correo y Google Drive.',
+          'Acceso con JWT, roles y políticas de autorización; pruebas con xUnit y despliegue con Docker.',
+        ] as string[],
       },
       {
         date: 'Feb 2022 — May 2026',
         role: 'Tutor académico',
         place: 'Universidad Nacional de Costa Rica',
-        text: '',
+        points: [] as string[],
       },
     ],
     educationTitle: 'Educación',
     education: [
-      ['Licenciatura en Ingeniería en Sistemas de Información', 'UNA', 'En curso'],
+      ['Licenciatura en Ingeniería en Sistemas de Información', 'UNA', '2026 — hoy, en curso'],
       ['Bachillerato en Ingeniería en Sistemas de Información', 'UNA', 'Graduado, mayo 2026'],
       ['Diplomado en Programación de Aplicaciones Informáticas', 'UNA', '2022 — 2024'],
     ],
     certsTitle: 'Certificaciones',
-    certs: ['Scrum Fundamentals Certified (SFC)', 'Claude Code in Action (Anthropic)', 'Claude Code 101 (Anthropic)'],
+    certs: [
+      ['Scrum Fundamentals Certified (SFC)', 'https://www.scrumstudy.com/certification/verify?type=SFC&number=1023406'],
+      ['Claude Code in Action (Anthropic)', 'https://verify.skilljar.com/c/qixkqnqjegc9'],
+      ['Claude Code 101 (Anthropic)', ''],
+      ['Fundamentos de Análisis de Datos (MICITT-CECI)', ''],
+      ['RPA Automation (UiPath Community)', ''],
+    ],
     stackTitle: 'Stack',
     stack: [
       ['Frontend', 'Astro · React · Next.js · TypeScript · Tailwind CSS'],
-      ['Backend', 'Node.js · NestJS · C# / .NET · REST'],
+      ['Backend', 'Node.js · NestJS · C# / .NET · Entity Framework · SignalR · REST'],
+      ['Pruebas y equipo', 'xUnit · Swagger · Docker · Azure DevOps · Scrum · ClickUp'],
       ['Datos', 'PostgreSQL · Supabase · SQL Server · MySQL · Oracle / PL/SQL · Prisma'],
       ['Infra', 'Cloudflare (Workers, Pages, R2) · Vercel · Cloudinary · Resend · Git'],
       ['Móvil', 'Capacitor · Tauri (escritorio)'],
     ],
     languagesTitle: 'Idiomas',
-    languages: 'Español (nativo) · Inglés',
-    languagesTodo: 'nivel actual de inglés (meta B2)',
+    languages: 'Español (nativo) · Inglés básico (A2)',
     otherTitle: 'Otro',
     other: 'Portafolio de análisis de datos',
     projectsLink: 'Ver todos los proyectos',
@@ -274,7 +422,7 @@ export const es = {
     },
     h1: 'Contacto',
     text: 'Para proyectos, lo más rápido es WhatsApp. Para oportunidades de trabajo, el correo.',
-    rows: { whatsapp: 'WhatsApp', email: 'Correo', location: 'Ubicación', time: 'Hora local' },
+    rows: { whatsapp: 'WhatsApp', email: 'Correo' },
     location: 'Nicoya, Guanacaste, Costa Rica',
     form: {
       title: 'Enviar un mensaje',

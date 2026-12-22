@@ -4,7 +4,7 @@ import Status from './Status.astro';
 import { t, type Lang } from '@/i18n';
 import { joinDots, type Project } from '@/lib/projects';
 
-/** Ficha técnica del caso (tabla mono) */
+/** Ficha del caso en una franja horizontal */
 interface Props {
   project: Project;
   lang: Lang;
@@ -14,33 +14,31 @@ const { data } = project;
 const { caseUi } = t(lang).projects;
 const rows = [
   [caseUi.role, data.role],
-  [caseUi.year, data.year],
   [caseUi.client, [data.client, data.via && caseUi.via(data.via)].filter(Boolean).join(', ')],
   [caseUi.team, data.team],
   [caseUi.stack, joinDots(data.stack)],
   [caseUi.hosting, data.hosting],
 ].filter(([, value]) => value);
-const cell = 'grid grid-cols-[5.5rem_1fr] border-t border-border py-3 last:border-b';
 ---
 
-<dl class="font-mono text-[13px] leading-[1.6]" aria-label={caseUi.specLabel}>
+<dl class="grid grid-cols-2 gap-x-6 gap-y-7 leading-[1.5] md:grid-cols-[repeat(auto-fit,minmax(10rem,1fr))]" aria-label={caseUi.specLabel}>
   {
     rows.map(([label, value]) => (
-      <div class={cell}>
-        <dt class="text-muted">{label}</dt>
-        <dd>{value}</dd>
+      <div>
+        <dt class="text-sm text-muted">{label}</dt>
+        <dd class="mt-1 font-semibold">{value}</dd>
       </div>
     ))
   }
-  <div class={cell}>
-    <dt class="text-muted">{caseUi.status}</dt>
-    <dd><Status project={project} lang={lang} /></dd>
+  <div>
+    <dt class="text-sm text-muted">{caseUi.status}</dt>
+    <dd class="mt-1 font-semibold"><Status project={project} lang={lang} /></dd>
   </div>
   {
     data.url && (
-      <div class={cell}>
-        <dt class="text-muted">{caseUi.link}</dt>
-        <dd>
+      <div class="max-md:col-span-2">
+        <dt class="text-sm text-muted">{caseUi.link}</dt>
+        <dd class="mt-1 font-semibold">
           <a class="link inline-flex items-center gap-1 break-all" href={data.url} target="_blank" rel="noopener">
             {new URL(data.url).host.replace(/^www\./, '')}
             <Icon name="external" size={13} class="shrink-0" />

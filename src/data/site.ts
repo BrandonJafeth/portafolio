@@ -21,7 +21,7 @@ export const site = {
   },
   google: { rating: { es: '5,0', en: '5.0' }, count: 4 },
   /**
-   * CV por idioma. TODO: Brandon entrega las versiones actualizadas.
+   * CV por idioma. TODO: falta la versión en inglés.
    * Hoy solo existe el PDF en español; al agregar el inglés a public/cv/ y poner aquí
    * '/cv/brandon-carrillo-cv-en.pdf', los botones aparecen solos.
    */

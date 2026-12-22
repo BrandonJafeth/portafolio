@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import { getShot, ratio } from '@/lib/shots';
+
+/**
+ * Pantalla con el sitio real adentro: al bajar la página, el sitio también baja.
+ * Arranca en la primera vista completa; sin soporte de animación por scroll se queda ahí.
+ */
+interface Props {
+  /** Captura de una pantalla: da la proporción */
+  frame: string;
+  /** Captura larga del mismo sitio */
+  src: string;
+  alt: string;
+  widths: number[];
+  sizes: string;
+  class?: string;
+}
+const { frame, src, alt, widths, sizes, class: className } = Astro.props;
+---
+
+<div class:list={['peek', className]} style={`--ratio:${ratio(frame)}`}>
+  <Image src={getShot(src)} alt={alt} widths={widths} sizes={sizes} quality={68} />
+</div>

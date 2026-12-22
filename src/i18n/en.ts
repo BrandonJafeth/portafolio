@@ -35,72 +35,88 @@ export const en: Dict = {
     stars: (n) => `${n} out of 5 stars`,
     todo: 'To do',
   },
+  demos: {
+    site: { search: 'bookstore in Hatillo', message: 'Hi, do you have notebooks?' },
+    system: {
+      offline: 'No signal: 3 sales queued',
+      online: 'All synced',
+      rows: [
+        ['1 photo', '₡2,000'],
+        ['3 photos', '₡5,000'],
+        ['5 photos', '₡7,500'],
+      ],
+    },
+    auto: ['A form comes in', 'The email goes out', 'The sheet is updated'],
+    care: { month: 'This month', rows: ['Prices up to date', 'Backup done', 'New photos'] },
+  },
+  secrets: {
+    garrobo: 'You found the garrobo, our local iguana.',
+    puravida: 'Pura vida! The sun is up in town.',
+    monograma: 'You broke it. Don’t worry, it rebuilds itself.',
+    count: 'Secret {n} of {total}.',
+  },
   home: {
     seo: {
       title: 'Brandon Carrillo | Full Stack Developer from Costa Rica',
       description:
         'Full stack developer building websites and custom systems with Astro, React, Next.js, Supabase and .NET. Case studies, experience and CV.',
     },
-    label: 'Full stack developer — Nicoya, Costa Rica',
     h1: ['I build websites and systems', 'that businesses use every day.'],
-    text: 'I’m Brandon Carrillo, a systems engineer. I design, build and maintain websites, admin panels and custom tools for businesses in Costa Rica.',
-    paths: {
-      business: {
-        title: 'I have a business',
-        text: 'I need a website or a system.',
-        main: 'See services',
-        alt: 'Message me on WhatsApp',
-      },
-      hiring: {
-        title: 'I’m hiring',
-        text: 'I want to see your experience and CV.',
-        main: 'See experience',
-      },
+    text: 'I’m Brandon Carrillo. I design, build and maintain custom websites and systems.',
+    paths: { business: 'I have a business', hiring: 'I’m hiring' },
+    rating: (rating) => `${rating} on Google`,
+    demo: 'Demo with test data',
+    stackLabel: 'Live projects',
+    game: {
+      alt: 'A 3D town with four businesses. Each building has a screen showing that client’s real website or system.',
+      intro: 'Every building is a real client. Pick one or go for a drive.',
+      play: 'Play',
+      loading: 'Loading…',
+      quit: 'Quit',
+      helpKeys: 'The power is out. Drive with the arrow keys or WASD and bring every business online.',
+      helpTouch: 'The power is out. Tap a business or the road to drive there and bring it online.',
+      count: '{n} of {total} online',
+      online: 'online',
+      won: 'The whole town online in',
+      best: 'Your best time:',
+      record: 'That’s your best time.',
+      next: 'Yours is next',
+      again: 'Play again',
+      close: 'Close',
     },
-    facts: {
-      status: 'Status',
-      base: 'Based in',
-      baseValue: 'Nicoya, CR · GMT-6',
-      stack: 'Stack',
-      stackValue: 'Astro · React · Next.js · TypeScript · Supabase · .NET',
-      reviews: 'Reviews',
-      reviewsValue: (rating, count) => `${rating} on Google (${count})`,
-      languages: 'Languages',
-      languagesValue: 'Spanish · English',
-      languagesTodo: 'current English level',
+    badge: {
+      flip: 'Flip the badge',
+      role: 'Full stack developer',
+      back: 'If you found this badge, message me. I answer, not a bot.',
     },
     work: {
       title: 'Selected work',
-      text: 'Projects in production, for real clients.',
       viewCase: 'Read case',
       all: 'See all projects',
     },
     services: {
-      index: 'Services',
       title: 'What I can do for your business',
       rows: [
-        ['Websites', 'Fast pages, made so people find you on Google and message you on WhatsApp.'],
-        ['Custom systems', 'Admin panels, catalogs, points of sale and internal tools.'],
+        ['Websites', 'Landing pages, full sites and online stores, so people find you on Google and write to you.'],
+        ['Custom systems', 'Admin panels, CRMs, points of sale and internal apps, even offline.'],
+        ['Automation', 'What you copy by hand today moves on its own.'],
         ['Maintenance', 'Changes, new content and monthly support after launch.'],
       ],
-      link: 'See services and process',
     },
     reviews: {
-      index: 'Reviews',
       title: 'What clients say',
-      label: (rating, count) => `${rating} on Google · ${count} reviews`,
       ask: 'Have we worked together? Leave me a review',
     },
     about: {
+      now: 'Now',
       title: 'About me',
-      text: 'I hold a bachelor’s degree in Information Systems Engineering from Universidad Nacional de Costa Rica (UNA) and I’m working on the licentiate, the next degree up. I work independently from Nicoya with businesses across the country, from the first meeting through maintenance. Before that I worked with Oracle APEX and PL/SQL at CRCCODING and was an academic tutor at UNA.',
+      text: 'Systems engineer from Universidad Nacional de Costa Rica. I work from Nicoya with businesses across the country, from the first meeting through maintenance.',
       photoAlt: 'Portrait of Brandon Carrillo',
       link: 'See full experience',
     },
     contact: {
       title: 'Have a project in mind?',
       text: 'Tell me what you need. I reply the same business day.',
-      todo: 'confirm the same-business-day reply promise is real',
     },
   },
   projects: {
@@ -110,7 +126,6 @@ export const en: Dict = {
         'Websites, systems and admin panels in production for businesses in Costa Rica. What each client needed, what I built and how.',
     },
     h1: 'Projects',
-    text: 'Websites and systems in production. Each case explains what the client needed, what I built and how.',
     filterLabel: 'Filter by type',
     filterParam: 'type',
     filters: {
@@ -121,7 +136,6 @@ export const en: Dict = {
     },
     countOne: '1 project',
     countMany: '{n} projects',
-    cols: { year: 'Year', project: 'Project', type: 'Type', stack: 'Stack', status: 'Status' },
     types: { web: 'Website', system: 'System', academic: 'Academic' },
     status: {
       live: 'Live',
@@ -134,7 +148,6 @@ export const en: Dict = {
     inProgress: 'In progress',
     caseUi: {
       role: 'Role',
-      year: 'Year',
       client: 'Client',
       via: (v) => `via ${v}`,
       team: 'Team',
@@ -145,6 +158,7 @@ export const en: Dict = {
       specLabel: 'Project facts',
       metrics: 'Numbers',
       gallery: 'Screenshots',
+      phases: 'How long each phase took',
       visit: 'Visit site',
       code: 'Code',
       next: 'Next project',
@@ -156,7 +170,7 @@ export const en: Dict = {
     seo: {
       title: 'Web Development in Costa Rica | Brandon Carrillo',
       description:
-        'Websites, custom systems and maintenance for businesses in Guanacaste and all of Costa Rica. You work directly with me.',
+        'Websites, online stores, custom systems and automation for businesses in Guanacaste and all of Costa Rica. Work directly with me.',
     },
     h1: 'Web development for businesses in Costa Rica',
     text: 'You work directly with me, from the first meeting through maintenance.',
@@ -165,7 +179,7 @@ export const en: Dict = {
     list: [
       {
         title: 'Websites',
-        text: 'For businesses that need to be found and contacted: professionals, shops, events.',
+        text: 'Landing pages, full sites and online stores for businesses that need to be found and contacted.',
         includes: 'Custom design, organized copy, local SEO, direct WhatsApp, Google Maps, fast loading.',
         examples: [
           ['Jessica Ramírez, Psychologist', 'jessica-ramirez-psicologa'],
@@ -176,7 +190,7 @@ export const en: Dict = {
       },
       {
         title: 'Custom systems',
-        text: 'Admin panels, catalogs with inventory, points of sale and internal apps, including ones that work offline.',
+        text: 'Admin panels, CRMs, catalogs with inventory, points of sale and internal apps, including ones that work offline.',
         includes: '',
         examples: [
           ['Event cash register', 'caja-eventos-photographic-chagui'],
@@ -186,15 +200,121 @@ export const en: Dict = {
         ],
       },
       {
+        title: 'Automation',
+        text: 'I connect the forms, emails and spreadsheets you already use, so nobody has to copy data by hand.',
+        includes: 'Built with n8n or custom code, depending on the case.',
+        examples: [],
+      },
+      {
         title: 'Maintenance',
         text: 'Changes, new content, backups and support after launch, for a monthly fee.',
         includes: '',
         examples: [],
       },
     ],
-    pricingTitle: 'Pricing',
-    pricing: 'Every project is quoted based on what you need. Write to me and I’ll reply with a proposal.',
-    pricingTodo: 'decide whether to publish “from ₡…” per service',
+    quote: {
+      title: 'Build your quote request',
+      template: 'Hi Brandon, I saw your website. I need {0}. {1} {2}',
+      groups: [
+        {
+          label: 'What do you need?',
+          options: [
+            ['Full website', 'a full website'],
+            ['Landing page', 'a landing page'],
+            ['Online store', 'an online store'],
+            ['System or CRM', 'a custom system'],
+            ['Automation', 'to automate a process'],
+            ['Maintenance', 'maintenance for my website'],
+          ],
+        },
+        {
+          label: 'What do you have today?',
+          options: [
+            ['Nothing yet', 'I’m starting from scratch.'],
+            ['A website', 'I already have a website and want to improve it.'],
+            ['Social media', 'Today I run everything on social media.'],
+            ['Spreadsheets', 'Today I keep it in spreadsheets.'],
+          ],
+        },
+        {
+          label: 'When do you need it?',
+          options: [
+            ['As soon as possible', 'It’s urgent.'],
+            ['In a month or two', 'I’d like it in a month or two.'],
+            ['No rush', 'I’m in no rush.'],
+          ],
+        },
+      ],
+    },
+    pricing: 'Choose and see the starting price. The message is ready to send.',
+    /** Los montos están en src/data/prices.ts, en el mismo orden */
+    prices: {
+      title: 'Pricing',
+      text: 'These are starting prices, domain not included. The final amount depends on what you need and goes in the written proposal.',
+      from: 'From',
+      month: 'per month',
+      groups: [
+        {
+          title: 'Full website',
+          rows: [
+            ['Informational', 'Up to 3 pages: home, about and contact.'],
+            ['Corporate', 'Up to 6 pages.'],
+            ['Self-managed', 'With a panel to change text and images.'],
+            ['Multilingual', 'With translations, advanced SEO and animation.'],
+          ],
+        },
+        {
+          title: 'Landing page',
+          rows: [
+            ['Basic', '1 to 3 sections.'],
+            ['Standard', '4 to 6 sections.'],
+            ['Advanced', '7 sections or more, with animation and basic SEO.'],
+            ['With integrations', 'Forms, WhatsApp and email connected.'],
+          ],
+        },
+        {
+          title: 'Online store',
+          rows: [
+            ['Starter', 'Under 30 products, with local payments.'],
+            ['Standard', 'Under 100 products, with filters and inventory.'],
+            ['Advanced', 'Syncs stock, ERP and marketing emails.'],
+            ['Multi-vendor', 'Several sellers and its own logistics.'],
+          ],
+        },
+        {
+          title: 'System or CRM',
+          rows: [
+            ['Starter CRM', 'All your contacts in one place.'],
+            ['CRM with WhatsApp', 'Assigns leads and sends reminders.'],
+            ['Custom system', 'Built around the way your business works.'],
+            ['Full ERP', 'The whole company managed in one system.'],
+          ],
+        },
+        {
+          title: 'Automation',
+          rows: [
+            ['Basic flow', 'For example, from a form to a spreadsheet, with an email alert.'],
+            ['Lead capture', 'Connects WhatsApp, CRM and campaigns.'],
+            ['Several processes', 'Connects billing, support, sales and metrics.'],
+            ['Your own n8n server', 'Cloud setup and maintenance.'],
+          ],
+        },
+        {
+          title: 'Maintenance',
+          rows: [
+            ['Website support', 'Security improvements and small changes.'],
+            ['Support and SEO', 'Includes monthly work to rank higher on Google.'],
+          ],
+        },
+        {
+          title: 'Apps',
+          rows: [
+            ['App design', 'Interactive prototype in Figma.'],
+            ['First version', 'App for iOS and Android.'],
+          ],
+        },
+      ],
+    },
     process: {
       title: 'How I work',
       steps: [
@@ -208,9 +328,10 @@ export const en: Dict = {
       title: 'Common questions',
       items: [
         ['Do you work with businesses outside Guanacaste?', 'Yes. I work remotely with businesses all over Costa Rica.'],
-        ['Will the domain and the site be in my name?', null],
-        ['Can I update the content myself?', null],
-        ['How long does a website take?', null],
+        ['How much does a website cost?', 'A landing page starts at ₡75,000. A full website starts at ₡250,000 and an online store at ₡450,000. You pay for the domain separately.'],
+        ['Will the domain and the site be in my name?', 'Yes, both are in your name. The cost of the domain is on you.'],
+        ['Can I update the content myself?', 'Yes. I show you how to use it when we launch.'],
+        ['How long does a website take?', 'It depends on the website you want and its requirements. The proposal gives you the timeline in writing.'],
       ],
     },
     cta: 'Shall we talk about your project?',
@@ -219,51 +340,77 @@ export const en: Dict = {
     seo: {
       title: 'Experience & Resume | Brandon Carrillo',
       description:
-        'Full stack developer in Costa Rica: freelance projects in production, Oracle APEX, PL/SQL and .NET backend work. Experience, education and resume.',
+        'Full stack developer and .NET analyst programmer in Costa Rica: C#, SQL Server, Oracle PL/SQL, React and TypeScript. Experience, education and resume.',
     },
     h1: 'Experience',
-    text: 'Full stack developer with freelance projects in production, Oracle APEX/PL/SQL work and .NET backend experience. Bachelor’s degree in Information Systems Engineering (UNA, 2026).',
-    lookingTodo: 'complete “Looking for…”: role type, remote, full time',
+    text: 'Over 2 years analyzing, designing and building systems with C#, .NET, SQL Server and TypeScript.',
+    lookingLabel: 'Looking for',
+    looking: 'A role as a full stack developer or data analyst',
     timelineTitle: 'Work history',
     timeline: [
       {
-        date: '2023 — today',
+        date: 'Jan 2024 — today',
         role: 'Freelance full stack developer',
-        place: 'Remote (Nicoya, CR)',
-        text: 'Websites, admin panels, CRMs and systems for businesses. Independent since 2026; before that, as part of One Out Solutions.',
+        place: 'One Out Solutions · Guanacaste',
+        points: [
+          'Desktop point of sale for bookstores: sales, inventory, layaways and receipt printing.',
+          'Website and admin panel for a bookstore with over 700 products, live and continuously improved.',
+          'Sales and ticket log that replaced a manual Excel process.',
+          'Database for a construction company’s admin system in SQL Server: 3NF model, stored procedures, views and triggers in T-SQL.',
+        ] as string[],
       },
       {
         date: 'Jul — Nov 2025',
-        role: 'Full Stack / Oracle APEX Developer',
+        role: 'Software engineer',
         place: 'CRCCODING · Heredia',
-        text: 'Digital wallet landing page, interface improvements in Oracle APEX, PL/SQL and an ETL process.',
+        points: [
+          'Stored procedures and validations in PL/SQL on Oracle, with a multi-company architecture.',
+          'Excel-to-Oracle ETL module that ended manual, record-by-record entry.',
+          'SQL query optimization for large volumes of data.',
+        ] as string[],
+      },
+      {
+        date: 'Mar 2024 — Jun 2025',
+        role: 'Full stack .NET developer',
+        place: 'Hogar de Ancianos Nuestra Señora del Rosario · Santa Cruz',
+        points: [
+          'The whole backend in C# with ASP.NET Core and Entity Framework: a REST API with over 60 controllers.',
+          'Real-time notifications with SignalR, PDF reports, email and Google Drive.',
+          'JWT access, roles and authorization policies; xUnit tests and Docker deployment.',
+        ] as string[],
       },
       {
         date: 'Feb 2022 — May 2026',
         role: 'Academic tutor',
         place: 'Universidad Nacional de Costa Rica',
-        text: '',
+        points: [] as string[],
       },
     ],
     educationTitle: 'Education',
     education: [
-      ['Licentiate degree in Information Systems Engineering', 'UNA', 'In progress'],
+      ['Licentiate degree in Information Systems Engineering', 'UNA', '2026 — today, in progress'],
       ['Bachelor’s degree in Information Systems Engineering', 'UNA', 'Graduated May 2026'],
       ['Associate degree in Computer Application Programming', 'UNA', '2022 — 2024'],
     ],
     certsTitle: 'Certifications',
-    certs: ['Scrum Fundamentals Certified (SFC)', 'Claude Code in Action (Anthropic)', 'Claude Code 101 (Anthropic)'],
+    certs: [
+      ['Scrum Fundamentals Certified (SFC)', 'https://www.scrumstudy.com/certification/verify?type=SFC&number=1023406'],
+      ['Claude Code in Action (Anthropic)', 'https://verify.skilljar.com/c/qixkqnqjegc9'],
+      ['Claude Code 101 (Anthropic)', ''],
+      ['Data Analysis Fundamentals (MICITT-CECI)', ''],
+      ['RPA Automation (UiPath Community)', ''],
+    ],
     stackTitle: 'Stack',
     stack: [
       ['Frontend', 'Astro · React · Next.js · TypeScript · Tailwind CSS'],
-      ['Backend', 'Node.js · NestJS · C# / .NET · REST'],
+      ['Backend', 'Node.js · NestJS · C# / .NET · Entity Framework · SignalR · REST'],
+      ['Testing and teamwork', 'xUnit · Swagger · Docker · Azure DevOps · Scrum · ClickUp'],
       ['Data', 'PostgreSQL · Supabase · SQL Server · MySQL · Oracle / PL/SQL · Prisma'],
       ['Infra', 'Cloudflare (Workers, Pages, R2) · Vercel · Cloudinary · Resend · Git'],
       ['Mobile', 'Capacitor · Tauri (desktop)'],
     ],
     languagesTitle: 'Languages',
-    languages: 'Spanish (native) · English',
-    languagesTodo: 'current English level (goal: B2)',
+    languages: 'Spanish (native) · Basic English (A2)',
     otherTitle: 'Other',
     other: 'Data analysis portfolio',
     projectsLink: 'See all projects',
@@ -276,7 +423,7 @@ export const en: Dict = {
     },
     h1: 'Contact',
     text: 'For projects, WhatsApp is fastest. For job opportunities, use email.',
-    rows: { whatsapp: 'WhatsApp', email: 'Email', location: 'Location', time: 'Local time' },
+    rows: { whatsapp: 'WhatsApp', email: 'Email' },
     location: 'Nicoya, Guanacaste, Costa Rica',
     form: {
       title: 'Send a message',

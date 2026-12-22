@@ -1,0 +1,102 @@
+/* Capturas y paneles. Regla: toda captura se ve entera, plana y en su proporción.
+   La profundidad queda para el pueblo, el gafete y el monograma (town.css). */
+
+/* ——— Fila: el ancho se reparte por proporción, así todas miden lo mismo de alto ——— */
+.row {
+  display: flex;
+  gap: clamp(0.5rem, 1.6vw, 1.5rem);
+  align-items: flex-start;
+}
+.row > * {
+  flex: var(--ratio) 1 0;
+  min-width: 0;
+}
+.row > img { height: auto; }
+@media (max-width: 47.99rem) {
+  .row:not(.row-keep) { flex-direction: column; gap: 1rem; }
+  .row:not(.row-keep) > * { flex: none; width: 100%; }
+  .row:not(.row-keep) > .row-tall { width: 62%; margin-inline: auto; }
+  /* En los paneles del inicio basta el escritorio: con el celular al lado, los dos quedarían ilegibles */
+  .row-solo > .row-tall { display: none; }
+}
+
+/* ——— Sistemas: dos por fila con el mismo alto; en celular, uno por fila para que se lean ——— */
+.panes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem 1.5rem;
+}
+.panes > li { width: 100%; }
+@media (min-width: 48rem) {
+  .panes { row-gap: 2.5rem; }
+  .panes > li { width: calc((100% - 1.5rem) * var(--share)); }
+}
+
+/* ——— Proceso: una línea que une los pasos ——— */
+.steps {
+  display: grid;
+  gap: 1.75rem;
+}
+.steps > li {
+  position: relative;
+  padding-left: 2rem;
+}
+.steps > li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.45rem;
+  width: 0.8125rem;
+  height: 0.8125rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+.steps > li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 0.34375rem;
+  top: 0.45rem;
+  bottom: -2.2rem;
+  width: 2px;
+  background: var(--color-primary);
+}
+@media (min-width: 60rem) {
+  .steps { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .steps > li { padding: 2.25rem 1rem 0 0; }
+  .steps > li::before { top: 0; }
+  .steps > li:not(:last-child)::after {
+    left: 0;
+    top: 0.34375rem;
+    bottom: auto;
+    width: calc(100% + 1.5rem);
+    height: 2px;
+  }
+}
+
+/* ——— Panel: bloque de color ——— */
+.panel {
+  display: grid;
+  overflow: clip;
+  border-radius: var(--radius);
+  background: var(--panel, var(--color-surface));
+  color: var(--panel-ink, var(--color-foreground));
+}
+.panel-light { --panel: var(--color-surface-light); --panel-ink: var(--color-background); }
+.panel-jade { --panel: var(--color-primary); --panel-ink: var(--color-background); }
+.panel-ink { --panel: var(--color-jade-deep); }
+.panel .link-arrow { color: inherit; }
+.panel .shot { border: 0; }
+
+/* Paso entre páginas: la captura viaja de la lista al caso */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  .site-header {
+    view-transition-name: site-header;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 420ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}

@@ -3,6 +3,7 @@ import '@/styles/global.css';
 import manrope from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import Footer from '@/components/Footer.astro';
 import Header from '@/components/Header.astro';
+import Toast from '@/components/Toast.astro';
 import { site } from '@/data/site';
 import { alternatesFor, t, type Lang } from '@/i18n';
 
@@ -61,25 +62,10 @@ const ogImage = new URL(image, site.url).href;
       <slot />
     </main>
     <Footer lang={lang} />
+    <Toast lang={lang} />
     <script>
-      // Entrada de secciones: una vez y solo para lo que todavía no se ve
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            for (const { isIntersecting, boundingClientRect, target } of entries) {
-              // El primer aviso llega sin forzar un recálculo de la página: ahí se oculta lo que aún no se ve
-              if (!isIntersecting && boundingClientRect.top > 0) {
-                target.setAttribute('data-pending', '');
-              } else {
-                target.removeAttribute('data-pending');
-                observer.unobserve(target);
-              }
-            }
-          },
-          { rootMargin: '0px 0px -8% 0px' },
-        );
-        document.querySelectorAll('.reveal').forEach((section) => observer.observe(section));
-      }
+      import { startScroll } from '@/scripts/motion';
+      startScroll();
       // Eventos con fecha: el estado cambia solo cuando terminan
       for (const el of document.querySelectorAll<HTMLElement>('[data-ends-at]')) {
         if (Date.now() > Date.parse(el.dataset.endsAt!)) el.textContent = el.dataset.ended!;

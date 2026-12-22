@@ -1,0 +1,298 @@
+/* Lo que se toca: el pueblo del hero, el gafete, el monograma y el aviso de secretos. */
+
+/* ——— Pueblo ——— */
+.town-stage {
+  position: relative;
+  aspect-ratio: 5 / 4;
+}
+@media (min-width: 64rem) {
+  .town-stage {
+    width: 122%;
+    margin-left: -9%;
+  }
+}
+.town-poster,
+.town-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.town-canvas {
+  opacity: 0;
+  /* De cerca la isla se sale del cuadro: los bordes se apagan en vez de cortarse */
+  mask-image: linear-gradient(90deg, #0000, #000 9% 91%, #0000), linear-gradient(#0000, #000 5% 88%, #0000);
+  mask-composite: intersect;
+  /* Arrastrar de lado gira el pueblo; hacia arriba o abajo sigue moviendo la página */
+  touch-action: pan-y;
+}
+[data-ready] > .town-canvas {
+  opacity: 1;
+}
+[data-ready] > .town-poster {
+  visibility: hidden;
+}
+.town-hud {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 600;
+}
+.town-hud p {
+  display: flex;
+  gap: 1rem;
+}
+.town-hud button {
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--color-border-interactive);
+  border-radius: var(--radius);
+  background: var(--color-background);
+}
+.town-help {
+  position: absolute;
+  inset: auto 0 0;
+  width: fit-content;
+  max-width: 38rem;
+  margin-inline: auto;
+  padding: 0.75rem 1.125rem;
+  border-radius: var(--radius);
+  background: var(--color-surface-light);
+  color: var(--color-background);
+  line-height: 1.45;
+  text-wrap: balance;
+  pointer-events: none;
+}
+.town-help-touch { display: none; }
+@media (hover: none) {
+  .town-help-touch { display: inline; }
+  .town-help-keys { display: none; }
+}
+.town-end {
+  position: absolute;
+  inset: auto 0 0;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+.town-close {
+  position: absolute;
+  inset: 0.5rem 0.5rem auto auto;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+@media (max-width: 40rem) {
+  .town-end { padding: 1rem; }
+  .town-end .btn { padding-inline: 1rem; }
+}
+.town-hud[hidden],
+.town-help[hidden],
+.town-end[hidden],
+.town-caption a[hidden] {
+  display: none;
+}
+@media (min-width: 64rem) {
+  /* El escenario se sale de su columna; los textos de encima no */
+  .town-hud { inset-inline: 9%; }
+}
+.town-tabs {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.25rem;
+  min-height: 3rem;
+}
+.town-tabs [data-tab] {
+  min-height: 2.75rem;
+  color: var(--color-muted);
+  font-weight: 600;
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 8px;
+  transition: color 200ms ease, text-decoration-color 200ms ease;
+}
+.town-tabs [data-tab]:hover {
+  color: var(--color-foreground);
+}
+.town-tabs [data-tab][aria-pressed='true'] {
+  color: var(--color-foreground);
+  text-decoration-color: var(--color-primary);
+}
+.town-play {
+  margin-left: auto;
+}
+@media (max-width: 47.99rem) {
+  /* En celular el botón ocupa su propia fila completa */
+  .town-tabs { justify-content: space-between; row-gap: 0.5rem; }
+  .town-play { width: 100%; }
+}
+/* Conserva su espacio mientras carga y mientras se juega: nada salta */
+.town-play[hidden] {
+  display: inline-flex;
+  visibility: hidden;
+}
+.town-caption {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 5.25rem;
+  margin-top: 0.25rem;
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+.town-caption p { padding-top: 0.5rem; }
+
+/* ——— Gafete ——— */
+.badge {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  perspective: 1100px;
+}
+.badge-strap {
+  flex: none;
+  width: 2.125rem;
+  height: clamp(4.5rem, 9vw, 8.5rem);
+  background: linear-gradient(90deg, #6fbd95 12%, var(--color-primary) 12% 88%, #6fbd95 88%);
+  transform-origin: 50% 0;
+}
+.badge-card {
+  width: min(20.5rem, 74vw);
+  margin-top: -0.875rem;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+.badge-card:active { cursor: grabbing; }
+.badge-card:focus-visible {
+  outline-color: var(--color-foreground);
+  outline-offset: 8px;
+}
+.badge-body {
+  position: relative;
+  display: block;
+  transform-style: preserve-3d;
+}
+.badge-face {
+  display: flex;
+  flex-direction: column;
+  padding: 2.75rem 1rem 1.25rem;
+  border-radius: 14px;
+  background: var(--color-surface-light);
+  box-shadow: 0 34px 50px -22px rgb(0 0 0 / 0.6);
+  color: var(--color-background);
+  text-align: left;
+  backface-visibility: hidden;
+}
+.badge-back {
+  position: absolute;
+  inset: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-inline: 1.5rem;
+  background: var(--color-background);
+  color: var(--color-primary);
+  transform: rotateY(180deg);
+}
+.badge-back .badge-slot { background: var(--color-jade-deep); }
+.badge-back .badge-role { color: var(--color-muted); }
+.badge-slot {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  width: 3.25rem;
+  height: 0.75rem;
+  margin-left: -1.625rem;
+  border-radius: 1rem;
+  background: #14261e;
+}
+.badge-front img {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  object-fit: cover;
+  object-position: 50% 45%;
+  pointer-events: none;
+}
+.badge-name {
+  margin-top: 1rem;
+  font-size: 1.625rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+.badge-role {
+  margin-top: 0.25rem;
+  color: var(--color-muted-ink);
+  line-height: 1.4;
+}
+.badge-note {
+  color: var(--color-foreground);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+/* ——— Monograma ——— */
+.mark3d {
+  position: relative;
+  aspect-ratio: 1.4;
+}
+.mark3d canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.mark3d canvas:active { cursor: grabbing; }
+.mark3d-flat {
+  position: absolute;
+  inset: 0;
+  width: 84%;
+  height: 100%;
+  margin: auto;
+  color: var(--color-primary);
+}
+.mark3d[data-ready] canvas { opacity: 1; }
+.mark3d[data-ready] .mark3d-flat { visibility: hidden; }
+
+/* ——— Secretos ——— */
+.toast {
+  position: fixed;
+  inset: auto 1.25rem 1.25rem;
+  z-index: 50;
+  width: fit-content;
+  max-width: 26rem;
+  margin-inline: auto;
+  padding: 0.875rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--color-surface-light);
+  color: var(--color-background);
+  font-weight: 600;
+  line-height: 1.4;
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: opacity 260ms ease, transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.toast[data-open] {
+  opacity: 1;
+  transform: none;
+}

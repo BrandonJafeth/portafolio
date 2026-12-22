@@ -27,6 +27,13 @@ gallery:
 related:
   slug: jessica-ramirez-psicologa
   label: "Another website for a psychologist: Jessica Ramírez"
+phases:
+  - { label: "Requirements", time: "1 week", days: 5 }
+  - { label: "Tools", time: "3 days", days: 3 }
+  - { label: "Design", time: "1 week", days: 5 }
+  - { label: "Development", time: "2 weeks", days: 10 }
+  - { label: "Testing and fixes", time: "3 days", days: 3 }
+  - { label: "Handover", time: "2 days", days: 2 }
 todos:
   - "Role: which part Brandon did"
   - "Year: 2026 according to git history; confirm"

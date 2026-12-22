@@ -5,6 +5,8 @@ slug: jessica-ramirez-psicologa
 summary: "New website for a psychologist in San José, built to show up on Google and get messages on WhatsApp."
 types: [web]
 featured: true
+short: Psychologist
+layers: ["Astro + Tailwind", "Direct WhatsApp and local SEO", "Cloudflare"]
 order: 3
 status: live
 year: 2026
@@ -30,8 +32,16 @@ gallery:
 related:
   slug: daniela-rodriguez-psicologa
   label: "Another website for a psychologist: D. Rodríguez"
+metrics:
+  - label: "Lighthouse mobile: SEO"
+    value: "100"
+  - label: "Accessibility"
+    value: "100"
+  - label: "Best practices"
+    value: "100"
+  - label: "Performance"
+    value: "99"
 todos:
-  - "Lighthouse: decide whether to publish the scores"
   - "Google position: once Search Console has data"
 ---
 

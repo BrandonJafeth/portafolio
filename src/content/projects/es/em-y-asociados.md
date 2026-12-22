@@ -24,6 +24,14 @@ gallery:
     alt: "Página del equipo de abogados"
   - src: em-y-asociados/movil.webp
     alt: "Página de inicio en el celular"
+phases:
+  - { label: "Requerimientos", time: "1 semana", days: 5 }
+  - { label: "Sesión de fotos", time: "1 día", days: 1 }
+  - { label: "Herramientas", time: "3 días", days: 3 }
+  - { label: "Diseño", time: "1 semana", days: 5 }
+  - { label: "Desarrollo", time: "2 semanas", days: 10 }
+  - { label: "Pruebas y ajustes", time: "3 días", days: 3 }
+  - { label: "Entrega", time: "2 días", days: 2 }
 todos:
   - "Rol: qué parte hizo Brandon"
   - "Año: 2026 según el historial de git; confirmar"

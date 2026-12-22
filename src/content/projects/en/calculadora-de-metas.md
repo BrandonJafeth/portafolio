@@ -16,11 +16,9 @@ stack:
 hosting: "Vercel"
 url: https://calcular-metas.vercel.app/
 repo: https://github.com/BrandonJafeth/Calcular-Metas
-cover: calculadora-de-metas/cover.webp
+cover: calculadora-de-metas/distribucion.webp
 coverAlt: "Sales Goal Calculator panel with the overall goal and hourly distribution"
 gallery:
-  - src: calculadora-de-metas/distribucion.webp
-    alt: "Overall goal, today’s sales and hourly distribution"
   - src: calculadora-de-metas/asesor.webp
     alt: "Salesperson’s view with their daily goal and progress"
 metrics:

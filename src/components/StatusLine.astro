@@ -8,19 +8,17 @@ interface Props {
 const { lang } = Astro.props;
 ---
 
-<div class="hidden border-b border-border lg:block">
-  <div class="wrap technical-label flex h-9 items-center justify-between">
-    {
-      site.availability.open && (
-        <span class="flex items-center gap-2">
-          <span class="size-1.5 rounded-full bg-primary" />
-          {site.availability.label[lang]}
-        </span>
-      )
-    }
-    <span class="ml-auto">{t(lang).statusPlace} · <span data-clock class="tabular-nums"></span> GMT-6</span>
-  </div>
-</div>
+<p class="technical-label mt-8 flex flex-wrap items-center gap-x-2">
+  {
+    site.availability.open && (
+      <>
+        <span class="size-1.5 rounded-full bg-primary" />
+        {site.availability.label[lang]} ·
+      </>
+    )
+  }
+  <span>{t(lang).statusPlace} · <span data-clock class="tabular-nums"></span> GMT-6</span>
+</p>
 
 <script>
   import { site } from '@/data/site';

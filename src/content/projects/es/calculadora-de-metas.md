@@ -15,11 +15,9 @@ stack:
 hosting: "Vercel"
 url: https://calcular-metas.vercel.app/
 repo: https://github.com/BrandonJafeth/Calcular-Metas
-cover: calculadora-de-metas/cover.webp
+cover: calculadora-de-metas/distribucion.webp
 coverAlt: "Panel de la Calculadora de Metas con la meta global y la distribución por hora"
 gallery:
-  - src: calculadora-de-metas/distribucion.webp
-    alt: "Meta global, ventas del día y distribución por hora"
   - src: calculadora-de-metas/asesor.webp
     alt: "Vista del asesor con su meta del día y su avance"
 metrics:

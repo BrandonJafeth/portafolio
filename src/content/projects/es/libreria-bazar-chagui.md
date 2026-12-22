@@ -4,6 +4,8 @@ slug: libreria-bazar-chagui
 summary: "Catálogo en línea de una librería en Hatillo y el panel con el que administran sus productos."
 types: [web, system]
 featured: true
+short: Librería
+layers: ["Astro + React", "Catálogo y panel de productos", "Supabase + Cloudinary"]
 order: 2
 status: live
 year: 2026

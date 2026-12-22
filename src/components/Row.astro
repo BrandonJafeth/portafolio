@@ -1,0 +1,38 @@
+---
+import Peek from './Peek.astro';
+import Shot from './Shot.astro';
+import { ratio } from '@/lib/shots';
+
+/**
+ * Fila de capturas enteras: el ancho se reparte según la proporción de cada una,
+ * así todas miden lo mismo de alto sin recortar ninguna. En celular van una debajo de otra, salvo con `keep`.
+ */
+interface Props {
+  /** `long`: captura larga del mismo sitio, que se recorre al bajar */
+  shots: { src: string; alt: string; long?: string }[];
+  /** Ancho de la fila en vw o px, para elegir el tamaño de imagen */
+  span?: number;
+  /** Mantiene la fila en celular */
+  keep?: boolean;
+  class?: string;
+}
+const { shots, span = 1240, keep = false, class: className } = Astro.props;
+const total = shots.reduce((sum, { src }) => sum + ratio(src), 0);
+const sizes = (src: string) => {
+  const part = ratio(src) / total;
+  return `(min-width: 1320px) ${Math.round(span * part)}px, (min-width: 768px) ${Math.round(92 * part)}vw, ${keep ? Math.round(88 * part) : 92}vw`;
+};
+---
+
+<div class:list={['row', keep && 'row-keep', className]}>
+  {
+    shots.map(({ src, alt, long }) => {
+      const tall = ratio(src) < 1 ? 'row-tall' : undefined;
+      return long ? (
+        <Peek frame={src} src={long} alt={alt} widths={tall ? [200, 320, 480] : [400, 640, 900, 1200]} sizes={sizes(src)} class={tall} />
+      ) : (
+        <Shot src={src} alt={alt} widths={[200, 320, 480, 640, 900, 1200]} sizes={sizes(src)} style={`--ratio:${ratio(src)}`} class={tall} />
+      );
+    })
+  }
+</div>

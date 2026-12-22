@@ -1,0 +1,321 @@
+---
+import { getImage, Image } from 'astro:assets';
+import poster from '@/assets/pueblo.webp';
+import Icon from './Icon.astro';
+import { waLink } from '@/data/site';
+import { getProjectPath, t, type Lang } from '@/i18n';
+import type { Project } from '@/lib/projects';
+import { getShot } from '@/lib/shots';
+
+/**
+ * Hero: un pueblo en 3D donde cada edificio es un negocio con su sitio real en la pantalla.
+ * Se puede recorrer con las pestañas o jugar: se va la luz y hay que llegar a cada uno para ponerlo en línea.
+ * La primera pintura es una imagen del mismo pueblo; sin JavaScript o sin WebGL, se queda esa.
+ */
+interface Props {
+  lang: Lang;
+  projects: Project[];
+}
+const { lang, projects } = Astro.props;
+const { home, common } = t(lang);
+const { game } = home;
+const items = await Promise.all(
+  projects.map(async ({ data }) => ({
+    slug: data.slug,
+    title: data.title,
+    short: data.short!,
+    href: getProjectPath(data.slug, lang),
+    where: data.url ? new URL(data.url).host.replace(/^www\./, '') : home.demo,
+    stack: data.layers!.join(' · '),
+    image: (await getImage({ src: getShot(`${data.slug}/pantalla.webp`), width: 1024, format: 'webp', quality: 80 })).src,
+  })),
+);
+---
+
+<div class="town" data-town data-online={game.online} data-count={game.count} data-play-label={game.play} data-loading={game.loading}>
+  <div class="town-stage" data-stage>
+    <Image src={poster} alt={game.alt} widths={[480, 800, 1200, 1500]} sizes="(min-width: 1024px) 780px, 100vw" quality={82} loading="eager" fetchpriority="high" class="town-poster" data-poster />
+    <canvas class="town-canvas" aria-hidden="true" data-canvas></canvas>
+    <div class="town-hud" data-hud hidden>
+      <p><span data-hud-count></span> <span class="tabular-nums" data-hud-time>0:00.0</span></p>
+      <button type="button" data-quit>{game.quit}</button>
+    </div>
+    <p class="town-help" data-help hidden>
+      <span class="town-help-keys">{game.helpKeys}</span>
+      <span class="town-help-touch">{game.helpTouch}</span>
+    </p>
+    <div class="town-end" data-end tabindex="-1" hidden>
+      <p class="pr-10 text-[clamp(20px,2.4vw,32px)] leading-[1.1] font-bold tracking-[-0.03em]">{game.won} <span class="tabular-nums" data-end-time></span></p>
+      <p class="mt-1 text-muted" data-end-best data-best={game.best} data-record={game.record}></p>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a class="btn btn-primary" href={waLink('home', lang)} target="_blank" rel="noopener">{game.next}<span class="sr-only">{common.newTab}</span></a>
+        <button type="button" class="btn btn-secondary" data-again>{game.again}</button>
+      </div>
+      <button type="button" class="town-close" aria-label={game.close} data-close><Icon name="close" /></button>
+    </div>
+  </div>
+  <p class="sr-only" aria-live="polite" data-live></p>
+
+  <div class="town-tabs">
+    <div class="contents" role="group" aria-label={home.stackLabel}>
+      {
+        items.map((item) => (
+          <button type="button" aria-pressed="false" data-tab data-slug={item.slug} data-image={item.image} data-title={item.title} data-href={item.href} data-caption={`${item.where} · ${item.stack}`}>
+            {item.short}
+            <span class="sr-only">: {item.title}</span>
+          </button>
+        ))
+      }
+    </div>
+    <button type="button" class="btn btn-secondary town-play" data-play hidden>{game.play}</button>
+  </div>
+  <div class="town-caption">
+    <p data-caption-text>{game.intro}</p>
+    <a class="link-arrow shrink-0" href={items[0].href} data-case hidden>
+      {home.work.viewCase}<span class="sr-only" data-case-name></span>
+      <Icon name="arrow" class="arrow" />
+    </a>
+  </div>
+</div>
+
+<script>
+  import { calm, hover, whenIdle } from '@/scripts/motion';
+  import { reveal } from '@/scripts/secrets';
+  import { clock, secretListener } from '@/lib/town';
+  import type { Game } from '@/scripts/town/game';
+
+  const root = document.querySelector<HTMLElement>('[data-town]')!;
+  const $ = <T extends HTMLElement = HTMLElement>(name: string) => root.querySelector<T>(`[data-${name}]`)!;
+  const stage = $('stage');
+  const canvas = $<HTMLCanvasElement>('canvas');
+  const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+  const play = $<HTMLButtonElement>('play');
+  const hud = $('hud');
+  const help = $('help');
+  const end = $('end');
+  const live = $('live');
+  const caption = $('caption-text');
+  const intro = caption.textContent!;
+  const caseLink = $<HTMLAnchorElement>('case');
+  let game: Game | undefined;
+
+  function select(index: number) {
+    const tab = tabs[index];
+    tabs.forEach((el, i) => el.setAttribute('aria-pressed', String(i === index)));
+    caption.textContent = tab?.dataset.caption ?? intro;
+    caseLink.hidden = !tab;
+    if (tab) {
+      caseLink.href = tab.dataset.href!;
+      caseLink.querySelector('[data-case-name]')!.textContent = `: ${tab.dataset.title}`;
+    }
+  }
+  function visit(index: number) {
+    // Con el pueblo sin cargar, la pestaña ya muestra su caso y el pickup sale al terminar
+    if (!game) void load();
+    if (game?.playing) quit();
+    end.hidden = true;
+    select(index);
+    game?.visit(index);
+  }
+
+  // Un solo recorrido por los negocios; se detiene en cuanto alguien interactúa
+  let timer = 0;
+  const stopTour = () => clearInterval(timer);
+  function startTour() {
+    let step = -1;
+    timer = window.setInterval(() => {
+      if (document.hidden || scrollY > innerHeight * 0.5) return;
+      if (++step < tabs.length) return visit(step);
+      stopTour();
+      select(-1);
+      game!.overview();
+    }, 5200);
+  }
+
+  const best = {
+    key: 'pueblo:mejor:v1',
+    get() {
+      try {
+        return Number(localStorage.getItem(this.key)) || Infinity;
+      } catch {
+        return Infinity;
+      }
+    },
+    set(value: number) {
+      try {
+        localStorage.setItem(this.key, String(value));
+      } catch {
+        // Sin almacenamiento no hay récord; el juego sigue igual
+      }
+    },
+  };
+  const count = (n: number) => root.dataset.count!.replace('{n}', String(n)).replace('{total}', String(tabs.length));
+
+  async function begin() {
+    await load();
+    if (!game) return;
+    stopTour();
+    select(-1);
+    end.hidden = true;
+    hud.hidden = help.hidden = false;
+    play.hidden = true;
+    $('hud-count').textContent = live.textContent = count(0);
+    $('hud-time').textContent = clock(0);
+    game.start();
+    $('quit').focus({ preventScroll: true });
+    // En pantallas bajas el pueblo puede quedar cortado: se acomoda antes de manejar
+    const { top, bottom } = stage.getBoundingClientRect();
+    if (top < 64 || bottom > innerHeight) stage.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+  }
+  function quit() {
+    game?.stop();
+    hud.hidden = help.hidden = true;
+    play.hidden = false;
+  }
+
+  tabs.forEach((tab, i) =>
+    tab.addEventListener('click', () => {
+      stopTour();
+      visit(i);
+    }),
+  );
+  play.addEventListener('click', begin);
+  $('again').addEventListener('click', begin);
+  $('quit').addEventListener('click', () => {
+    quit();
+    play.focus({ preventScroll: true });
+  });
+  $('close').addEventListener('click', () => {
+    end.hidden = true;
+    play.focus({ preventScroll: true });
+  });
+
+  const KEYS: Record<string, string> = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right' };
+
+  function sunrise() {
+    stopTour();
+    // De lejos se ven las lapas; en media partida la cámara ya está ahí
+    if (!game?.playing) {
+      select(-1);
+      game?.overview();
+    }
+    game?.sunrise();
+    reveal('puravida');
+    stage.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+  }
+
+  function listen(g: Game) {
+    // Las flechas solo se toman mientras se juega: el resto del tiempo bajan la página
+    addEventListener('keydown', (event) => {
+      if (!g.playing || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.key === 'Escape') {
+        quit();
+        play.focus({ preventScroll: true });
+      }
+      const key = KEYS[event.code];
+      if (!key) return;
+      event.preventDefault();
+      help.hidden = true;
+      g.key(key, true);
+    });
+    addEventListener('keyup', (event) => KEYS[event.code] && g.key(KEYS[event.code], false));
+    addEventListener('blur', () => Object.values(KEYS).forEach((key) => g.key(key, false)));
+
+    const press = secretListener();
+    addEventListener('keydown', ({ key, target }) => {
+      if ((target as HTMLElement).closest?.('input, textarea, select')) return;
+      if (press(key)) sunrise();
+    });
+    // Un toque elige o maneja; arrastrar de lado gira el pueblo
+    let from: { x: number; last: number; moved: boolean } | undefined;
+    canvas.addEventListener('pointerdown', (event) => {
+      if (!event.isPrimary || event.button) return;
+      stopTour();
+      from = { x: event.clientX, last: event.clientX, moved: false };
+      canvas.setPointerCapture(event.pointerId);
+    });
+    canvas.addEventListener('pointermove', (event) => {
+      if (from) {
+        if (Math.abs(event.clientX - from.x) > 6) from.moved = true;
+        if (from.moved && !g.playing) g.orbit((from.last - event.clientX) * 0.005);
+        from.last = event.clientX;
+      } else if (hover) canvas.style.cursor = { shop: 'pointer', garrobo: 'pointer', tree: 'pointer', ground: g.playing ? 'crosshair' : 'grab' }[g.hover(event.clientX, event.clientY) ?? 'ground'];
+    });
+    canvas.addEventListener('pointerup', (event) => {
+      if (from && !from.moved) {
+        help.hidden = true;
+        g.tap(event.clientX, event.clientY);
+      }
+      from = undefined;
+    });
+    canvas.addEventListener('pointercancel', () => (from = undefined));
+
+    const section = root.closest('section')!;
+    if (hover && !calm)
+      section.addEventListener('pointermove', ({ clientX, clientY }) => g.tilt(clientX / innerWidth - 0.5, clientY / innerHeight - 0.5), { passive: true });
+    if (!calm) addEventListener('scroll', () => scrollY < innerHeight && g.scroll(scrollY / innerHeight), { passive: true });
+
+    new IntersectionObserver(([entry]) => {
+      g.show(entry.isIntersecting);
+      if (!entry.isIntersecting && g.playing) quit();
+    }).observe(stage);
+  }
+
+  let loading: Promise<void> | undefined;
+  const load = () => (loading ??= build());
+  async function build() {
+    root.setAttribute('aria-busy', 'true');
+    play.textContent = root.dataset.loading!;
+    try {
+      const { createGame } = await import('@/scripts/town/game');
+      game = await createGame({
+        canvas,
+        calm,
+        sites: tabs.map(({ dataset }) => ({ slug: dataset.slug!, image: dataset.image! })),
+        onPick: visit,
+        onTime: (seconds) => ($('hud-time').textContent = clock(seconds)),
+        onOnline(index, n) {
+          $('hud-count').textContent = count(n);
+          live.textContent = `${tabs[index].dataset.title}: ${root.dataset.online}. ${count(n)}`;
+        },
+        onWin(seconds) {
+          const previous = best.get();
+          if (seconds < previous) best.set(seconds);
+          hud.hidden = help.hidden = true;
+          play.hidden = false;
+          $('end-time').textContent = clock(seconds);
+          const note = $('end-best');
+          note.textContent = seconds < previous ? note.dataset.record! : `${note.dataset.best} ${clock(previous)}`;
+          end.hidden = false;
+          end.focus({ preventScroll: true });
+        },
+        onGarrobo: () => reveal('garrobo'),
+        onTree: sunrise,
+      });
+    } catch (error) {
+      // Sin WebGL queda la imagen; las pestañas y los enlaces siguen sirviendo
+      console.info('Pueblo 3D no disponible:', error);
+      play.hidden = true;
+      return;
+    } finally {
+      root.removeAttribute('aria-busy');
+      play.textContent = root.dataset.playLabel!;
+    }
+    stage.setAttribute('data-ready', '');
+    play.hidden = false;
+    listen(game);
+    const chosen = tabs.findIndex((tab) => tab.getAttribute('aria-pressed') === 'true');
+    if (chosen >= 0) game.visit(chosen);
+    else if (!calm) startTour();
+    root.querySelector('.town-tabs')!.addEventListener('focusin', stopTour);
+    console.info('Hay tres secretos en este sitio. Pista del primero: ¿cómo se dice que todo está bien en Costa Rica? Escríbelo.');
+  }
+
+  // Con mouse se arma solo cuando el navegador queda libre. En celular son 600 KB y batería:
+  // se queda la imagen del pueblo y se arma al tocarla, al elegir un negocio o al jugar.
+  if (hover) whenIdle(load);
+  else {
+    play.hidden = false;
+    stage.addEventListener('click', load, { once: true });
+  }
+</script>

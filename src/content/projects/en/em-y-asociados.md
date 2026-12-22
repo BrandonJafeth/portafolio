@@ -25,6 +25,14 @@ gallery:
     alt: "Page about the team of lawyers"
   - src: em-y-asociados/movil.webp
     alt: "Home page on a phone"
+phases:
+  - { label: "Requirements", time: "1 week", days: 5 }
+  - { label: "Photo shoot", time: "1 day", days: 1 }
+  - { label: "Tools", time: "3 days", days: 3 }
+  - { label: "Design", time: "1 week", days: 5 }
+  - { label: "Development", time: "2 weeks", days: 10 }
+  - { label: "Testing and fixes", time: "3 days", days: 3 }
+  - { label: "Handover", time: "2 days", days: 2 }
 todos:
   - "Role: which part Brandon did"
   - "Year: 2026 according to git history; confirm"
