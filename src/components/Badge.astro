@@ -16,13 +16,14 @@ const { badge, about } = home;
 
 <div class="badge" data-badge>
   <span class="badge-strap" data-strap aria-hidden="true"></span>
-  <button type="button" class="badge-card" aria-pressed="false" aria-label={badge.flip} data-card>
+  <button type="button" class="badge-card" aria-pressed="false" data-card>
     <span class="badge-body" data-body>
       <span class="badge-face badge-front">
         <span class="badge-slot"></span>
         <Image src={portrait} alt={about.photoAlt} widths={[300, 450, 600, 760]} sizes="(min-width: 768px) 330px, 280px" quality={82} draggable="false" />
         <span class="badge-name">{site.name}</span>
         <span class="badge-role">{badge.role}</span>
+        <span class="sr-only">{badge.flip}</span>
       </span>
       <span class="badge-face badge-back" aria-hidden="true">
         <span class="badge-slot"></span>

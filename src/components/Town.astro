@@ -32,7 +32,7 @@ const items = await Promise.all(
 );
 ---
 
-<div class="town" data-town data-online={game.online} data-count={game.count}>
+<div class="town" data-town data-online={game.online} data-count={game.count} data-play-label={game.play} data-loading={game.loading}>
   <div class="town-stage" data-stage>
     <Image src={poster} alt={game.alt} widths={[480, 800, 1200, 1500]} sizes="(min-width: 1024px) 780px, 100vw" quality={82} loading="eager" fetchpriority="high" class="town-poster" data-poster />
     <canvas class="town-canvas" aria-hidden="true" data-canvas></canvas>
@@ -110,6 +110,8 @@ const items = await Promise.all(
     }
   }
   function visit(index: number) {
+    // Con el pueblo sin cargar, la pestaña ya muestra su caso y el pickup sale al terminar
+    if (!game) void load();
     if (game?.playing) quit();
     end.hidden = true;
     select(index);
@@ -149,7 +151,8 @@ const items = await Promise.all(
   };
   const count = (n: number) => root.dataset.count!.replace('{n}', String(n)).replace('{total}', String(tabs.length));
 
-  function begin() {
+  async function begin() {
+    await load();
     if (!game) return;
     stopTour();
     select(-1);
@@ -258,7 +261,11 @@ const items = await Promise.all(
     }).observe(stage);
   }
 
-  whenIdle(async () => {
+  let loading: Promise<void> | undefined;
+  const load = () => (loading ??= build());
+  async function build() {
+    root.setAttribute('aria-busy', 'true');
+    play.textContent = root.dataset.loading!;
     try {
       const { createGame } = await import('@/scripts/town/game');
       game = await createGame({
@@ -288,7 +295,11 @@ const items = await Promise.all(
     } catch (error) {
       // Sin WebGL queda la imagen; las pestañas y los enlaces siguen sirviendo
       console.info('Pueblo 3D no disponible:', error);
+      play.hidden = true;
       return;
+    } finally {
+      root.removeAttribute('aria-busy');
+      play.textContent = root.dataset.playLabel!;
     }
     stage.setAttribute('data-ready', '');
     play.hidden = false;
@@ -298,5 +309,13 @@ const items = await Promise.all(
     else if (!calm) startTour();
     root.querySelector('.town-tabs')!.addEventListener('focusin', stopTour);
     console.info('Hay tres secretos en este sitio. Pista del primero: ¿cómo se dice que todo está bien en Costa Rica? Escríbelo.');
-  });
+  }
+
+  // Con mouse se arma solo cuando el navegador queda libre. En celular son 600 KB y batería:
+  // se queda la imagen del pueblo y se arma al tocarla, al elegir un negocio o al jugar.
+  if (hover) whenIdle(load);
+  else {
+    play.hidden = false;
+    stage.addEventListener('click', load, { once: true });
+  }
 </script>

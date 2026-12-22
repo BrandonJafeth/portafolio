@@ -1,3 +1,4 @@
+import { prices, serviceGroups } from '@/data/prices';
 import { site } from '@/data/site';
 import { getPath, getProjectPath, t, type Lang } from '@/i18n';
 import type { RouteKey } from '@/i18n/routes';
@@ -28,13 +29,20 @@ export function servicesSchema(lang: Lang) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      ...list.map(({ title, text }) => ({
+      ...list.map(({ title, text }, i) => ({
         '@type': 'Service',
         name: title,
         serviceType: title,
         description: text,
         url: site.url + getPath('services', lang),
         areaServed: { '@type': 'Country', name: 'Costa Rica' },
+        offers: {
+          '@type': 'AggregateOffer',
+          priceCurrency: 'CRC',
+          lowPrice: Math.min(...serviceGroups[i].flatMap((g) => prices[g])),
+          highPrice: Math.max(...serviceGroups[i].flatMap((g) => prices[g])),
+          offerCount: serviceGroups[i].flatMap((g) => prices[g]).length,
+        },
         provider: { '@type': 'LocalBusiness', '@id': businessId, name: `${site.name} — Desarrollo web`, url: site.url, telephone: `+${site.whatsapp.number}`, address },
       })),
       {

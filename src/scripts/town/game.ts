@@ -44,6 +44,8 @@ export async function createGame(o: Options) {
   const renderer = new WebGLRenderer({ canvas: o.canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
+  // Leer el registro de cada shader obliga a esperar a la GPU: solo sirve al desarrollar
+  renderer.debug.checkShaderErrors = import.meta.env.DEV;
 
   const loader = new TextureLoader();
   const textures = await Promise.all(o.sites.map(({ image }) => loader.loadAsync(image)));
@@ -297,7 +299,7 @@ export async function createGame(o: Options) {
   // ——— Reloj: solo dibuja cuando se ve y hay algo que mover ———
   let frame = 0;
   let last = 0;
-  let visible = true;
+  let visible = false;
   const busy = () => playing || path.length > 0 || car.speed > 0 || dayGoal > 0 || runaway > 0 || performance.now() < awakeUntil;
   function tick(now: number) {
     frame = 0;
@@ -363,6 +365,15 @@ export async function createGame(o: Options) {
   const observer = new ResizeObserver(resize);
   observer.observe(o.canvas);
   resize();
+  // Primero se ubica la cámara; los shaders se compilan en paralelo y las imágenes suben de una en una, sin trabar la página
+  dress(0);
+  look(1);
+  for (const texture of textures) {
+    renderer.initTexture(texture);
+    await new Promise((done) => setTimeout(done));
+  }
+  await renderer.compileAsync(scene, camera);
+  visible = true;
   tick(performance.now());
 
   return {

@@ -40,6 +40,7 @@ const stacked = [second, first, ...rest];
 const cv = cvFor(lang);
 const facts = [
   [about.now, experience.timeline[0].role],
+  [experience.lookingLabel, experience.looking],
   [experience.educationTitle, `${experience.education[1][0]}, ${experience.education[1][1]}`],
   [experience.stackTitle, experience.stack.slice(0, 2).map(([, list]) => list).join(' · ').replaceAll(' / ', '\u00a0/\u00a0').replaceAll(' · ', '\u00a0· ')],
 ];

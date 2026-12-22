@@ -18,7 +18,7 @@ const cvs = [lang, otherLang(lang)].flatMap((l) => (site.cv[l] ? [{ href: site.c
   <div class="wrap pt-10 pb-20 md:pt-16 md:pb-28">
     <h1 class="text-[clamp(52px,12.5vw,184px)] leading-[0.9] font-bold tracking-[-0.06em]">{text.h1}</h1>
     <p class="mt-8 max-w-[46ch] text-lg text-muted md:text-xl md:leading-[1.5]">{text.text}</p>
-    <Todo lang={lang} items={text.lookingTodo} />
+    <p class="mt-6 max-w-[34ch] text-xl leading-[1.4] font-semibold md:text-2xl"><span class="text-primary">{text.lookingLabel}:</span> {text.looking.charAt(0).toLowerCase() + text.looking.slice(1)}.</p>
     <div class="mt-9 flex flex-wrap items-center gap-3">
       {
         cvs.map(({ href, label }, i) => (
@@ -41,19 +41,23 @@ const cvs = [lang, otherLang(lang)].flatMap((l) => (site.cv[l] ? [{ href: site.c
         ))
       }
     </div>
-    <Todo lang={lang} items={site.cv.en ? [] : ['CV actualizado en español e inglés (public/cv/)']} />
+    <Todo lang={lang} items={site.cv.en ? [] : ['CV en inglés (public/cv/)']} />
   </div>
 
   <section class="wrap pb-24 md:pb-36">
     <h2 class="sr-only">{text.timelineTitle}</h2>
     <ol class="grid gap-y-16 md:gap-y-24">
       {
-        text.timeline.map(({ date, role, place, text: detail }, i) => (
-          <li class={['', 'md:ml-[16.6%]', 'md:ml-[33.3%]'][i]}>
+        text.timeline.map(({ date, role, place, points }, i) => (
+          <li class={['', 'md:ml-[16.6%]', 'md:ml-[33.3%]', ''][i]}>
             <p class="font-mono text-sm text-primary">{date}</p>
             <h3 class="mt-2 max-w-[18ch] text-[clamp(30px,4.6vw,68px)] leading-[1.02] tracking-[-0.045em]">{role}</h3>
             <p class="mt-3 text-lg font-semibold">{place}</p>
-            {detail && <p class="mt-2 max-w-[52ch] text-lg text-muted">{detail}</p>}
+            {points.length > 0 && (
+              <ul class="mt-4 grid max-w-[58ch] list-disc gap-2 pl-5 text-lg leading-[1.5] text-muted marker:text-primary">
+                {points.map((point) => <li>{point}</li>)}
+              </ul>
+            )}
           </li>
         ))
       }
@@ -93,12 +97,11 @@ const cvs = [lang, otherLang(lang)].flatMap((l) => (site.cv[l] ? [{ href: site.c
       </section>
       <section class="lg:col-span-3">
         <h2 class="text-[26px]">{text.certsTitle}</h2>
-        <ul class="mt-7 grid gap-3">{text.certs.map((cert) => <li>{cert}</li>)}</ul>
+        <ul class="mt-7 grid gap-3">{text.certs.map(([cert, href]) => <li>{href ? <a class="underline underline-offset-4 hover:no-underline" href={href} target="_blank" rel="noopener">{cert}<span class="sr-only">{common.newTab}</span></a> : cert}</li>)}</ul>
       </section>
       <section class="lg:col-span-3">
         <h2 class="text-[26px]">{text.languagesTitle}</h2>
         <ul class="mt-7 grid gap-3">{text.languages.split(' · ').map((language) => <li>{language}</li>)}</ul>
-        <Todo lang={lang} items={text.languagesTodo} />
       </section>
       {
         site.dataPortfolio.live && (

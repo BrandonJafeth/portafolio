@@ -1,6 +1,7 @@
 ---
 import Demo from '@/components/Demo.astro';
 import Icon from '@/components/Icon.astro';
+import Prices from '@/components/Prices.astro';
 import Quote from '@/components/Quote.astro';
 import ReviewList from '@/components/ReviewList.astro';
 import Shot from '@/components/Shot.astro';
@@ -97,6 +98,8 @@ const pending = faq.items.filter(([, answer]) => !answer).map(([question]) => qu
 
   <ReviewList lang={lang} />
 
+  <Prices lang={lang} />
+
   <Quote lang={lang} />
 
   <section class="wrap grid gap-x-6 gap-y-4 pb-20 md:grid-cols-12 md:pb-32">
@@ -113,7 +116,7 @@ const pending = faq.items.filter(([, answer]) => !answer).map(([question]) => qu
           </details>
         ))
       }
-      <Todo lang={lang} items={[...pending, services.pricingTodo]} />
+      <Todo lang={lang} items={pending} />
     </div>
   </section>
 </BaseLayout>

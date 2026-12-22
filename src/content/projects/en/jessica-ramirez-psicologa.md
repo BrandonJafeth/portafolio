@@ -32,8 +32,16 @@ gallery:
 related:
   slug: daniela-rodriguez-psicologa
   label: "Another website for a psychologist: D. Rodríguez"
+metrics:
+  - label: "Lighthouse mobile: SEO"
+    value: "100"
+  - label: "Accessibility"
+    value: "100"
+  - label: "Best practices"
+    value: "100"
+  - label: "Performance"
+    value: "99"
 todos:
-  - "Lighthouse: decide whether to publish the scores"
   - "Google position: once Search Console has data"
 ---
 

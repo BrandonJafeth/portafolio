@@ -68,6 +68,7 @@ export const es = {
       alt: 'Pueblo en 3D con cuatro negocios. Cada edificio muestra en una pantalla el sitio o sistema real de ese cliente.',
       intro: 'Cada edificio es un cliente real. Elige uno o ponte a manejar.',
       play: 'Jugar',
+      loading: 'Cargando…',
       quit: 'Salir',
       helpKeys: 'Se fue la luz. Maneja con las flechas o WASD y pon cada negocio en línea.',
       helpTouch: 'Se fue la luz. Toca un negocio o la calle para manejar y ponerlo en línea.',
@@ -81,7 +82,7 @@ export const es = {
       close: 'Cerrar',
     },
     badge: {
-      flip: 'Voltear el gafete de Brandon Carrillo',
+      flip: 'Voltear el gafete',
       role: 'Desarrollador full stack',
       back: 'Si encontraste este gafete, escríbeme. Contesto yo, no un bot.',
     },
@@ -243,8 +244,75 @@ export const es = {
         },
       ],
     },
-    pricing: 'Cada proyecto se cotiza según lo que necesitas. Escríbeme y te respondo con una propuesta.',
-    pricingTodo: 'decidir si se publica “desde ₡…” por servicio',
+    pricing: 'Elige y te digo desde cuánto. El mensaje queda listo para enviar.',
+    /** Los montos están en src/data/prices.ts, en el mismo orden */
+    prices: {
+      title: 'Precios',
+      text: 'Son precios de partida, sin incluir el dominio. El monto final depende de lo que necesites y va por escrito en la propuesta.',
+      from: 'Desde',
+      month: 'al mes',
+      groups: [
+        {
+          title: 'Sitio completo',
+          rows: [
+            ['Informativo', 'Hasta 3 páginas: inicio, nosotros y contacto.'],
+            ['Corporativo', 'Hasta 6 páginas.'],
+            ['Administrable', 'Con panel para cambiar textos e imágenes.'],
+            ['Multiidioma', 'Con traducciones, SEO avanzado y animaciones.'],
+          ],
+        },
+        {
+          title: 'Landing page',
+          rows: [
+            ['Básica', 'De 1 a 3 secciones.'],
+            ['Estándar', 'De 4 a 6 secciones.'],
+            ['Avanzada', '7 secciones o más, con animaciones y SEO básico.'],
+            ['Con integraciones', 'Formularios, WhatsApp y correo conectados.'],
+          ],
+        },
+        {
+          title: 'Tienda en línea',
+          rows: [
+            ['Inicial', 'Menos de 30 productos, con pagos locales.'],
+            ['Estándar', 'Menos de 100 productos, con filtros e inventario.'],
+            ['Avanzada', 'Sincroniza existencias, ERP y correos de mercadeo.'],
+            ['Multivendedor', 'Varios vendedores y logística propia.'],
+          ],
+        },
+        {
+          title: 'Sistema o CRM',
+          rows: [
+            ['CRM inicial', 'Todos tus contactos en un solo lugar.'],
+            ['CRM con WhatsApp', 'Asigna clientes y manda recordatorios.'],
+            ['Sistema a la medida', 'Hecho para la forma en que trabaja tu negocio.'],
+            ['ERP completo', 'Toda la gestión de la empresa en un sistema.'],
+          ],
+        },
+        {
+          title: 'Automatización',
+          rows: [
+            ['Flujo básico', 'Por ejemplo, de un formulario a una hoja de cálculo, con aviso por correo.'],
+            ['Captación de clientes', 'Conecta WhatsApp, CRM y campañas.'],
+            ['Varios procesos', 'Conecta facturación, soporte, ventas y métricas.'],
+            ['Servidor n8n propio', 'Montaje en la nube y mantenimiento.'],
+          ],
+        },
+        {
+          title: 'Mantenimiento',
+          rows: [
+            ['Soporte web', 'Mejoras de seguridad y cambios pequeños.'],
+            ['Soporte y SEO', 'Incluye trabajo mensual para subir en Google.'],
+          ],
+        },
+        {
+          title: 'Apps',
+          rows: [
+            ['Diseño de la app', 'Prototipo interactivo en Figma.'],
+            ['Primera versión', 'App para iOS y Android.'],
+          ],
+        },
+      ],
+    },
     process: {
       title: 'Cómo trabajo',
       steps: [
@@ -259,9 +327,10 @@ export const es = {
       /** Sin respuesta (null) = pendiente de Brandon; solo se ve en desarrollo */
       items: [
         ['¿Trabajas con negocios fuera de Guanacaste?', 'Sí. Trabajo remoto con negocios de todo Costa Rica.'],
-        ['¿El dominio y el sitio quedan a mi nombre?', null],
-        ['¿Puedo actualizar el contenido yo mismo?', null],
-        ['¿Cuánto tarda un sitio?', null],
+        ['¿Cuánto cuesta un sitio web?', 'Una landing page cuesta desde ₡75 000. Un sitio completo, desde ₡250 000, y una tienda en línea, desde ₡450 000. El dominio lo pagas tú aparte.'],
+        ['¿El dominio y el sitio quedan a mi nombre?', 'Sí, los dos quedan a tu nombre. El costo del dominio corre por tu cuenta.'],
+        ['¿Puedo actualizar el contenido yo mismo?', 'Sí. Al publicar te enseño a usarlo.'],
+        ['¿Cuánto tarda un sitio?', 'Depende de la web que quieras y de sus requerimientos. En la propuesta te doy los tiempos por escrito.'],
       ] as [string, string | null][],
     },
     cta: '¿Hablamos de tu proyecto?',
@@ -270,51 +339,77 @@ export const es = {
     seo: {
       title: 'Experiencia y CV | Brandon Carrillo',
       description:
-        'Desarrollador full stack en Costa Rica: proyectos freelance en producción, Oracle APEX, PL/SQL y backend en .NET. Trayectoria, educación, stack y CV.',
+        'Desarrollador full stack y analista programador .NET en Costa Rica: C#, SQL Server, Oracle PL/SQL, React y TypeScript. Trayectoria, educación y CV.',
     },
     h1: 'Experiencia',
-    text: 'Desarrollador full stack: freelance en producción, Oracle APEX/PL/SQL y backend en .NET.',
-    lookingTodo: 'completar “Busco…”: tipo de rol, remoto, tiempo completo',
+    text: 'Más de 2 años analizando, diseñando y construyendo sistemas con C#, .NET, SQL Server y TypeScript.',
+    lookingLabel: 'Busco',
+    looking: 'Puesto de desarrollador full stack o analista de datos',
     timelineTitle: 'Trayectoria',
     timeline: [
       {
-        date: '2023 — hoy',
+        date: 'Ene 2024 — hoy',
         role: 'Desarrollador full stack freelance',
-        place: 'Remoto (Nicoya, CR)',
-        text: 'Sitios, paneles, CRMs y sistemas para negocios. Desde 2026 por cuenta propia; antes, dentro de One Out Solutions.',
+        place: 'One Out Solutions · Guanacaste',
+        points: [
+          'Punto de venta de escritorio para librerías: ventas, inventario, apartados e impresión de tiquetes.',
+          'Sitio y panel de una librería con más de 700 productos, en producción y con mejoras continuas.',
+          'Registro de ventas y tiquetes que reemplazó un proceso manual en Excel.',
+          'Base de datos del sistema administrativo de una constructora en SQL Server: modelo en 3FN, procedimientos, vistas y triggers en T-SQL.',
+        ] as string[],
       },
       {
         date: 'Jul — Nov 2025',
-        role: 'Full Stack / Oracle APEX Developer',
+        role: 'Ingeniero de software',
         place: 'CRCCODING · Heredia',
-        text: 'Landing de billetera digital, mejoras de interfaces en Oracle APEX, PL/SQL y un proceso ETL.',
+        points: [
+          'Procedimientos almacenados y validaciones en PL/SQL sobre Oracle, con arquitectura multiempresa.',
+          'Módulo ETL de Excel a Oracle que eliminó el ingreso manual, registro por registro.',
+          'Optimización de consultas SQL para grandes volúmenes de información.',
+        ] as string[],
+      },
+      {
+        date: 'Mar 2024 — Jun 2025',
+        role: 'Desarrollador full stack .NET',
+        place: 'Hogar de Ancianos Nuestra Señora del Rosario · Santa Cruz',
+        points: [
+          'Todo el backend en C# con ASP.NET Core y Entity Framework: API REST de más de 60 controladores.',
+          'Notificaciones en tiempo real con SignalR, reportes en PDF, correo y Google Drive.',
+          'Acceso con JWT, roles y políticas de autorización; pruebas con xUnit y despliegue con Docker.',
+        ] as string[],
       },
       {
         date: 'Feb 2022 — May 2026',
         role: 'Tutor académico',
         place: 'Universidad Nacional de Costa Rica',
-        text: '',
+        points: [] as string[],
       },
     ],
     educationTitle: 'Educación',
     education: [
-      ['Licenciatura en Ingeniería en Sistemas de Información', 'UNA', 'En curso'],
+      ['Licenciatura en Ingeniería en Sistemas de Información', 'UNA', '2026 — hoy, en curso'],
       ['Bachillerato en Ingeniería en Sistemas de Información', 'UNA', 'Graduado, mayo 2026'],
       ['Diplomado en Programación de Aplicaciones Informáticas', 'UNA', '2022 — 2024'],
     ],
     certsTitle: 'Certificaciones',
-    certs: ['Scrum Fundamentals Certified (SFC)', 'Claude Code in Action (Anthropic)', 'Claude Code 101 (Anthropic)'],
+    certs: [
+      ['Scrum Fundamentals Certified (SFC)', 'https://www.scrumstudy.com/certification/verify?type=SFC&number=1023406'],
+      ['Claude Code in Action (Anthropic)', 'https://verify.skilljar.com/c/qixkqnqjegc9'],
+      ['Claude Code 101 (Anthropic)', ''],
+      ['Fundamentos de Análisis de Datos (MICITT-CECI)', ''],
+      ['RPA Automation (UiPath Community)', ''],
+    ],
     stackTitle: 'Stack',
     stack: [
       ['Frontend', 'Astro · React · Next.js · TypeScript · Tailwind CSS'],
-      ['Backend', 'Node.js · NestJS · C# / .NET · REST'],
+      ['Backend', 'Node.js · NestJS · C# / .NET · Entity Framework · SignalR · REST'],
+      ['Pruebas y equipo', 'xUnit · Swagger · Docker · Azure DevOps · Scrum · ClickUp'],
       ['Datos', 'PostgreSQL · Supabase · SQL Server · MySQL · Oracle / PL/SQL · Prisma'],
       ['Infra', 'Cloudflare (Workers, Pages, R2) · Vercel · Cloudinary · Resend · Git'],
       ['Móvil', 'Capacitor · Tauri (escritorio)'],
     ],
     languagesTitle: 'Idiomas',
-    languages: 'Español (nativo) · Inglés',
-    languagesTodo: 'nivel actual de inglés (meta B2)',
+    languages: 'Español (nativo) · Inglés básico (A2)',
     otherTitle: 'Otro',
     other: 'Portafolio de análisis de datos',
     projectsLink: 'Ver todos los proyectos',

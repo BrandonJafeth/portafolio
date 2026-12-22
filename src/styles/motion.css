@@ -1,6 +1,15 @@
 /* Movimiento plano: sitios que se recorren dentro de su pantalla, paneles que se abren y demostraciones de servicios.
    Lo ligado al scroll es CSS puro y corre fuera del hilo principal. Sin soporte o con movimiento reducido, todo queda completo. */
 
+/* Lo que está lejos de la pantalla no se maqueta hasta acercarse: la primera pintura cuesta menos de la mitad */
+main > section:nth-of-type(n + 2) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 125rem;
+}
+@media (min-width: 64rem) {
+  main > section:nth-of-type(n + 2) { contain-intrinsic-size: auto 75rem; }
+}
+
 /* ——— Pantalla con el sitio adentro ——— */
 .peek {
   aspect-ratio: var(--ratio);
@@ -76,7 +85,7 @@
   gap: 0.75rem;
   padding-block: 0.75rem;
 }
-.demo-row b { margin-left: auto; font-variant-numeric: tabular-nums; }
+.demo-row b { margin-left: auto; letter-spacing: 0; font-variant-numeric: tabular-nums; }
 .demo-check {
   display: grid;
   flex: none;
@@ -170,6 +179,9 @@
   .quote-bubble { min-height: 11rem; }
 }
 
+/* El trazo de ₡ es ancho: sin espacio negativo no toca la cifra */
+.price { letter-spacing: 0; font-variant-numeric: tabular-nums; }
+
 /* ——— Fases de un proyecto ——— */
 .phases { display: grid; }
 .phases li {
@@ -251,7 +263,7 @@
     }
 
     /* La reseña principal se va leyendo palabra por palabra */
-    @keyframes read { from { opacity: 0.28; } }
+    @keyframes read { from { opacity: 0.66; } }
     .reads { view-timeline-name: --reads; }
     .reads span {
       animation: read linear both;

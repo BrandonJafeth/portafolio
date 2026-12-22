@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import { colones, MONTHLY, prices } from '@/data/prices';
 import { site } from '@/data/site';
 import { getPath, t, type Lang } from '@/i18n';
 import { quoteMessage } from '@/lib/quote';
@@ -10,7 +11,8 @@ interface Props {
 }
 const { lang } = Astro.props;
 const { services, common } = t(lang);
-const { quote } = services;
+const { quote, prices: priceText } = services;
+const from = quote.groups[0].options.map((_, i) => `${priceText.from} ${colones(prices[i][0], lang)}${i === MONTHLY ? ` ${priceText.month}` : ''}`);
 const first = quoteMessage(quote.template, quote.groups.map(({ options }) => options[0][1]));
 const base = `https://wa.me/${site.whatsapp.number}?text=`;
 ---
@@ -28,7 +30,7 @@ const base = `https://wa.me/${site.whatsapp.number}?text=`;
               <div class="flex flex-wrap gap-2">
                 {options.map(([name, text], i) => (
                   <label class="chip">
-                    <input type="radio" name={`q${g}`} value={text} checked={i === 0} />
+                    <input type="radio" name={`q${g}`} value={text} checked={i === 0} data-price={g === 0 ? from[i] : undefined} />
                     {name}
                   </label>
                 ))}
@@ -39,6 +41,7 @@ const base = `https://wa.me/${site.whatsapp.number}?text=`;
       </form>
     </div>
     <div class="flex flex-col justify-end lg:col-span-5">
+      <p class="price mb-5 text-[clamp(26px,2.6vw,38px)] leading-[1.1] font-bold" aria-live="polite" data-from>{from[0]}</p>
       <p class="quote-bubble" aria-live="polite" data-message>{first}</p>
       <div class="mt-6 flex flex-wrap gap-3">
         <a class="btn btn-primary min-h-14 px-6 text-lg" href={base + encodeURIComponent(first)} target="_blank" rel="noopener" data-send>
@@ -58,11 +61,13 @@ const base = `https://wa.me/${site.whatsapp.number}?text=`;
   const root = document.querySelector<HTMLElement>('[data-quote]')!;
   const form = root.querySelector('form')!;
   const bubble = root.querySelector<HTMLElement>('[data-message]')!;
+  const from = root.querySelector<HTMLElement>('[data-from]')!;
   const send = root.querySelector<HTMLAnchorElement>('[data-send]')!;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function update() {
     const picked = [...form.querySelectorAll<HTMLInputElement>('input:checked')].map((input) => input.value);
+    from.textContent = form.querySelector<HTMLInputElement>('[data-price]:checked')!.dataset.price!;
     const message = quoteMessage(root.dataset.template!, picked);
     send.href = root.dataset.base! + encodeURIComponent(message);
     if (bubble.textContent === message) return;

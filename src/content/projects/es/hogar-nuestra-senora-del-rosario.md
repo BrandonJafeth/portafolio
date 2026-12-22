@@ -35,4 +35,6 @@ Todo el backend del sistema administrativo.
 - API en .NET / ASP.NET con DTOs, CQRS y patrón repositorio.
 - Transacciones para las operaciones que tocan varias tablas.
 - Rate limiting, autenticación JWT y control de acceso por roles.
+- API REST de más de 60 controladores, con pruebas en xUnit y despliegue con Docker.
+- Notificaciones en tiempo real con SignalR, reportes en PDF, correo y Google Drive.
 - Trabajo en equipo con Scrum en Azure DevOps.

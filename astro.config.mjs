@@ -26,6 +26,8 @@ export default defineConfig({
     '/about': { status: 301, destination: '/experiencia' },
     '/work': { status: 301, destination: '/proyectos' },
     '/resume': { status: 301, destination: '/experiencia' },
+    // Google tiene registrado el sitemap con este nombre
+    '/sitemap.xml': { status: 301, destination: '/sitemap-index.xml' },
     '/BrandonCarrillo_Cv.pdf': { status: 301, destination: '/cv/brandon-carrillo-cv-es.pdf' },
   },
   env: {

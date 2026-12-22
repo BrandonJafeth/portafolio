@@ -31,8 +31,16 @@ gallery:
 related:
   slug: daniela-rodriguez-psicologa
   label: "Otro sitio para psicólogas: D. Rodríguez"
+metrics:
+  - label: "Lighthouse móvil: SEO"
+    value: "100"
+  - label: "Accesibilidad"
+    value: "100"
+  - label: "Buenas prácticas"
+    value: "100"
+  - label: "Rendimiento"
+    value: "99"
 todos:
-  - "Lighthouse: decidir si se publican los puntajes"
   - "Posición en Google: cuando haya datos de Search Console"
 ---
 

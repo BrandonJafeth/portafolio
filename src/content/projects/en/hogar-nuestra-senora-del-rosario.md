@@ -36,4 +36,6 @@ The whole backend of the admin system.
 - .NET / ASP.NET API with DTOs, CQRS and the repository pattern.
 - Transactions for operations that touch several tables.
 - Rate limiting, JWT authentication and role-based access control.
+- REST API with over 60 controllers, tested with xUnit and deployed with Docker.
+- Real-time notifications with SignalR, PDF reports, email and Google Drive.
 - Teamwork with Scrum in Azure DevOps.
