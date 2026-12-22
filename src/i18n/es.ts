@@ -56,7 +56,7 @@ export const es = {
     seo: {
       title: 'Brandon Carrillo | Desarrollador full stack en Costa Rica',
       description:
-        'Sitios web y sistemas a la medida para negocios en Guanacaste y Costa Rica. Astro, React, Next.js, Supabase y .NET. Proyectos reales y reseñas.',
+        'Diseño páginas web y sistemas a la medida para negocios. Trabajo desde Nicoya, Guanacaste, para todo Costa Rica. Proyectos reales, precios y reseñas.',
     },
     h1: ['Construyo sitios web y sistemas', 'que los negocios usan todos los días.'],
     text: 'Soy Brandon Carrillo. Diseño, programo y mantengo sitios y sistemas a la medida.',
@@ -165,18 +165,18 @@ export const es = {
   },
   services: {
     seo: {
-      title: 'Desarrollo web para negocios en Costa Rica | B. Carrillo',
+      title: 'Diseño de páginas web en Costa Rica | Brandon Carrillo',
       description:
-        'Sitios web, tiendas en línea, sistemas y automatizaciones para negocios en Guanacaste y todo Costa Rica. Cotiza por WhatsApp.',
+        'Páginas web, tiendas en línea y sistemas para negocios en Guanacaste y todo Costa Rica. Mira los precios y cotiza por WhatsApp.',
     },
-    h1: 'Desarrollo web para negocios en Costa Rica',
+    h1: 'Páginas web y sistemas para negocios en Costa Rica',
     text: 'Trabajas directamente conmigo, de la primera reunión al mantenimiento.',
     includes: 'Incluye',
     examples: 'Ejemplos',
     list: [
       {
         title: 'Sitios web',
-        text: 'Landing pages, sitios completos y tiendas en línea para negocios que necesitan que los encuentren y les escriban.',
+        text: 'Diseño web para negocios que necesitan que los encuentren y les escriban: landing pages, páginas web completas y tiendas en línea.',
         includes: 'Diseño a la medida, textos ordenados, SEO local, WhatsApp directo, Google Maps, carga rápida.',
         examples: [
           ['Jessica Ramírez Psicóloga', 'jessica-ramirez-psicologa'],
@@ -327,7 +327,7 @@ export const es = {
       /** Sin respuesta (null) = pendiente de Brandon; solo se ve en desarrollo */
       items: [
         ['¿Trabajas con negocios fuera de Guanacaste?', 'Sí. Trabajo remoto con negocios de todo Costa Rica.'],
-        ['¿Cuánto cuesta un sitio web?', 'Una landing page cuesta desde ₡75 000. Un sitio completo, desde ₡250 000, y una tienda en línea, desde ₡450 000. El dominio lo pagas tú aparte.'],
+        ['¿Cuánto cuesta una página web en Costa Rica?', 'Una landing page cuesta desde ₡75 000. Un sitio completo, desde ₡250 000, y una tienda en línea, desde ₡450 000. El dominio lo pagas tú aparte.'],
         ['¿El dominio y el sitio quedan a mi nombre?', 'Sí, los dos quedan a tu nombre. El costo del dominio corre por tu cuenta.'],
         ['¿Puedo actualizar el contenido yo mismo?', 'Sí. Al publicar te enseño a usarlo.'],
         ['¿Cuánto tarda un sitio?', 'Depende de la web que quieras y de sus requerimientos. En la propuesta te doy los tiempos por escrito.'],
