@@ -41,6 +41,8 @@ const projects = defineCollection({
     layers: z.tuple([z.string(), z.string(), z.string()]).optional(),
     /** Solo datos reales */
     metrics: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+    /** Fases con su duración; `days` son días hábiles y da el largo de la barra */
+    phases: z.array(z.object({ label: z.string(), time: z.string(), days: z.number() })).default([]),
     related: z.object({ slug: z.string(), label: z.string() }).optional(),
     /** false = aparece en la lista, sin página propia */
     page: z.boolean().default(true),

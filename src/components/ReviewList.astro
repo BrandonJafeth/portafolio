@@ -20,14 +20,24 @@ const spots = [
 ];
 ---
 
-<section class="on-light unfold bg-surface-light text-background">
+<section class="on-light bg-surface-light text-background">
   <div class="wrap py-20 md:py-28">
     <h2 class="sr-only">{home.reviews.title}</h2>
     <ul class="grid gap-x-6 gap-y-14 md:grid-cols-12 md:gap-y-16">
       {
         reviews.map(({ data }, i) => (
           <li class={spots[i % spots.length]}>
-            <blockquote lang="es" class="font-medium text-pretty">{data.texto}</blockquote>
+            {i === 0 ? (
+              <blockquote lang="es" class="reads font-medium text-pretty">
+                {data.texto.split(' ').map((word, w, all) => (
+                  <Fragment>
+                    <span style={`--w:${(w / all.length).toFixed(3)}`}>{word}</span>{' '}
+                  </Fragment>
+                ))}
+              </blockquote>
+            ) : (
+              <blockquote lang="es" class="font-medium text-pretty">{data.texto}</blockquote>
+            )}
             <p class="mt-5 flex flex-wrap items-center gap-x-3 text-base leading-normal tracking-normal">
               <span class="font-bold">{data.nombre}</span>
               <Stars count={data.estrellas} lang={lang} />

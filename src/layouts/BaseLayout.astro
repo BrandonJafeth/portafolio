@@ -3,6 +3,7 @@ import '@/styles/global.css';
 import manrope from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import Footer from '@/components/Footer.astro';
 import Header from '@/components/Header.astro';
+import Toast from '@/components/Toast.astro';
 import { site } from '@/data/site';
 import { alternatesFor, t, type Lang } from '@/i18n';
 
@@ -61,30 +62,10 @@ const ogImage = new URL(image, site.url).href;
       <slot />
     </main>
     <Footer lang={lang} />
+    <Toast lang={lang} />
     <script>
       import { startScroll } from '@/scripts/motion';
       startScroll();
-      // Inclinación 3D con el cursor en las capturas marcadas
-      if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
-        for (const el of document.querySelectorAll<HTMLElement>('[data-tilt]')) {
-          let frame = 0;
-          el.addEventListener('pointermove', ({ clientX, clientY }) => {
-            if (frame) return;
-            frame = requestAnimationFrame(() => {
-              frame = 0;
-              const box = el.getBoundingClientRect();
-              el.style.setProperty('--ty', `${(((clientX - box.left) / box.width - 0.5) * 14).toFixed(1)}deg`);
-              el.style.setProperty('--tx', `${((0.5 - (clientY - box.top) / box.height) * 12).toFixed(1)}deg`);
-            });
-          });
-          el.addEventListener('pointerleave', () => {
-            cancelAnimationFrame(frame);
-            frame = 0;
-            el.style.removeProperty('--ty');
-            el.style.removeProperty('--tx');
-          });
-        }
-      }
       // Eventos con fecha: el estado cambia solo cuando terminan
       for (const el of document.querySelectorAll<HTMLElement>('[data-ends-at]')) {
         if (Date.now() > Date.parse(el.dataset.endsAt!)) el.textContent = el.dataset.ended!;

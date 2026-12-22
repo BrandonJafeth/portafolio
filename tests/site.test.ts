@@ -68,7 +68,7 @@ describe('proyectos', () => {
           .filter((p) => p.id.startsWith(`${lang}/`))
           .map(({ data }) => [
             data.slug,
-            { ...data, title: 0, summary: 0, seoTitle: 0, short: Boolean(data.short), layers: data.layers?.length, coverAlt: 0, client: 0, role: 0, team: 0, galleryNote: 0, todos: 0, stack: data.stack.length, hosting: 0, metrics: data.metrics.length, related: data.related?.slug, gallery: data.gallery.map((g) => g.src) },
+            { ...data, title: 0, summary: 0, seoTitle: 0, short: Boolean(data.short), layers: data.layers?.length, coverAlt: 0, client: 0, role: 0, team: 0, galleryNote: 0, todos: 0, stack: data.stack.length, hosting: 0, metrics: data.metrics.length, related: data.related?.slug, phases: (data.phases ?? []).map((p) => p.days), gallery: data.gallery.map((g) => g.src) },
           ]),
       );
     expect(facts('en')).toEqual(facts('es'));

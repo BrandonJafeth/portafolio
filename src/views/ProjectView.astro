@@ -3,7 +3,9 @@ import { getImage } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import ClosingCta from '@/components/ClosingCta.astro';
 import Icon from '@/components/Icon.astro';
+import Phases from '@/components/Phases.astro';
 import ProjectSpec from '@/components/ProjectSpec.astro';
+import Row from '@/components/Row.astro';
 import Shot from '@/components/Shot.astro';
 import Stars from '@/components/Stars.astro';
 import Todo from '@/components/Todo.astro';
@@ -12,7 +14,7 @@ import { getProjectPath, t, type Lang } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { typeLabel, type Project } from '@/lib/projects';
 import { projectSchema } from '@/lib/schema';
-import { getShot } from '@/lib/shots';
+import { getShot, ratio } from '@/lib/shots';
 
 interface Props {
   lang: Lang;
@@ -27,15 +29,15 @@ const { Content } = await render(project);
 const review = (await getCollection('reviews')).find((r) => r.data.proyecto === data.slug)?.data;
 
 const og = await getImage({ src: getShot(data.cover!), width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpg', quality: 80 });
-const ratio = (src: string) => getShot(src).width / getShot(src).height;
-const isPortrait = (src: string) => ratio(src) < 1;
-const wide = data.gallery.filter((shot) => !isPortrait(shot.src));
-const tall = data.gallery.filter((shot) => isPortrait(shot.src));
-// Una sola captura de celular no se deja suelta: va junto a la primera de escritorio,
-// con columnas proporcionales para que midan lo mismo de alto sin recortarlas
-const pair = tall.length === 1 && wide.length > 0 ? ([wide.shift()!, tall.shift()!] as const) : null;
-// Con cantidad impar, la primera ocupa todo el ancho (tres junto a la pareja van en una fila de tres)
-const fullFirst = wide.length % 2 === 1 && !(pair && wide.length === 3);
+const wide = data.gallery.filter(({ src }) => ratio(src) >= 1);
+const tall = data.gallery.filter(({ src }) => ratio(src) < 1);
+// Cada fila reparte el ancho según la proporción de sus capturas: ninguna se recorta.
+// Un celular solo acompaña a la primera de escritorio; con cantidad impar, la primera va sola.
+const rows: (typeof wide)[] = [];
+if (tall.length === 1 && wide.length > 0) rows.push([wide.shift()!, tall.shift()!]);
+if (rows.length && wide.length === 3) rows.push(wide.splice(0));
+if (wide.length % 2) rows.push(wide.splice(0, 1));
+while (wide.length) rows.push(wide.splice(0, 2));
 const heading = 'text-[24px] tracking-[-0.03em] md:text-[28px]';
 const links = [
   { label: caseUi.visit, href: data.url },
@@ -57,12 +59,12 @@ const links = [
         <p class="max-w-[46ch] text-lg text-muted md:text-xl md:leading-[1.5]">{data.summary}</p>
         <p class="text-muted">{[typeLabel(project, lang), data.year].filter(Boolean).join(' · ')}</p>
       </div>
-      <div class="flatten mt-10 md:mt-14">
+      <div class="mt-9 md:mt-14">
         <Shot
           src={data.cover!}
           alt={data.coverAlt!}
           sizes="(min-width: 1320px) 1240px, 92vw"
-          class="w-full border-0!"
+          class="w-full"
           style={`view-transition-name:cover-${data.slug}`}
           priority
         />
@@ -76,6 +78,8 @@ const links = [
     <div class="wrap mt-16 md:mt-24">
       <div class="case-body"><Content /></div>
     </div>
+
+    {data.phases.length > 0 && <Phases phases={data.phases} title={caseUi.phases} />}
 
     {
       data.metrics.length > 0 && (
@@ -100,24 +104,10 @@ const links = [
             <h2 class={heading}>{caseUi.gallery}</h2>
             {data.galleryNote && <p class="text-sm text-muted">{data.galleryNote}</p>}
           </div>
-          {pair && (
-            <div class="mt-8 grid gap-4 md:gap-6" style={`grid-template-columns:${pair.map((shot) => `${ratio(shot.src)}fr`).join(' ')}`}>
-              <Shot {...pair[0]} sizes="(min-width: 1320px) 910px, 68vw" class="w-full" />
-              <Shot {...pair[1]} sizes="(min-width: 1320px) 304px, 23vw" widths={[200, 304, 456, 608]} class="w-full" />
-            </div>
-          )}
-          {wide.length > 0 && (
-            <div class:list={[pair ? 'mt-4 md:mt-6' : 'mt-8', 'grid items-start gap-4 md:gap-6', wide.length === 3 && pair ? 'md:grid-cols-3' : 'md:grid-cols-2']}>
-              {wide.map((shot, i) => (
-                <Shot
-                  {...shot}
-                  sizes={
-                    fullFirst && i === 0
-                      ? '(min-width: 1320px) 1240px, 92vw'
-                      : '(min-width: 1320px) 610px, (min-width: 768px) 46vw, 92vw'
-                  }
-                  class={`w-full${fullFirst && i === 0 ? ' md:col-span-2' : ''}`}
-                />
+          {rows.length > 0 && (
+            <div class="mt-6 grid gap-4 md:mt-8 md:gap-6">
+              {rows.map((shots) => (
+                <Row shots={shots} />
               ))}
             </div>
           )}

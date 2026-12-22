@@ -16,13 +16,11 @@ stack:
   - "MySQL"
   - "Azure DevOps"
 repo: https://github.com/BrandonJafeth/Nuestra-Senora-Del-Rosario-Frontend
-cover: hogar-nuestra-senora-del-rosario/cover.webp
+cover: hogar-nuestra-senora-del-rosario/inicio.webp
 coverAlt: "Página de inicio del sitio del Hogar de Ancianos Nuestra Señora del Rosario"
 gallery:
   - src: hogar-nuestra-senora-del-rosario/solicitud.webp
     alt: "Formulario de solicitud de ingreso al hogar"
-  - src: hogar-nuestra-senora-del-rosario/inicio.webp
-    alt: "Página de inicio del sitio informativo"
 todos:
   - "El dominio nuestrasenorainformativo.com ya no existe (NXDOMAIN): se quitó el enlace al sitio"
   - "Año: el repo va de agosto 2024 a junio 2025; confirmar"

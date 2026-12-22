@@ -1,0 +1,33 @@
+---
+import type { Project } from '@/lib/projects';
+
+/** Fases de un proyecto en el tiempo: cada barra empieza donde termina la anterior y mide lo que duró. */
+interface Props {
+  phases: Project['data']['phases'];
+  title: string;
+}
+const { phases, title } = Astro.props;
+const total = phases.reduce((sum, { days }) => sum + days, 0);
+const rows = phases.map((phase, i) => ({
+  ...phase,
+  start: phases.slice(0, i).reduce((sum, { days }) => sum + days, 0) / total,
+  size: phase.days / total,
+}));
+---
+
+<section class="wrap mt-16 md:mt-24">
+  <h2 class="text-[24px] tracking-[-0.03em] md:text-[28px]">{title}</h2>
+  <ol class="phases mt-6 md:mt-8">
+    {
+      rows.map(({ label, time, start, size }, i) => (
+        <li style={`--start:${start};--size:${size};--i:${i}`}>
+          <span class="font-semibold">{label}</span>
+          <span class="text-muted">{time}</span>
+          <span class="phase-track" aria-hidden="true">
+            <i />
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+</section>

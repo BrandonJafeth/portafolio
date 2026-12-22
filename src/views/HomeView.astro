@@ -1,24 +1,26 @@
 ---
-import { getImage, Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import portrait from '@/assets/brandon-carrillo.webp';
+import Badge from '@/components/Badge.astro';
 import ContactCta from '@/components/ContactCta.astro';
-import Glyph from '@/components/Glyph.astro';
+import Demo from '@/components/Demo.astro';
 import Icon from '@/components/Icon.astro';
 import ReviewList from '@/components/ReviewList.astro';
-import Scene from '@/components/Scene.astro';
-import Showcase from '@/components/Showcase.astro';
+import Row from '@/components/Row.astro';
 import Stars from '@/components/Stars.astro';
-import { site } from '@/data/site';
+import Town from '@/components/Town.astro';
+import { cvFor, site } from '@/data/site';
 import { getPath, getProjectPath, t, type Lang } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getProjects } from '@/lib/projects';
 import { homeSchema } from '@/lib/schema';
+import { longShot, ratio } from '@/lib/shots';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const { home, common } = t(lang);
+const { home, common, experience } = t(lang);
 const { work, services, about } = home;
 const featured = (await getProjects(lang)).filter((p) => p.data.featured);
 const schemaImage = await getImage({ src: portrait, format: 'jpg', width: 900 });
@@ -30,11 +32,26 @@ const paths = [
 // En inglés llega sobre todo quien contrata: ese camino va primero
 if (lang === 'en') paths.reverse();
 
+const demos = ['site', 'system', 'auto', 'care'] as const;
 const panels = ['panel-ink', 'panel-light', 'panel-jade', ''];
-// El hero abre con la captura más clara: se lee mejor sobre el fondo oscuro
+// La librería abre: su captura es la más clara y su edificio queda al fondo a la izquierda
 const [first, second, ...rest] = featured;
 const stacked = [second, first, ...rest];
-const glyphs = ['site', 'system', 'care'] as const;
+const cv = cvFor(lang);
+const facts = [
+  [about.now, experience.timeline[0].role],
+  [experience.educationTitle, `${experience.education[1][0]}, ${experience.education[1][1]}`],
+  [experience.stackTitle, experience.stack.slice(0, 2).map(([, list]) => list).join(' · ').replaceAll(' / ', '\u00a0/\u00a0').replaceAll(' · ', '\u00a0· ')],
+];
+// Escritorio y celular del mismo sitio; si el sistema se usa en el teléfono, tres pantallas de teléfono
+const shotsOf = ({ data }: (typeof featured)[number]) => {
+  const phones = data.gallery.filter(({ src }) => ratio(src) < 0.6);
+  if (phones.length >= 3) return phones.slice(0, 3);
+  return [
+    { src: data.cover!, alt: data.coverAlt!, long: longShot(data.slug) },
+    ...phones.slice(0, 1).map((shot) => ({ ...shot, long: longShot(data.slug, true) })),
+  ];
+};
 ---
 
 <BaseLayout
@@ -69,7 +86,7 @@ const glyphs = ['site', 'system', 'care'] as const;
           <span class="sr-only">{common.newTab}</span>
         </a>
       </div>
-      <Showcase lang={lang} projects={stacked} />
+      <Town lang={lang} projects={stacked} />
     </div>
   </section>
 
@@ -81,93 +98,92 @@ const glyphs = ['site', 'system', 'care'] as const;
         <Icon name="arrow" class="arrow" />
       </a>
     </div>
-    <ul class="deck grid gap-6">
+    <ul class="grid gap-5 md:gap-6">
       {
-        featured.map((project, i) => (
-          <li style={`--i:${i};--to:${0.88 + i * 0.04}`}>
-            <article class:list={['panel group relative min-h-[min(34rem,78svh)] lg:h-[min(40rem,78svh)] lg:grid-cols-12', panels[i]]}>
-              <div class:list={['flex flex-col p-6 md:p-10 lg:col-span-4', i % 2 && 'lg:order-2']}>
-                <h3 class="text-[clamp(30px,3.3vw,48px)] leading-[1.04] tracking-[-0.04em]">
-                  <a class="after:absolute after:inset-0 after:z-10" href={getProjectPath(project.data.slug, lang)}>
+        featured.map((project, i) => {
+          const shots = shotsOf(project);
+          const phones = shots.length === 3;
+          return (
+            <li class:list={['panel opens group relative items-center gap-x-10 gap-y-6 p-4 pb-7 md:p-8 lg:grid-cols-12 lg:p-12', panels[i]]}>
+              <div class:list={['max-lg:order-2 max-lg:px-2 lg:col-span-4 lg:self-stretch lg:flex lg:flex-col', i % 2 && 'lg:order-2']}>
+                <h3 class="text-[clamp(28px,3.3vw,48px)] leading-[1.06] tracking-[-0.04em]">
+                  <a class="after:absolute after:inset-0" href={getProjectPath(project.data.slug, lang)}>
                     {project.data.title}
                   </a>
                 </h3>
-                <p class="mt-4 max-w-[34ch] text-lg leading-[1.5]">{project.data.summary}</p>
-                <span class="link-arrow mt-4 text-lg lg:mt-auto" aria-hidden="true">
+                <p class="mt-3 max-w-[40ch] text-lg leading-[1.5] md:mt-4">{project.data.summary}</p>
+                <span class="link-arrow mt-3 text-lg lg:mt-auto" aria-hidden="true">
                   {work.viewCase}
                   <Icon name="arrow" class="arrow" />
                 </span>
               </div>
-              <Scene project={project} flip={i % 2 === 1} class="mx-6 mb-8 min-h-64 md:min-h-96 lg:col-span-8 lg:mx-12 lg:my-10 lg:min-h-0" />
-            </article>
+              <Row
+                shots={shots}
+                span={phones ? 600 : 790}
+                keep
+                class={`lg:col-span-8 ${phones ? 'climbs mx-auto w-full max-w-[37.5rem]' : 'row-solo'}`}
+              />
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
+
+  <section class="wrap py-20 md:py-32">
+    <h2 class="mb-8 max-w-[14ch] text-[clamp(38px,5.4vw,80px)] md:mb-12">{services.title}</h2>
+    <ul class="grid gap-x-6 gap-y-10 md:gap-y-14 lg:grid-cols-12">
+      {
+        services.rows.map(([title, text], i) => (
+          <li class:list={['group relative', i % 3 ? 'lg:col-span-5' : 'lg:col-span-7']}>
+            <Demo kind={demos[i]} lang={lang} class="h-64 md:h-80" />
+            <h3 class="mt-5 text-[clamp(26px,2.6vw,38px)] leading-[1.08] tracking-[-0.035em]">
+              <a class="transition-colors group-hover:text-primary after:absolute after:inset-0" href={getPath('services', lang)}>
+                {title}
+              </a>
+            </h3>
+            <p class="mt-2 max-w-[44ch] text-lg leading-[1.5] text-muted">{text}</p>
           </li>
         ))
       }
     </ul>
   </section>
 
-  <section class="wrap py-24 md:py-36">
-    <h2 class="mb-12 max-w-[14ch] text-[clamp(38px,5.4vw,80px)] lg:-mb-28">{services.title}</h2>
-    <div class="grid gap-x-6 gap-y-14 lg:grid-cols-3">
-      {
-        services.rows.map(([title, text], i) => (
-          <a href={getPath('services', lang)} class:list={['group block', ['lg:mt-80', 'lg:mt-40', ''][i]]}>
-            <Glyph kind={glyphs[i]} />
-            <h3 class="mt-6 text-[clamp(24px,2.2vw,32px)] transition-colors group-hover:text-primary">{title}</h3>
-            <p class="mt-2 max-w-[36ch] text-lg leading-[1.55] text-muted">{text}</p>
-          </a>
-        ))
-      }
-    </div>
-  </section>
-
   <ReviewList lang={lang} />
 
-  <section class="wrap grid items-end gap-x-6 gap-y-10 py-24 md:grid-cols-12 md:py-36" data-about>
-    <div class="overflow-hidden rounded-sm md:col-span-5">
-      <Image
-        src={portrait}
-        alt={about.photoAlt}
-        widths={[360, 540, 720, 900]}
-        sizes="(min-width: 1320px) 520px, (min-width: 768px) 40vw, 92vw"
-        quality={78}
-        class="w-full origin-bottom"
-        data-about-photo
-      />
-    </div>
-    <div class="md:col-span-6 md:col-start-7 md:pb-2">
-      <h2 class="text-[clamp(52px,7.2vw,96px)] leading-[0.96] font-bold tracking-[-0.04em]">
-        <span class="block overflow-hidden pb-[0.06em]"><span class="block" data-about-line>Brandon</span></span>
-        <span class="block overflow-hidden pb-[0.06em]"><span class="block" data-about-line>Carrillo</span></span>
-      </h2>
-      <p class="mt-6 max-w-[44ch] text-lg text-muted md:text-xl md:leading-[1.6]">{about.text}</p>
-      <a class="link-arrow mt-4 text-lg" href={getPath('experience', lang)}>
-        {about.link}
-        <Icon name="arrow" class="arrow" />
-      </a>
+  <section class="-mt-px overflow-clip bg-jade-deep">
+    <div class="wrap grid gap-x-6 md:grid-cols-12">
+      <div class="py-16 max-md:order-2 max-md:pt-10 md:col-span-7 md:py-28">
+        <h2 class="text-[clamp(56px,8.6vw,128px)] leading-[0.92] font-bold tracking-[-0.055em]">Brandon<br />Carrillo</h2>
+        <p class="mt-7 max-w-[44ch] text-lg md:text-xl md:leading-[1.55]">{about.text}</p>
+        <dl class="mt-9 grid max-w-[40rem] gap-y-4 sm:grid-cols-[7.5rem_1fr]">
+          {
+            facts.map(([label, value]) => (
+              <>
+                <dt class="text-primary">{label}</dt>
+                <dd class="leading-[1.5] max-sm:-mt-4">{value}</dd>
+              </>
+            ))
+          }
+        </dl>
+        <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+          {
+            cv && (
+              <a class="btn btn-primary min-h-14 px-6 text-lg" href={cv.href} download>
+                {common.downloadCv[cv.lang]}
+                <Icon name="download" />
+              </a>
+            )
+          }
+          <a class="link-arrow text-lg" href={getPath('experience', lang)}>
+            {about.link}
+            <Icon name="arrow" class="arrow" />
+          </a>
+        </div>
+      </div>
+      <div class="md:col-span-5"><Badge lang={lang} /></div>
     </div>
   </section>
 
   <ContactCta lang={lang} />
 </BaseLayout>
-
-<script>
-  import { calm, gsap, whenIdle } from '@/scripts/motion';
-
-  const about = document.querySelector<HTMLElement>('[data-about]');
-  if (about && !calm) whenIdle(() => {
-    // El nombre sube desde su renglón; la foto se mueve un poco más lento que la página
-    gsap.from(about.querySelectorAll('[data-about-line]'), {
-      yPercent: 105,
-      duration: 1.1,
-      ease: 'expo.out',
-      stagger: 0.09,
-      scrollTrigger: { trigger: about, start: 'top 70%', once: true },
-    });
-    gsap.fromTo(
-      about.querySelector('[data-about-photo]'),
-      { scale: 1.14, yPercent: -4 },
-      { scale: 1.04, yPercent: 3, ease: 'none', scrollTrigger: { trigger: about, start: 'top bottom', end: 'bottom top', scrub: 0.6 } },
-    );
-  });
-</script>

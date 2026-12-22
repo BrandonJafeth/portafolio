@@ -1,6 +1,6 @@
 ---
 name: brandoncarrillo.dev
-description: Oscuro y en profundidad. Los sitios reales, cada uno en su ventana, apilados hacia el fondo.
+description: Oscuro y en profundidad. Un pueblo en 3D donde cada edificio es un cliente real.
 colors:
   background: "#101211"
   surface: "#1b1f1d"
@@ -53,7 +53,6 @@ typography:
 rounded:
   sm: 4px
   md: 6px
-  window: 10px
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
@@ -77,12 +76,11 @@ components:
 
 ## Overview
 
-La idea central: los sitios reales, cada uno en una ventana de navegador con su dominio, apilados en profundidad. Nada de objetos inventados (computadoras, bloques, losas): la profundidad la dan capturas reales a distinta distancia. Abre el inicio en grande y se repite en pequeño para explicar los servicios y el proceso. Los valores salen de `src/styles/global.css`; todo lo que tiene profundidad, de `src/styles/depth.css`.
+La idea central: un pueblo pequeño de noche donde cada edificio es un cliente real, con la captura de su sitio en una pantalla. Se recorre, se maneja y se juega. El resto del sitio es plano: las capturas se ven enteras, de frente y en su proporción. Los valores salen de `src/styles/global.css`; las filas de capturas y los paneles, de `src/styles/depth.css`; el pueblo, el gafete, el monograma y los secretos, de `src/styles/town.css`.
 
 ## Colors
 
 - Un acento: jade desaturado. También es material: la capa de datos, los bloques y los paneles.
-- Las ventanas de atrás se oscurecen con una capa del color de fondo, no con filtros.
 - Los paneles alternan `jade-deep`, `surface-light`, `primary` y `surface`. El color se elige para que la captura contraste.
 - Sobre claro, el verde es `jade-ink` y el texto secundario `muted-ink`.
 - `border` es decorativo. Todo control interactivo usa `border-interactive`. `error` aparece solo en el formulario.
@@ -93,37 +91,40 @@ Manrope para todo. Los títulos de página van enormes y con poco texto debajo. 
 
 ## Layout
 
-Contenedor de 1320px con 20px de margen (40px desde 768px). Las composiciones son asimétricas: escaleras de tres y cuatro pasos, muro de capturas 7/5 y 5/7 desfasado, nombre al lado de la foto, alineado abajo, sin taparla. Dos secciones seguidas no repiten estructura.
+Contenedor de 1320px con 20px de margen (40px desde 768px). En el inicio, panel de color con texto a un lado y capturas al otro. En proyectos, cuatro destacados grandes y el resto a tres por fila (dos en celular). En servicios, título a la izquierda, texto a la derecha y ejemplos debajo, separados por una línea.
 
 ## Elevation & Depth
 
-- CSS 3D con `preserve-3d` y capturas reales. Sin WebGL ni canvas.
-- GSAP (con ScrollTrigger) dirige el hero, las piezas de servicios y el bloque del nombre; Lenis da el scroll suave. Todo arranca en `requestIdleCallback` desde `src/scripts/motion.ts`, para no competir con la primera pintura.
-- Paneles apilados, escenas de casos y monograma siguen con `animation-timeline` en CSS.
+- WebGL (Three.js) solo en el pueblo y el monograma. Se carga aparte, después de la primera pintura, y dibuja únicamente cuando se ve y algo se mueve. Antes de eso, o sin WebGL, hay una imagen (`pueblo.webp`) o el logo plano.
+- Si cambia la escena del pueblo, hay que volver a capturar `src/assets/pueblo.webp` desde el canvas.
+- El 3D es solo para el pueblo, el gafete y el monograma. Nada más se inclina.
+- GSAP (con ScrollTrigger) dirige el gafete y el monograma al desarmarse; Lenis da el scroll suave. Todo arranca en `requestIdleCallback` desde `src/scripts/motion.ts`, para no competir con la primera pintura.
 - Solo se animan `transform`, `opacity` y `clip-path`.
-- Sin JavaScript o con movimiento reducido, todo queda quieto y completo: sin Lenis, sin rotación automática.
-- Las sombras van bajo ventanas y celulares, con desplazamiento y desenfoque.
+- Sin JavaScript o con movimiento reducido, todo queda quieto y completo: sin Lenis ni recorrido automático. El juego sigue disponible: la cámara y el pickup saltan a su lugar.
+- Las capturas llevan borde, no sombra.
 
 ## Shapes
 
-4px en capturas sueltas, 10px en ventanas, 6px en botones, campos y paneles.
+4px en capturas, 14px en el gafete, 6px en botones, campos y paneles.
 
 ## Components
 
-- **Vitrina (`Showcase`)**: hero. Cuatro ventanas con `pantalla.webp` y el dominio real, apiladas hacia el fondo, y el celular del proyecto adelante. Al cambiar de proyecto la ventana de adelante se va y la pila avanza. Recorre los proyectos una vez y se detiene cuando alguien interactúa. Al bajar, se endereza.
-- **Ventana (`.win`)**: barra mínima de navegador con el dominio en Plex Mono. Si no hay sitio público, dice que es demo con datos de prueba.
-- **Pieza (`Glyph`)**: ventana pequeña con capturas reales. Servicios: sitio con su celular, panel con la caja, dos páginas de un sitio que se mantiene. Proceso: el mismo sitio vacío, en planos, a medio construir y en línea.
-- **Capturas**: `pantalla.webp` (1200×750 al doble) para el hero; `cover.webp` (1440×900, guardada a 2400) para casos y listas. Sin barras del navegador.
-- **Escena (`Scene`)**: capturas de escritorio y celular a distinta profundidad dentro de un panel.
-- **Panel (`.panel`)**: bloque de color. En el inicio se apilan al bajar.
-- **Muro (`.wall`)**: lista de proyectos. Al filtrar, las capturas viajan a su nuevo lugar; al abrir un caso, la portada también.
-- **Monograma (`Mark3D`)**: cierre del inicio y contacto.
+- **Pueblo (`Town`)**: hero. Cuatro negocios, cada uno con su `pantalla.webp`, alrededor de un guanacaste. Las pestañas o un toque llevan el pickup y acercan la cámara. Recorre los negocios una vez y se detiene cuando alguien interactúa. Un proyecto nuevo necesita su edificio en `DRESS` (`src/scripts/town/build.ts`); el pueblo tiene cuatro lotes.
+- **Juego**: «Se fue la luz». Hay que manejar hasta cada negocio para ponerlo en línea. Flechas, WASD o toques; Escape sale. El mejor tiempo queda en el navegador.
+- **Gafete (`Badge`)**: foto y cargo colgados de una cinta. Se jala, se balancea y se voltea.
+- **Secretos**: el garrobo del pueblo, escribir «pura vida» (o el código Konami, o tocar el guanacaste tres veces) y tocar cinco veces el monograma. El aviso lleva la cuenta.
+- **Fila (`Row`)**: capturas con el mismo alto; el ancho se reparte según su proporción. En celular van una debajo de otra.
+- **Capturas**: `pantalla.webp` (1200×750 al doble) para las pantallas del pueblo; `cover.webp` (1440×900, guardada a 2400) para casos y listas. La portada es siempre la captura completa. Sin barras del navegador.
+- **Panel (`.panel`)**: bloque de color.
+- **Lista de proyectos**: capturas 16:10; las que tienen otra proporción van enteras sobre `surface`. Al filtrar, las capturas viajan a su nuevo lugar; al abrir un caso, la portada también.
+- **Monograma (`Mark3D`)**: cierre del inicio y contacto. Extruido desde el mismo trazo del logo; gira al arrastrarlo.
 
 ## Do's and Don'ts
 
 - Sí: capturas reales, datos verificables, una frase donde antes había un párrafo.
-- Sí: que la profundidad explique algo (qué proyecto va adelante, avance, qué cubre un servicio).
-- No: objetos 3D inventados (computadoras, bloques, losas). Solo capturas reales.
+- Sí: que cada ejemplo muestre lo que promete. En sistemas, el panel por dentro; no la portada pública.
+- No: objetos 3D de relleno. Lo que se construye representa a un cliente, a Guanacaste o sirve para jugar.
+- No: recortar una captura, inclinarla o taparla con otra. Si no cabe, se reacomoda la fila.
 - No: números de sección, etiquetas sobre los títulos, tarjetas iguales en serie.
 - No: brillos, texto con degradado, vidrio, emojis.
 - No: la misma animación de entrada en cada sección.

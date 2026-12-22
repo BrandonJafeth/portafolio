@@ -1,0 +1,75 @@
+---
+import Icon from './Icon.astro';
+import { site } from '@/data/site';
+import { getPath, t, type Lang } from '@/i18n';
+import { quoteMessage } from '@/lib/quote';
+
+/** Cotizador: tres respuestas arman el mensaje de WhatsApp. Sin JavaScript sale el mensaje de la primera opción. */
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { services, common } = t(lang);
+const { quote } = services;
+const first = quoteMessage(quote.template, quote.groups.map(({ options }) => options[0][1]));
+const base = `https://wa.me/${site.whatsapp.number}?text=`;
+---
+
+<section class="wrap py-20 md:py-28" id="cotizar" data-quote data-template={quote.template} data-base={base}>
+  <div class="panel panel-ink gap-x-16 gap-y-10 p-6 md:p-12 lg:grid-cols-12 lg:p-16">
+    <div class="lg:col-span-7">
+      <h2 class="text-[clamp(36px,4.6vw,68px)]">{quote.title}</h2>
+      <p class="mt-4 max-w-[44ch] text-lg leading-[1.5]">{services.pricing}</p>
+      <form class="mt-8 grid gap-7">
+        {
+          quote.groups.map(({ label, options }, g) => (
+            <fieldset>
+              <legend class="mb-3 text-lg font-bold">{label}</legend>
+              <div class="flex flex-wrap gap-2">
+                {options.map(([name, text], i) => (
+                  <label class="chip">
+                    <input type="radio" name={`q${g}`} value={text} checked={i === 0} />
+                    {name}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))
+        }
+      </form>
+    </div>
+    <div class="flex flex-col justify-end lg:col-span-5">
+      <p class="quote-bubble" aria-live="polite" data-message>{first}</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a class="btn btn-primary min-h-14 px-6 text-lg" href={base + encodeURIComponent(first)} target="_blank" rel="noopener" data-send>
+          {common.whatsapp}
+          <Icon name="arrow" class="arrow" />
+          <span class="sr-only">{common.newTab}</span>
+        </a>
+        <a class="btn btn-secondary min-h-14 px-6 text-lg" href={getPath('contact', lang)}>{common.email}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { quoteMessage } from '@/lib/quote';
+
+  const root = document.querySelector<HTMLElement>('[data-quote]')!;
+  const form = root.querySelector('form')!;
+  const bubble = root.querySelector<HTMLElement>('[data-message]')!;
+  const send = root.querySelector<HTMLAnchorElement>('[data-send]')!;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function update() {
+    const picked = [...form.querySelectorAll<HTMLInputElement>('input:checked')].map((input) => input.value);
+    const message = quoteMessage(root.dataset.template!, picked);
+    send.href = root.dataset.base! + encodeURIComponent(message);
+    if (bubble.textContent === message) return;
+    bubble.textContent = message;
+    if (!calm) bubble.animate([{ transform: 'scale(0.96)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+  }
+  form.addEventListener('change', update);
+  // Al volver con el botón atrás, el navegador recuerda lo elegido
+  update();
+</script>

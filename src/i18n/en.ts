@@ -35,6 +35,26 @@ export const en: Dict = {
     stars: (n) => `${n} out of 5 stars`,
     todo: 'To do',
   },
+  demos: {
+    site: { search: 'bookstore in Hatillo', message: 'Hi, do you have notebooks?' },
+    system: {
+      offline: 'No signal: 3 sales queued',
+      online: 'All synced',
+      rows: [
+        ['1 photo', '₡2,000'],
+        ['3 photos', '₡5,000'],
+        ['5 photos', '₡7,500'],
+      ],
+    },
+    auto: ['A form comes in', 'The email goes out', 'The sheet is updated'],
+    care: { month: 'This month', rows: ['Prices up to date', 'Backup done', 'New photos'] },
+  },
+  secrets: {
+    garrobo: 'You found the garrobo, our local iguana.',
+    puravida: 'Pura vida! The sun is up in town.',
+    monograma: 'You broke it. Don’t worry, it rebuilds itself.',
+    count: 'Secret {n} of {total}.',
+  },
   home: {
     seo: {
       title: 'Brandon Carrillo | Full Stack Developer from Costa Rica',
@@ -47,6 +67,27 @@ export const en: Dict = {
     rating: (rating) => `${rating} on Google`,
     demo: 'Demo with test data',
     stackLabel: 'Live projects',
+    game: {
+      alt: 'A 3D town with four businesses. Each building has a screen showing that client’s real website or system.',
+      intro: 'Every building is a real client. Pick one or go for a drive.',
+      play: 'Play',
+      quit: 'Quit',
+      helpKeys: 'The power is out. Drive with the arrow keys or WASD and bring every business online.',
+      helpTouch: 'The power is out. Tap a business or the road to drive there and bring it online.',
+      count: '{n} of {total} online',
+      online: 'online',
+      won: 'The whole town online in',
+      best: 'Your best time:',
+      record: 'That’s your best time.',
+      next: 'Yours is next',
+      again: 'Play again',
+      close: 'Close',
+    },
+    badge: {
+      flip: 'Flip Brandon Carrillo’s badge',
+      role: 'Full stack developer',
+      back: 'If you found this badge, message me. I answer, not a bot.',
+    },
     work: {
       title: 'Selected work',
       viewCase: 'Read case',
@@ -55,8 +96,9 @@ export const en: Dict = {
     services: {
       title: 'What I can do for your business',
       rows: [
-        ['Websites', 'Fast pages, made so people find you on Google and message you on WhatsApp.'],
-        ['Custom systems', 'Admin panels, catalogs, points of sale and internal tools.'],
+        ['Websites', 'Landing pages, full sites and online stores, so people find you on Google and write to you.'],
+        ['Custom systems', 'Admin panels, CRMs, points of sale and internal apps, even offline.'],
+        ['Automation', 'What you copy by hand today moves on its own.'],
         ['Maintenance', 'Changes, new content and monthly support after launch.'],
       ],
     },
@@ -65,6 +107,7 @@ export const en: Dict = {
       ask: 'Have we worked together? Leave me a review',
     },
     about: {
+      now: 'Now',
       title: 'About me',
       text: 'Systems engineer from Universidad Nacional de Costa Rica. I work from Nicoya with businesses across the country, from the first meeting through maintenance.',
       photoAlt: 'Portrait of Brandon Carrillo',
@@ -114,6 +157,7 @@ export const en: Dict = {
       specLabel: 'Project facts',
       metrics: 'Numbers',
       gallery: 'Screenshots',
+      phases: 'How long each phase took',
       visit: 'Visit site',
       code: 'Code',
       next: 'Next project',
@@ -125,7 +169,7 @@ export const en: Dict = {
     seo: {
       title: 'Web Development in Costa Rica | Brandon Carrillo',
       description:
-        'Websites, custom systems and maintenance for businesses in Guanacaste and all of Costa Rica. You work directly with me.',
+        'Websites, online stores, custom systems and automation for businesses in Guanacaste and all of Costa Rica. Work directly with me.',
     },
     h1: 'Web development for businesses in Costa Rica',
     text: 'You work directly with me, from the first meeting through maintenance.',
@@ -134,7 +178,7 @@ export const en: Dict = {
     list: [
       {
         title: 'Websites',
-        text: 'For businesses that need to be found and contacted: professionals, shops, events.',
+        text: 'Landing pages, full sites and online stores for businesses that need to be found and contacted.',
         includes: 'Custom design, organized copy, local SEO, direct WhatsApp, Google Maps, fast loading.',
         examples: [
           ['Jessica Ramírez, Psychologist', 'jessica-ramirez-psicologa'],
@@ -145,7 +189,7 @@ export const en: Dict = {
       },
       {
         title: 'Custom systems',
-        text: 'Admin panels, catalogs with inventory, points of sale and internal apps, including ones that work offline.',
+        text: 'Admin panels, CRMs, catalogs with inventory, points of sale and internal apps, including ones that work offline.',
         includes: '',
         examples: [
           ['Event cash register', 'caja-eventos-photographic-chagui'],
@@ -155,13 +199,52 @@ export const en: Dict = {
         ],
       },
       {
+        title: 'Automation',
+        text: 'I connect the forms, emails and spreadsheets you already use, so nobody has to copy data by hand.',
+        includes: 'Built with n8n or custom code, depending on the case.',
+        examples: [],
+      },
+      {
         title: 'Maintenance',
         text: 'Changes, new content, backups and support after launch, for a monthly fee.',
         includes: '',
         examples: [],
       },
     ],
-    pricingTitle: 'Pricing',
+    quote: {
+      title: 'Build your quote request',
+      template: 'Hi Brandon, I saw your website. I need {0}. {1} {2}',
+      groups: [
+        {
+          label: 'What do you need?',
+          options: [
+            ['Full website', 'a full website'],
+            ['Landing page', 'a landing page'],
+            ['Online store', 'an online store'],
+            ['System or CRM', 'a custom system'],
+            ['Automation', 'to automate a process'],
+            ['Maintenance', 'maintenance for my website'],
+          ],
+        },
+        {
+          label: 'What do you have today?',
+          options: [
+            ['Nothing yet', 'I’m starting from scratch.'],
+            ['A website', 'I already have a website and want to improve it.'],
+            ['Social media', 'Today I run everything on social media.'],
+            ['Spreadsheets', 'Today I keep it in spreadsheets.'],
+          ],
+        },
+        {
+          label: 'When do you need it?',
+          options: [
+            ['As soon as possible', 'It’s urgent.'],
+            ['In a month or two', 'I’d like it in a month or two.'],
+            ['No rush', 'I’m in no rush.'],
+          ],
+        },
+      ],
+    },
     pricing: 'Every project is quoted based on what you need. Write to me and I’ll reply with a proposal.',
     pricingTodo: 'decide whether to publish “from ₡…” per service',
     process: {

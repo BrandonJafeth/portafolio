@@ -1,14 +1,15 @@
 ---
-import { Image } from 'astro:assets';
-import ClosingCta from '@/components/ClosingCta.astro';
-import Glyph from '@/components/Glyph.astro';
+import Demo from '@/components/Demo.astro';
 import Icon from '@/components/Icon.astro';
+import Quote from '@/components/Quote.astro';
 import ReviewList from '@/components/ReviewList.astro';
+import Shot from '@/components/Shot.astro';
 import Todo from '@/components/Todo.astro';
 import { getProjectPath, t, type Lang } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getProjects } from '@/lib/projects';
-import { getShot } from '@/lib/shots';
+import { servicesSchema } from '@/lib/schema';
+import { ratio } from '@/lib/shots';
 
 interface Props {
   lang: Lang;
@@ -17,98 +18,102 @@ const { lang } = Astro.props;
 const { services } = t(lang);
 const { process, faq } = services;
 const covers = new Map((await getProjects(lang)).map(({ data }) => [data.slug, data.cover]));
-const glyphs = ['site', 'system', 'care'] as const;
-// La pila se va armando con el proceso: primero nada, después datos, lógica e interfaz
-const steps = [
-  { kind: 'talk', offset: '' },
-  { kind: 'plan', offset: 'lg:mt-20' },
-  { kind: 'build', offset: 'lg:mt-40' },
-  { kind: 'launch', offset: 'lg:mt-60' },
-] as const;
+// En sistemas se muestra el panel por dentro, no la portada pública del sitio
+const panels: Record<string, string> = {
+  'libreria-bazar-chagui': 'libreria-bazar-chagui/portal.webp',
+  'roca-business': 'roca-business/panel-propiedades.webp',
+};
+const shotOf = (service: number, slug: string) => (service === 1 && panels[slug]) || covers.get(slug)!;
 const answered = faq.items.filter(([, answer]) => answer);
 const pending = faq.items.filter(([, answer]) => !answer).map(([question]) => question);
 ---
 
-<BaseLayout lang={lang} title={services.seo.title} description={services.seo.description}>
+<BaseLayout lang={lang} title={services.seo.title} description={services.seo.description} schema={servicesSchema(lang)}>
   <div class="wrap pt-10 pb-14 md:pt-16 md:pb-20">
     <h1 class="max-w-[14ch] text-[clamp(44px,8.4vw,124px)] leading-[0.95] font-bold tracking-[-0.055em]">{services.h1}</h1>
     <p class="mt-6 max-w-[40ch] text-lg text-muted md:mt-8 md:text-xl md:leading-[1.5]">{services.text}</p>
   </div>
 
-  <div class="wrap grid gap-y-28 pb-24 md:gap-y-40 md:pb-40">
+  <div class="wrap">
     {
-      services.list.map(({ title, text, includes, examples }, i) => (
-        <section class="group grid items-center gap-x-6 gap-y-10 md:grid-cols-12">
-          <Glyph kind={glyphs[i]} class={`glyph-lg mx-auto md:col-span-5 ${i % 2 ? 'md:order-2' : ''}`} />
-          <div class:list={['md:col-span-7', i % 2 && 'md:order-1']}>
-            <h2 class="text-[clamp(38px,5.4vw,80px)]">{title}</h2>
-            <p class="mt-5 max-w-[44ch] text-lg md:text-xl md:leading-[1.5]">{text}</p>
-            {includes && <p class="mt-4 max-w-[52ch] text-muted">{includes}</p>}
-            {examples.length > 0 && (
-              <ul class="mt-9 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4" aria-label={services.examples}>
-                {examples.map(([label, slug]) => (
-                  <li class="relative [&:hover_img]:-translate-y-1.5">
-                    <Image
-                      src={getShot(covers.get(slug)!)}
+      services.list.map(({ title, text, includes, examples }, i) => {
+        // Sin ejemplos publicados, el servicio se explica con su demostración
+        const demo = i === 2 ? 'auto' : i === 3 ? 'care' : undefined;
+        return (
+        <section class="border-t border-border py-12 md:py-20">
+          <div class="grid gap-x-6 gap-y-4 md:grid-cols-12">
+            <h2 class:list={['text-[clamp(36px,4.6vw,68px)] md:col-span-6', demo && 'md:self-end']}>{title}</h2>
+            {demo && <Demo kind={demo} lang={lang} class="h-64 max-md:order-3 max-md:mt-3 md:col-span-6 md:row-span-2 md:h-96" />}
+            <div class:list={['md:col-span-6', !demo && 'md:pt-2']}>
+              <p class="max-w-[44ch] text-lg md:text-xl md:leading-[1.5]">{text}</p>
+              {includes && <p class="mt-3 max-w-[52ch] leading-[1.6] text-muted">{includes}</p>}
+            </div>
+          </div>
+          {examples.length > 0 && (
+            <ul class:list={['mt-8 md:mt-12', i === 1 ? 'panes' : 'grid grid-cols-2 gap-x-4 gap-y-6 md:gap-x-6 lg:grid-cols-4']} aria-label={services.examples}>
+              {examples.map(([label, slug], j) => {
+                const src = shotOf(i, slug);
+                // Van en parejas: cada una toma el ancho que le toca para que midan lo mismo de alto
+                const mate = examples[j ^ 1];
+                const share = mate ? ratio(src) / (ratio(src) + ratio(shotOf(i, mate[1]))) : 0.5;
+                return (
+                  <li class="group relative" style={i === 1 ? `--share:${share}` : undefined}>
+                    <Shot
+                      src={src}
                       alt=""
-                      widths={[200, 320, 480]}
-                      sizes="(min-width: 768px) 170px, 44vw"
-                      quality={70}
-                      class="aspect-[4/3] w-full rounded-sm object-cover object-top transition-transform duration-300"
+                      widths={[320, 480, 640, 900]}
+                      sizes={i === 1 ? '(min-width: 1320px) 680px, (min-width: 768px) 50vw, 92vw' : '(min-width: 1024px) 292px, 44vw'}
+                      class="w-full transition-colors group-hover:border-primary"
                     />
-                    <a class="mt-2.5 block text-[15px] leading-[1.35] font-semibold after:absolute after:inset-0 hover:text-primary" href={getProjectPath(slug, lang)}>
+                    <a class="mt-3 block leading-[1.35] font-semibold transition-colors group-hover:text-primary after:absolute after:inset-0" href={getProjectPath(slug, lang)}>
                       {label}
                     </a>
                   </li>
-                ))}
-              </ul>
-            )}
-          </div>
+                );
+              })}
+            </ul>
+          )}
         </section>
-      ))
+        );
+      })
     }
   </div>
 
-  <section class="wrap pb-24 md:pb-40">
-    <h2 class="text-[clamp(38px,5.4vw,80px)]">{process.title}</h2>
-    <ol class="mt-12 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:mt-8 lg:grid-cols-4">
-      {
-        process.steps.map(([title, text], i) => (
-          <li class={steps[i].offset}>
-            <Glyph kind={steps[i].kind} />
-            <h3 class="mt-6 text-[clamp(24px,2.1vw,30px)]">{title}</h3>
-            <p class="mt-2 max-w-[30ch] text-muted">{text}</p>
-          </li>
-        ))
-      }
-    </ol>
+  <section class="wrap pb-20 md:pb-32">
+    <div class="border-t border-border pt-12 md:pt-20">
+      <h2 class="text-[clamp(36px,4.6vw,68px)]">{process.title}</h2>
+      <ol class="steps mt-9 md:mt-14">
+        {
+          process.steps.map(([title, text], i) => (
+            <li style={`--i:${i}`}>
+              <h3 class="text-[clamp(22px,2vw,28px)] leading-[1.15]">{title}</h3>
+              <p class="mt-1.5 max-w-[34ch] leading-[1.55] text-muted md:mt-2.5">{text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
   </section>
 
   <ReviewList lang={lang} />
 
-  <div class="wrap grid gap-x-16 gap-y-16 pt-24 md:pt-36 lg:grid-cols-2">
-    <section>
-      <h2>{services.pricingTitle}</h2>
-      <p class="mt-5 max-w-[44ch] text-lg text-muted md:text-xl md:leading-[1.5]">{services.pricing}</p>
-      <Todo lang={lang} items={services.pricingTodo} />
-    </section>
-    <section>
-      <h2>{faq.title}</h2>
-      <div class="mt-5">
-        {
-          answered.map(([question, answer]) => (
-            <details open={answered.length === 1} class="group/faq">
-              <summary class="flex min-h-14 list-none items-center justify-between gap-6 py-2 text-lg font-semibold hover:text-primary md:text-xl [&::-webkit-details-marker]:hidden">
-                {question}
-                <Icon name="plus" class="shrink-0 transition-transform group-open/faq:rotate-45" />
-              </summary>
-              <p class="max-w-[48ch] pb-6 text-lg text-muted">{answer}</p>
-            </details>
-          ))
-        }
-        <Todo lang={lang} items={pending} />
-      </div>
-    </section>
-  </div>
-  <ClosingCta lang={lang} title={services.cta} message="services" />
+  <Quote lang={lang} />
+
+  <section class="wrap grid gap-x-6 gap-y-4 pb-20 md:grid-cols-12 md:pb-32">
+    <h2 class="md:col-span-5">{faq.title}</h2>
+    <div class="md:col-span-7">
+      {
+        answered.map(([question, answer]) => (
+          <details open={answered.length === 1} class="group/faq">
+            <summary class="flex min-h-14 list-none items-center justify-between gap-6 py-2 text-lg font-semibold hover:text-primary md:text-xl [&::-webkit-details-marker]:hidden">
+              {question}
+              <Icon name="plus" class="shrink-0 transition-transform group-open/faq:rotate-45" />
+            </summary>
+            <p class="max-w-[48ch] pb-6 text-lg text-muted">{answer}</p>
+          </details>
+        ))
+      }
+      <Todo lang={lang} items={[...pending, services.pricingTodo]} />
+    </div>
+  </section>
 </BaseLayout>

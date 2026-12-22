@@ -1,0 +1,11 @@
+---
+import { t, type Lang } from '@/i18n';
+
+/** Aviso de los secretos encontrados. */
+interface Props {
+  lang: Lang;
+}
+const { secrets } = t(Astro.props.lang);
+---
+
+<p class="toast" role="status" data-toast data-garrobo={secrets.garrobo} data-puravida={secrets.puravida} data-monograma={secrets.monograma} data-count={secrets.count}></p>

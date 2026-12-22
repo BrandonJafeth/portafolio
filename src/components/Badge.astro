@@ -1,0 +1,140 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '@/assets/brandon-carrillo.webp';
+import Logo from './Logo.astro';
+import { site } from '@/data/site';
+import { t, type Lang } from '@/i18n';
+
+/** Gafete colgado de su cinta: se jala y se balancea; con un toque se voltea. */
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { home, statusPlace } = t(lang);
+const { badge, about } = home;
+---
+
+<div class="badge" data-badge>
+  <span class="badge-strap" data-strap aria-hidden="true"></span>
+  <button type="button" class="badge-card" aria-pressed="false" aria-label={badge.flip} data-card>
+    <span class="badge-body" data-body>
+      <span class="badge-face badge-front">
+        <span class="badge-slot"></span>
+        <Image src={portrait} alt={about.photoAlt} widths={[300, 450, 600, 760]} sizes="(min-width: 768px) 330px, 280px" quality={82} draggable="false" />
+        <span class="badge-name">{site.name}</span>
+        <span class="badge-role">{badge.role}</span>
+      </span>
+      <span class="badge-face badge-back" aria-hidden="true">
+        <span class="badge-slot"></span>
+        <Logo class="w-28" />
+        <span class="badge-note">{badge.back}</span>
+        <span class="badge-role">{statusPlace}</span>
+      </span>
+    </span>
+  </button>
+</div>
+
+<script>
+  import { calm, gsap, whenIdle } from '@/scripts/motion';
+
+  const badge = document.querySelector<HTMLElement>('[data-badge]')!;
+  const card = badge.querySelector<HTMLButtonElement>('[data-card]')!;
+  const body = badge.querySelector<HTMLElement>('[data-body]')!;
+  const strap = badge.querySelector<HTMLElement>('[data-strap]')!;
+
+  let flipped = false;
+  const flip = () => {
+    flipped = !flipped;
+    card.setAttribute('aria-pressed', String(flipped));
+    if (calm) body.style.transform = `rotateY(${flipped ? 180 : 0}deg)`;
+    else wake();
+  };
+
+  // Resorte amortiguado: x, y son cuánto se corrió el gafete de su lugar
+  const s = { x: 0, y: 0, vx: 0, vy: 0, turn: 0, vturn: 0, lean: 0 };
+  let grab: { x: number; y: number; moved: boolean } | undefined;
+  let running = false;
+  const pull = { x: 0, y: 0 };
+
+  function step(_: number, ms: number) {
+    // Pasos fijos: con cuadros lentos el resorte no se dispara
+    let left = Math.min(ms, 64) / 1000;
+    while (left > 0) {
+      const dt = Math.min(left, 1 / 120);
+      left -= dt;
+      const stiff = grab ? 190 : 46;
+      const drag = grab ? 22 : 2.6;
+      s.vx += ((pull.x - s.x) * stiff - s.vx * drag) * dt;
+      s.vy += ((pull.y - s.y) * (grab ? stiff : 150) - s.vy * (grab ? drag : 9)) * dt;
+      s.x += s.vx * dt;
+      s.y += s.vy * dt;
+      const goal = flipped ? 180 : 0;
+      s.vturn += ((goal - s.turn) * 70 - s.vturn * 9) * dt;
+      s.turn += s.vturn * dt;
+    }
+    paint();
+    const still = !grab && Math.abs(s.x) + Math.abs(s.y) < 0.15 && Math.abs(s.vx) + Math.abs(s.vy) < 2 && Math.abs(s.vturn) < 0.5 && Math.abs((flipped ? 180 : 0) - s.turn) < 0.2;
+    if (still) {
+      running = false;
+      gsap.ticker.remove(step);
+    }
+  }
+  function paint() {
+    const length = strap.offsetHeight;
+    const angle = Math.atan2(-s.x, length + s.y);
+    strap.style.transform = `rotate(${angle}rad) scaleY(${Math.hypot(s.x, length + s.y) / length})`;
+    card.style.transform = `translate(${s.x}px, ${s.y}px) rotate(${angle * 0.9}rad)`;
+    const swing = Math.max(-32, Math.min(32, s.vx * 0.035));
+    body.style.transform = `rotateY(${s.turn + swing}deg) rotateX(${Math.max(-18, Math.min(18, s.vy * -0.02))}deg)`;
+  }
+  function wake() {
+    if (running) return;
+    running = true;
+    gsap.ticker.add(step);
+  }
+
+  card.addEventListener('click', (event) => {
+    // Teclado: detail es 0. Con el puntero decide pointerup, para no voltear al soltar un jalón
+    if (event.detail === 0 || calm) flip();
+  });
+  if (!calm) {
+    card.addEventListener('pointerdown', (event) => {
+      if (event.button) return;
+      grab = { x: event.clientX - s.x, y: event.clientY - s.y, moved: false };
+      Object.assign(pull, { x: s.x, y: s.y });
+      card.setPointerCapture(event.pointerId);
+      wake();
+    });
+    card.addEventListener('pointermove', (event) => {
+      if (!grab) return;
+      const x = event.clientX - grab.x;
+      const y = event.clientY - grab.y;
+      if (Math.hypot(x - s.x, y - s.y) > 5) grab.moved = true;
+      pull.x = Math.max(-190, Math.min(190, x));
+      pull.y = Math.max(-50, Math.min(130, y));
+    });
+    const drop = (event: PointerEvent) => {
+      if (grab && !grab.moved && event.type === 'pointerup') flip();
+      grab = undefined;
+      pull.x = pull.y = 0;
+      wake();
+    };
+    card.addEventListener('pointerup', drop);
+    card.addEventListener('pointercancel', drop);
+
+    // Entra balanceándose, una sola vez
+    whenIdle(() => {
+      const seen = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          seen.disconnect();
+          // En celular se balancea menos, para no salirse de la pantalla
+          s.vx = Math.min(520, innerWidth * 0.32);
+          wake();
+        },
+        { threshold: 0.35 },
+      );
+      seen.observe(card);
+    });
+  }
+</script>

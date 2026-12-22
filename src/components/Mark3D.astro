@@ -1,14 +1,28 @@
 ---
 import Logo from './Logo.astro';
 
-/** El monograma con volumen: copias del mismo trazo a distinta profundidad. */
+/** El monograma en 3D. Mientras carga, o sin WebGL, se ve el logo plano. */
 interface Props {
   class?: string;
 }
 ---
 
-<div class:list={['mark3d', Astro.props.class]} aria-hidden="true">
-  <div class="mark3d-body">
-    {Array.from({ length: 14 }, (_, i) => <span style={`--i:${i}`}><Logo class="h-auto w-full" /></span>)}
-  </div>
+<div class:list={['mark3d', Astro.props.class]} aria-hidden="true" data-mark>
+  <Logo class="mark3d-flat" />
+  <canvas></canvas>
 </div>
+
+<script>
+  // Three.js se pide hasta que el monograma está por entrar en pantalla
+  const near = new IntersectionObserver(
+    (entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        near.unobserve(target);
+        import('@/scripts/mark').then(({ mountMark }) => mountMark(target as HTMLElement)).catch((error) => console.info('Monograma 3D no disponible:', error));
+      }
+    },
+    { rootMargin: '400px' },
+  );
+  document.querySelectorAll('[data-mark]').forEach((el) => near.observe(el));
+</script>

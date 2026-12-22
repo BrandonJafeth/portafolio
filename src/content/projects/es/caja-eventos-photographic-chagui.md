@@ -19,8 +19,8 @@ stack:
   - "Supabase"
   - "TanStack Query"
   - "Zustand"
-cover: caja-eventos-photographic-chagui/cover.webp
-coverAlt: "Tres pantallas de la caja: venta por paquetes, tres ventas en cola sin señal y reporte del mes"
+cover: caja-eventos-photographic-chagui/pantalla.webp
+coverAlt: "Pantalla de venta de la caja con el menú del encargado y los paquetes de fotos"
 gallery:
   - src: caja-eventos-photographic-chagui/venta.webp
     alt: "Pantalla de venta con paquetes de 1 a 10 fotos y pago en efectivo o SINPE"

@@ -1,420 +1,91 @@
-/* Profundidad: capturas reales en ventanas, a distinta distancia de quien mira.
-   Solo se animan transform, opacity y clip-path. El movimiento lo dirige GSAP; sin él, todo queda quieto y completo. */
+/* Capturas y paneles. Regla: toda captura se ve entera, plana y en su proporción.
+   La profundidad queda para el pueblo, el gafete y el monograma (town.css). */
 
-/* ——— Ventana: la barra mínima de un navegador, con el dominio real ——— */
-.win,
-.pv-win {
+/* ——— Fila: el ancho se reparte por proporción, así todas miden lo mismo de alto ——— */
+.row {
   display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border-radius: 10px;
-  background: #0a0c0b;
-  box-shadow:
-    0 1px 0 rgb(255 255 255 / 0.06) inset,
-    0 28px 60px -22px rgb(0 0 0 / 0.75),
-    0 8px 18px -10px rgb(0 0 0 / 0.5);
+  gap: clamp(0.5rem, 1.6vw, 1.5rem);
+  align-items: flex-start;
 }
-.win-bar {
-  position: relative;
-  display: flex;
-  flex: none;
-  align-items: center;
-  height: 2.1em;
-  padding-inline: 0.9em;
-  background: #1b1f1d;
-  font-size: var(--bar, 0.8125rem);
+.row > * {
+  flex: var(--ratio) 1 0;
+  min-width: 0;
 }
-.win-dots {
-  display: flex;
-  gap: 0.4em;
-}
-.win-dots i {
-  width: 0.62em;
-  height: 0.62em;
-  border-radius: 50%;
-  background: var(--color-surface-2);
-}
-.win-url {
-  position: absolute;
-  left: 50%;
-  translate: -50% 0;
-  max-width: 62%;
-  overflow: hidden;
-  padding: 0.15em 0.9em;
-  border-radius: 0.4em;
-  background: #101211;
-  color: var(--color-muted);
-  font-family: var(--font-mono);
-  font-size: 0.82em;
-  line-height: 1.5;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+.row > img { height: auto; }
+@media (max-width: 47.99rem) {
+  .row:not(.row-keep) { flex-direction: column; gap: 1rem; }
+  .row:not(.row-keep) > * { flex: none; width: 100%; }
+  .row:not(.row-keep) > .row-tall { width: 62%; margin-inline: auto; }
+  /* En los paneles del inicio basta el escritorio: con el celular al lado, los dos quedarían ilegibles */
+  .row-solo > .row-tall { display: none; }
 }
 
-/* ——— Hero: pila de sitios en línea ——— */
-.show-stage {
-  position: relative;
-  aspect-ratio: 1 / 0.84;
-  perspective: 2200px;
-  perspective-origin: 30% 40%;
-}
-.show-tilt,
-.show-rig {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-}
-.show-rig {
-  transform: rotateY(-20deg) rotateX(6deg);
-}
-@media (min-width: 64rem) {
-  .show-stage {
-    width: 112%;
-    margin-left: -4%;
-  }
-}
-.win {
-  --bar: clamp(0.5rem, 1vw, 0.8125rem);
-  position: absolute;
-  left: 4%;
-  top: 33%;
-  width: 76%;
-  margin: 0;
-  transform: translate3d(calc(var(--pos) * 13%), calc(var(--pos) * -15%), calc(var(--pos) * -120px));
-  z-index: calc(10 - var(--pos));
-  will-change: transform;
-}
-.win img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top;
-}
-.win:nth-child(n + 4) {
-  opacity: 0;
-}
-.win-shade {
-  position: absolute;
-  inset: 0;
-  background: var(--color-background);
-  opacity: calc(var(--pos) * 0.3);
-  pointer-events: none;
-}
-.hand {
-  position: absolute;
-  right: 1%;
-  bottom: 12%;
-  width: 17%;
-  margin: 0;
-  padding: 0.45%;
-  border-radius: 14% / 6.5%;
-  background: #0a0c0b;
-  box-shadow:
-    0 0 0 1px var(--color-border-interactive),
-    0 30px 50px -16px rgb(0 0 0 / 0.8);
-  transform: translateZ(120px);
-  z-index: 20;
-}
-.hand img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 12% / 5.6%;
-}
-/* Salida de emergencia: si el script no llega, lo escondido aparece solo */
-@keyframes intro-fallback {
-  to { opacity: 1; }
-}
-.intro-wait .win:not([data-front]):nth-child(-n + 3),
-.intro-wait .hand {
-  opacity: 0;
-  animation: intro-fallback 0.4s 3s forwards;
-}
-
-.show-tabs {
-  position: relative;
-  z-index: 1;
+/* ——— Sistemas: dos por fila con el mismo alto; en celular, uno por fila para que se lean ——— */
+.panes {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0 1.25rem;
+  gap: 1.75rem 1.5rem;
 }
-.show-tabs button {
-  flex: none;
-  min-height: 2.75rem;
-  color: var(--color-muted);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  text-decoration: underline transparent 2px;
-  text-underline-offset: 8px;
-  transition: color 200ms ease, text-decoration-color 200ms ease;
-}
-.show-tabs button:hover {
-  color: var(--color-foreground);
-}
-.show-tabs button[aria-pressed='true'] {
-  color: var(--color-foreground);
-  text-decoration-color: var(--color-primary);
-}
-.show-stack {
-  margin-top: 0.25rem;
-  color: var(--color-muted);
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  line-height: 1.6;
+.panes > li { width: 100%; }
+@media (min-width: 48rem) {
+  .panes { row-gap: 2.5rem; }
+  .panes > li { width: calc((100% - 1.5rem) * var(--share)); }
 }
 
-/* ——— Piezas de servicios y proceso ——— */
-.pv {
-  --bar: 0.5625rem;
+/* ——— Proceso: una línea que une los pasos ——— */
+.steps {
+  display: grid;
+  gap: 1.75rem;
+}
+.steps > li {
   position: relative;
-  width: min(100%, 20rem);
-  aspect-ratio: 5 / 4;
-  perspective: 1200px;
+  padding-left: 2rem;
 }
-.pv.glyph-lg {
-  --bar: 0.6875rem;
-  width: min(100%, 26rem);
-}
-.pv-rig {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-  transform: rotateY(-12deg) rotateX(5deg);
-}
-.pv-win {
+.steps > li::before {
+  content: '';
   position: absolute;
   left: 0;
-  top: 8%;
-  width: 88%;
-}
-.pv-view {
-  position: relative;
-  display: block;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: var(--color-surface-light);
-}
-.pv-view img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-}
-.pv-front {
-  left: 14%;
-  top: 30%;
-  width: 84%;
-  transform: translateZ(70px);
-  transition: translate 600ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-.group:hover .pv-front {
-  translate: 0 -12%;
-}
-.pv-phone {
-  position: absolute;
-  right: 2%;
-  bottom: 0;
-  width: 24%;
-  padding: 1.4%;
-  border-radius: 14% / 6.5%;
-  background: #0a0c0b;
-  box-shadow:
-    0 0 0 1px var(--color-border-interactive),
-    0 24px 40px -14px rgb(0 0 0 / 0.8);
-  transform: translateZ(90px);
-}
-.pv-phone img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 780 / 1688;
-  object-fit: cover;
-  object-position: top;
-  border-radius: 12% / 5.6%;
-}
-.pv-system .pv-view img {
-  object-position: left top;
-}
-/* Conversamos: todavía no hay nada, solo el contorno y el cursor */
-.pv-empty {
-  background: none;
-  box-shadow: none;
-  outline: 1px dashed var(--color-border-interactive);
-}
-.pv-empty .win-bar {
-  background: none;
-}
-.pv-empty .pv-view {
-  background: none;
-}
-.pv-caret {
-  position: absolute;
-  left: 9%;
-  top: 22%;
-  width: 2px;
-  height: 14%;
+  top: 0.45rem;
+  width: 0.8125rem;
+  height: 0.8125rem;
+  border-radius: 50%;
   background: var(--color-primary);
 }
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes caret {
-    50% { opacity: 0; }
+.steps > li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 0.34375rem;
+  top: 0.45rem;
+  bottom: -2.2rem;
+  width: 2px;
+  background: var(--color-primary);
+}
+@media (min-width: 60rem) {
+  .steps { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .steps > li { padding: 2.25rem 1rem 0 0; }
+  .steps > li::before { top: 0; }
+  .steps > li:not(:last-child)::after {
+    left: 0;
+    top: 0.34375rem;
+    bottom: auto;
+    width: calc(100% + 1.5rem);
+    height: 2px;
   }
-  .pv-caret { animation: caret 1.1s steps(1) infinite; }
-}
-/* Planos: el esqueleto de la misma página que después se construye */
-.pv-wire {
-  position: absolute;
-  inset: 0;
-  background: var(--color-surface-light);
-}
-.pv-wire b {
-  position: absolute;
-  border-radius: 2px;
-  background: var(--color-line-ink);
-}
-.pv-wire b:nth-child(1) { inset: 0 0 auto; height: 9%; background: #aeb8ad; }
-.pv-wire b:nth-child(2) { left: 7%; top: 22%; width: 34%; height: 8%; background: var(--color-muted-ink); }
-.pv-wire b:nth-child(3) { left: 7%; top: 34%; width: 28%; height: 8%; background: var(--color-muted-ink); }
-.pv-wire b:nth-child(4) { left: 7%; top: 50%; width: 36%; height: 4%; }
-.pv-wire b:nth-child(5) { left: 7%; top: 62%; width: 16%; height: 8%; background: var(--color-jade-ink); }
-.pv-wire b:nth-child(6) { right: 6%; top: 18%; width: 42%; bottom: 12%; }
-.pv-reveal {
-  clip-path: inset(0 46% 0 0);
 }
 
-/* ——— Muro de proyectos: ancho y angosto se alternan y se desfasan ——— */
-@media (min-width: 48rem) {
-  .wall > li { grid-column: span 7; }
-  .wall > :nth-child(4n + 2 of :not([hidden])),
-  .wall > :nth-child(4n + 3 of :not([hidden])) { grid-column: span 5; }
-  .wall > :nth-child(4n + 2 of :not([hidden])) { margin-top: 9rem; }
-  .wall > :nth-child(4n + 4 of :not([hidden])) { margin-top: 5rem; }
-}
-
-/* ——— Monograma con volumen ——— */
-.mark3d {
-  perspective: 70rem;
-}
-.mark3d-body {
-  position: relative;
-  aspect-ratio: 868 / 478;
-  transform-style: preserve-3d;
-  transform: rotateX(18deg) rotateY(-32deg);
-}
-.mark3d-body span {
-  position: absolute;
-  inset: 0;
-  color: var(--color-jade-ink);
-  transform: translateZ(calc(var(--i) * -5px));
-}
-.mark3d-body span:first-child {
-  color: var(--color-primary);
-}
-
-/* ——— Trabajo: paneles que se apilan ——— */
+/* ——— Panel: bloque de color ——— */
 .panel {
   display: grid;
-  overflow: hidden;
+  overflow: clip;
   border-radius: var(--radius);
   background: var(--panel, var(--color-surface));
   color: var(--panel-ink, var(--color-foreground));
 }
 .panel-light { --panel: var(--color-surface-light); --panel-ink: var(--color-background); }
 .panel-jade { --panel: var(--color-primary); --panel-ink: var(--color-background); }
-.panel-ink { --panel: #1f4a36; }
+.panel-ink { --panel: var(--color-jade-deep); }
 .panel .link-arrow { color: inherit; }
-.scene {
-  position: relative;
-  perspective: 1400px;
-}
-.scene-body {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-  transform: rotateX(var(--sx, 8deg)) rotateY(var(--sy, -20deg));
-}
-.scene-body img {
-  position: absolute;
-  border-radius: var(--radius-sm);
-  box-shadow: 0 30px 50px -18px rgb(0 0 0 / 0.5);
-}
-
-/* ——— Inclinación con el cursor ——— */
-.tilt {
-  perspective: 1100px;
-}
-.tilt > * {
-  transform: rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
-  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  /* Lo que sigue se mueve con el scroll, sin JavaScript. Donde no hay soporte queda quieto y completo. */
-  @supports (animation-timeline: view()) {
-    @keyframes scene-in {
-      from { transform: rotateX(26deg) rotateY(var(--sy-from, -52deg)); }
-    }
-    .scene-body {
-      animation: scene-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 45%;
-    }
-
-    @media (min-height: 40rem) {
-      .deck { view-timeline-name: --deck; }
-      .deck > li {
-        animation: sink linear both;
-        animation-timeline: --deck;
-        animation-range: exit-crossing calc(var(--i) * 25%) exit-crossing calc(var(--i) * 25% + 25%);
-        transform-origin: 50% 0;
-      }
-      @keyframes sink {
-        to { transform: perspective(1200px) rotateX(-9deg) scale(var(--to)); }
-      }
-    }
-
-    @keyframes unfold {
-      from { transform: perspective(1200px) rotateX(-24deg) scale(0.9); }
-    }
-    .unfold {
-      transform-origin: 50% 0;
-      animation: unfold linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 90%;
-    }
-    @keyframes flatten {
-      from { transform: perspective(1400px) rotateX(38deg) scale(0.94); }
-    }
-    .flatten {
-      transform-origin: 50% 100%;
-      animation: flatten linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 42%;
-    }
-    @keyframes spin {
-      from { transform: rotateX(18deg) rotateY(58deg); }
-      to { transform: rotateX(10deg) rotateY(-34deg); }
-    }
-    .mark3d-body {
-      animation: spin linear both;
-      animation-timeline: view();
-    }
-  }
-}
-
-.deck > li {
-  position: relative;
-}
-@media (min-height: 40rem) {
-  .deck > li {
-    position: sticky;
-    top: calc(5rem + var(--i) * 0.75rem);
-  }
-}
+.panel .shot { border: 0; }
 
 /* Paso entre páginas: la captura viaja de la lista al caso */
 @media (prefers-reduced-motion: no-preference) {

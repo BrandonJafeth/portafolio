@@ -3,6 +3,8 @@
 @import '@fontsource/ibm-plex-mono/latin-400.css';
 @import '@fontsource/ibm-plex-mono/latin-500.css';
 @import './depth.css';
+@import './town.css';
+@import './motion.css';
 
 @theme {
   --color-background: #101211;
@@ -17,6 +19,7 @@
   --color-border: #343b37;
   --color-border-interactive: #68736d;
   --color-jade-ink: #2f6b4f;
+  --color-jade-deep: #1f4a36;
   --color-muted-ink: #434c47;
   --color-line-ink: #b9c2b6;
   --color-error: #f2a08f;

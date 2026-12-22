@@ -32,6 +32,26 @@ export const es = {
     stars: (n: number) => `${n} de 5 estrellas`,
     todo: 'Pendiente',
   },
+  demos: {
+    site: { search: 'librería en Hatillo', message: 'Hola, ¿tienen cuadernos?' },
+    system: {
+      offline: 'Sin señal: 3 ventas en cola',
+      online: 'Todo al día',
+      rows: [
+        ['1 foto', '₡2 000'],
+        ['3 fotos', '₡5 000'],
+        ['5 fotos', '₡7 500'],
+      ],
+    },
+    auto: ['Llega un formulario', 'Sale el correo', 'Queda en la hoja'],
+    care: { month: 'Este mes', rows: ['Precios al día', 'Respaldo hecho', 'Fotos nuevas'] },
+  },
+  secrets: {
+    garrobo: 'Encontraste al garrobo.',
+    puravida: '¡Pura vida! Salió el sol en el pueblo.',
+    monograma: 'Lo desarmaste. Tranquilo, se arma solo.',
+    count: 'Secreto {n} de {total}.',
+  },
   home: {
     seo: {
       title: 'Brandon Carrillo | Desarrollador full stack en Costa Rica',
@@ -44,6 +64,27 @@ export const es = {
     rating: (rating: string) => `${rating} en Google`,
     demo: 'Demo con datos de prueba',
     stackLabel: 'Proyectos en línea',
+    game: {
+      alt: 'Pueblo en 3D con cuatro negocios. Cada edificio muestra en una pantalla el sitio o sistema real de ese cliente.',
+      intro: 'Cada edificio es un cliente real. Elige uno o ponte a manejar.',
+      play: 'Jugar',
+      quit: 'Salir',
+      helpKeys: 'Se fue la luz. Maneja con las flechas o WASD y pon cada negocio en línea.',
+      helpTouch: 'Se fue la luz. Toca un negocio o la calle para manejar y ponerlo en línea.',
+      count: '{n} de {total} en línea',
+      online: 'en línea',
+      won: 'Todo el pueblo en línea en',
+      best: 'Tu mejor tiempo:',
+      record: 'Es tu mejor tiempo.',
+      next: 'Ahora el tuyo',
+      again: 'Jugar otra vez',
+      close: 'Cerrar',
+    },
+    badge: {
+      flip: 'Voltear el gafete de Brandon Carrillo',
+      role: 'Desarrollador full stack',
+      back: 'Si encontraste este gafete, escríbeme. Contesto yo, no un bot.',
+    },
     work: {
       title: 'Trabajo seleccionado',
       viewCase: 'Ver caso',
@@ -52,8 +93,9 @@ export const es = {
     services: {
       title: 'Qué puedo hacer por tu negocio',
       rows: [
-        ['Sitios web', 'Páginas rápidas, pensadas para que te encuentren en Google y te escriban por WhatsApp.'],
-        ['Sistemas a la medida', 'Paneles administrativos, catálogos, puntos de venta y herramientas internas.'],
+        ['Sitios web', 'Landing pages, sitios completos y tiendas en línea para que te encuentren en Google y te escriban.'],
+        ['Sistemas a la medida', 'Paneles, CRM, puntos de venta y apps internas, incluso sin internet.'],
+        ['Automatizaciones', 'Lo que hoy copias a mano pasa solo de un lado a otro.'],
         ['Mantenimiento', 'Cambios, contenido nuevo y soporte mensual después de publicar.'],
       ],
     },
@@ -62,6 +104,7 @@ export const es = {
       ask: '¿Trabajamos juntos? Déjame una reseña',
     },
     about: {
+      now: 'Hoy',
       title: 'Sobre mí',
       text: 'Ingeniero en sistemas de la Universidad Nacional. Trabajo desde Nicoya con negocios de todo el país, de la primera reunión al mantenimiento.',
       photoAlt: 'Retrato de Brandon Carrillo',
@@ -111,6 +154,7 @@ export const es = {
       specLabel: 'Ficha técnica',
       metrics: 'Datos',
       gallery: 'Capturas',
+      phases: 'Cuánto tomó cada fase',
       visit: 'Ver sitio',
       code: 'Código',
       next: 'Siguiente proyecto',
@@ -122,7 +166,7 @@ export const es = {
     seo: {
       title: 'Desarrollo web para negocios en Costa Rica | B. Carrillo',
       description:
-        'Sitios web, sistemas a la medida y mantenimiento para negocios en Guanacaste y todo Costa Rica. Trabajo directo conmigo, por WhatsApp.',
+        'Sitios web, tiendas en línea, sistemas y automatizaciones para negocios en Guanacaste y todo Costa Rica. Cotiza por WhatsApp.',
     },
     h1: 'Desarrollo web para negocios en Costa Rica',
     text: 'Trabajas directamente conmigo, de la primera reunión al mantenimiento.',
@@ -131,7 +175,7 @@ export const es = {
     list: [
       {
         title: 'Sitios web',
-        text: 'Para negocios que necesitan que los encuentren y les escriban: profesionales, comercios, eventos.',
+        text: 'Landing pages, sitios completos y tiendas en línea para negocios que necesitan que los encuentren y les escriban.',
         includes: 'Diseño a la medida, textos ordenados, SEO local, WhatsApp directo, Google Maps, carga rápida.',
         examples: [
           ['Jessica Ramírez Psicóloga', 'jessica-ramirez-psicologa'],
@@ -142,7 +186,7 @@ export const es = {
       },
       {
         title: 'Sistemas a la medida',
-        text: 'Paneles administrativos, catálogos con inventario, puntos de venta y apps internas, incluso para trabajar sin internet.',
+        text: 'Paneles administrativos, CRM, catálogos con inventario, puntos de venta y apps internas, incluso para trabajar sin internet.',
         includes: '',
         examples: [
           ['Caja para eventos', 'caja-eventos-photographic-chagui'],
@@ -152,13 +196,53 @@ export const es = {
         ],
       },
       {
+        title: 'Automatizaciones',
+        text: 'Conecto los formularios, correos y hojas de cálculo que ya usas para que nadie tenga que copiar datos a mano.',
+        includes: 'Hechas con n8n o a la medida, según el caso.',
+        examples: [],
+      },
+      {
         title: 'Mantenimiento',
         text: 'Cambios, contenido nuevo, respaldos y soporte después de publicar, con una cuota mensual.',
         includes: '',
         examples: [],
       },
     ],
-    pricingTitle: 'Precios',
+    /** {0}, {1} y {2} son las respuestas elegidas */
+    quote: {
+      title: 'Arma tu cotización',
+      template: 'Hola Brandon, vi tu página. Necesito {0}. {1} {2}',
+      groups: [
+        {
+          label: '¿Qué necesitas?',
+          options: [
+            ['Sitio completo', 'un sitio web completo'],
+            ['Landing page', 'una landing page'],
+            ['Tienda en línea', 'una tienda en línea'],
+            ['Sistema o CRM', 'un sistema a la medida'],
+            ['Automatización', 'automatizar un proceso'],
+            ['Mantenimiento', 'mantenimiento para mi sitio'],
+          ],
+        },
+        {
+          label: '¿Qué tienes hoy?',
+          options: [
+            ['Nada todavía', 'Empiezo desde cero.'],
+            ['Un sitio', 'Ya tengo un sitio y quiero mejorarlo.'],
+            ['Redes sociales', 'Hoy lo manejo todo en redes sociales.'],
+            ['Hojas de cálculo', 'Hoy lo llevo en hojas de cálculo.'],
+          ],
+        },
+        {
+          label: '¿Para cuándo?',
+          options: [
+            ['Lo antes posible', 'Me urge.'],
+            ['En uno o dos meses', 'Lo quiero para dentro de uno o dos meses.'],
+            ['Sin prisa', 'No tengo prisa.'],
+          ],
+        },
+      ],
+    },
     pricing: 'Cada proyecto se cotiza según lo que necesitas. Escríbeme y te respondo con una propuesta.',
     pricingTodo: 'decidir si se publica “desde ₡…” por servicio',
     process: {
