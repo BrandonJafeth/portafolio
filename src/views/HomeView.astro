@@ -44,7 +44,7 @@ const facts = [
   [experience.educationTitle, `${experience.education[1][0]}, ${experience.education[1][1]}`],
   [experience.stackTitle, experience.stack.slice(0, 2).map(([, list]) => list).join(' · ').replaceAll(' / ', '\u00a0/\u00a0').replaceAll(' · ', '\u00a0· ')],
 ];
-// Escritorio y celular del mismo sitio; si el sistema se usa en el teléfono, tres pantallas de teléfono
+// Escritorio y celular del mismo sitioS; si el sistema se usa en el teléfono, tres pantallas de teléfono
 const shotsOf = ({ data }: (typeof featured)[number]) => {
   const phones = data.gallery.filter(({ src }) => ratio(src) < 0.6);
   if (phones.length >= 3) return phones.slice(0, 3);
