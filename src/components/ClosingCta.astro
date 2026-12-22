@@ -1,0 +1,26 @@
+---
+import { waLink, type WaKey } from '@/data/site';
+import { getPath, t, type Lang } from '@/i18n';
+
+/** Cierre con WhatsApp. En inglés el botón principal es el correo. */
+interface Props {
+  lang: Lang;
+  title: string;
+  message: WaKey;
+  vars?: Record<string, string>;
+}
+const { lang, title, message, vars } = Astro.props;
+const { common } = t(lang);
+const es = lang === 'es';
+---
+
+<section class="wrap reveal grid items-end gap-x-6 gap-y-8 py-20 md:grid-cols-12 md:py-28">
+  <h2 class="md:col-span-7">{title}</h2>
+  <div class="flex flex-wrap gap-3 md:col-span-5 md:justify-end">
+    {!es && <a class="btn btn-primary" href={getPath('contact', lang)}>{common.email}</a>}
+    <a class:list={['btn', es ? 'btn-primary' : 'btn-secondary']} href={waLink(message, lang, vars)} target="_blank" rel="noopener">
+      {common.whatsapp}
+      <span class="sr-only">{common.newTab}</span>
+    </a>
+  </div>
+</section>

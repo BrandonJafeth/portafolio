@@ -1,0 +1,182 @@
+---
+import { getImage } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import ClosingCta from '@/components/ClosingCta.astro';
+import Icon from '@/components/Icon.astro';
+import ProjectSpec from '@/components/ProjectSpec.astro';
+import Shot from '@/components/Shot.astro';
+import Stars from '@/components/Stars.astro';
+import Todo from '@/components/Todo.astro';
+import { site } from '@/data/site';
+import { getProjectPath, t, type Lang } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { typeLabel, type Project } from '@/lib/projects';
+import { projectSchema } from '@/lib/schema';
+import { getShot } from '@/lib/shots';
+
+interface Props {
+  lang: Lang;
+  project: Project;
+  next: Project;
+}
+const { lang, project, next } = Astro.props;
+const { data } = project;
+const { common, projects } = t(lang);
+const { caseUi } = projects;
+const { Content } = await render(project);
+const review = (await getCollection('reviews')).find((r) => r.data.proyecto === data.slug)?.data;
+
+const og = await getImage({ src: getShot(data.cover!), width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpg', quality: 80 });
+const ratio = (src: string) => getShot(src).width / getShot(src).height;
+const isPortrait = (src: string) => ratio(src) < 1;
+const wide = data.gallery.filter((shot) => !isPortrait(shot.src));
+const tall = data.gallery.filter((shot) => isPortrait(shot.src));
+// Una sola captura de celular no se deja suelta: va junto a la primera de escritorio,
+// con columnas proporcionales para que midan lo mismo de alto sin recortarlas
+const pair = tall.length === 1 && wide.length > 0 ? ([wide.shift()!, tall.shift()!] as const) : null;
+// Con cantidad impar, la primera ocupa todo el ancho (tres junto a la pareja van en una fila de tres)
+const fullFirst = wide.length % 2 === 1 && !(pair && wide.length === 3);
+const heading = 'text-[24px] tracking-[-0.03em] md:text-[28px]';
+const links = [
+  { label: caseUi.visit, href: data.url },
+  { label: caseUi.code, href: data.repo },
+].filter((link) => link.href);
+---
+
+<BaseLayout
+  lang={lang}
+  title={data.seoTitle ?? `${data.title} | ${site.name}`}
+  description={data.summary}
+  image={og.src}
+  schema={projectSchema(project, lang, new URL(og.src, site.url).href)}
+>
+  <article>
+    <header class="wrap pt-14 md:pt-20">
+      <p class="technical-label">{[typeLabel(project, lang), data.year].filter(Boolean).join(' · ')}</p>
+      <h1 class="mt-5 max-w-[20ch] text-[clamp(38px,5.4vw,76px)]">{data.title}</h1>
+      <p class="mt-6 max-w-[58ch] text-lg text-muted md:text-xl md:leading-[1.6]">{data.summary}</p>
+      <div class="mt-10 grid gap-x-6 gap-y-10 md:mt-14 lg:grid-cols-12">
+        <div class="lg:order-2 lg:col-span-8">
+          <Shot
+            src={data.cover!}
+            alt={data.coverAlt!}
+            sizes="(min-width: 1320px) 820px, (min-width: 1024px) 63vw, 92vw"
+            class="w-full"
+            priority
+          />
+        </div>
+        <div class="lg:col-span-4">
+          <ProjectSpec project={project} lang={lang} />
+          <Todo lang={lang} items={data.todos} />
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap mt-16 md:mt-24">
+      <div class="case-body"><Content /></div>
+    </div>
+
+    {
+      data.metrics.length > 0 && (
+        <section class="wrap reveal mt-16 md:mt-24">
+          <h2 class="sr-only">{caseUi.metrics}</h2>
+          <dl class="grid border-y border-border font-mono sm:auto-cols-fr sm:grid-flow-col">
+            {data.metrics.map(({ label, value }) => (
+              <div class="flex flex-col-reverse justify-end py-6 not-first:border-t not-first:border-border sm:not-first:border-t-0 sm:not-first:border-l sm:not-first:pl-6">
+                <dt class="mt-2 text-[13px] text-muted">{label}</dt>
+                <dd class="text-2xl leading-tight tracking-[-0.03em] md:text-[28px]">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )
+    }
+
+    {
+      data.gallery.length > 0 && (
+        <section class="wrap reveal mt-16 md:mt-24">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-t border-border pt-6">
+            <h2 class={heading}>{caseUi.gallery}</h2>
+            {data.galleryNote && <p class="technical-label">{data.galleryNote}</p>}
+          </div>
+          {pair && (
+            <div class="mt-8 grid gap-4 md:gap-6" style={`grid-template-columns:${pair.map((shot) => `${ratio(shot.src)}fr`).join(' ')}`}>
+              <Shot {...pair[0]} sizes="(min-width: 1320px) 910px, 68vw" class="w-full" />
+              <Shot {...pair[1]} sizes="(min-width: 1320px) 304px, 23vw" widths={[200, 304, 456, 608]} class="w-full" />
+            </div>
+          )}
+          {wide.length > 0 && (
+            <div class:list={[pair ? 'mt-4 md:mt-6' : 'mt-8', 'grid items-start gap-4 md:gap-6', wide.length === 3 && pair ? 'md:grid-cols-3' : 'md:grid-cols-2']}>
+              {wide.map((shot, i) => (
+                <Shot
+                  {...shot}
+                  sizes={
+                    fullFirst && i === 0
+                      ? '(min-width: 1320px) 1240px, 92vw'
+                      : '(min-width: 1320px) 610px, (min-width: 768px) 46vw, 92vw'
+                  }
+                  class={`w-full${fullFirst && i === 0 ? ' md:col-span-2' : ''}`}
+                />
+              ))}
+            </div>
+          )}
+          {tall.length > 0 && (
+            <div class="mt-4 grid grid-cols-2 items-start gap-4 md:mt-6 md:grid-cols-4 md:gap-6">
+              {tall.map((shot) => (
+                <Shot {...shot} sizes="(min-width: 1320px) 292px, (min-width: 768px) 22vw, 44vw" widths={[292, 440, 584]} class="w-full" />
+              ))}
+            </div>
+          )}
+        </section>
+      )
+    }
+
+    {
+      review && (
+        <section class="wrap reveal mt-16 md:mt-24">
+          <div class="grid gap-x-6 gap-y-5 border-t border-border pt-6 md:grid-cols-12">
+            <h2 class:list={[heading, 'md:col-span-4']}>{caseUi.review}</h2>
+            <figure class="md:col-span-8">
+              <blockquote lang="es" class="max-w-[42ch] text-xl leading-[1.5] text-pretty md:text-[26px] md:leading-[1.4]">
+                {review.texto}
+              </blockquote>
+              <figcaption class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1">
+                <span class="font-semibold">{review.nombre}</span>
+                <Stars count={review.estrellas} lang={lang} />
+                {common.originalReview && <span class="technical-label">{common.originalReview}</span>}
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+      )
+    }
+
+    <div class="wrap mt-16 md:mt-24">
+      <div class="flex flex-wrap items-center gap-x-8 gap-y-1 border-y border-border py-5">
+        {
+          links.map(({ label, href }) => (
+            <a class="link-arrow" href={href} target="_blank" rel="noopener">
+              {label}
+              <Icon name="external" size={16} />
+              <span class="sr-only">{common.newTab}</span>
+            </a>
+          ))
+        }
+        {
+          data.related && (
+            <a class="link-arrow" href={getProjectPath(data.related.slug, lang)}>
+              {data.related.label}
+              <Icon name="arrow" class="arrow" />
+            </a>
+          )
+        }
+        <a class="link-arrow lg:ml-auto" href={getProjectPath(next.data.slug, lang)}>
+          <span><span class="font-normal text-muted">{caseUi.next}:</span> {next.data.title}</span>
+          <Icon name="arrow" class="arrow" />
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <ClosingCta lang={lang} title={caseUi.ctaTitle} message="case" vars={{ title: data.title }} />
+</BaseLayout>

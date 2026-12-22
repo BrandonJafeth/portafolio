@@ -1,0 +1,23 @@
+---
+import Icon from '@/components/Icon.astro';
+import { getPath, t, type Lang } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+/** Página de gracias del formulario sin JavaScript */
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { thanks } = t(lang);
+---
+
+<BaseLayout lang={lang} title={thanks.seo.title} description={thanks.seo.description} noindex>
+  <div class="wrap py-24 md:py-40">
+    <h1>{thanks.h1}</h1>
+    <p class="mt-6 max-w-[52ch] text-lg text-muted md:text-xl">{thanks.text}</p>
+    <a class="link-arrow mt-8 text-lg" href={getPath('home', lang)}>
+      {thanks.back}
+      <Icon name="arrow" class="arrow" />
+    </a>
+  </div>
+</BaseLayout>

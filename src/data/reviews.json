@@ -1,0 +1,25 @@
+[
+  {
+    "nombre": "Jessica Ramírez",
+    "estrellas": 5,
+    "proyecto": "jessica-ramirez-psicologa",
+    "texto": "Muy contenta y agradecida por su trabajo impecable, su amabilidad y trato desde el primer momento hizo que todo fuera muy fácil. Mi recomendación al 100%."
+  },
+  {
+    "nombre": "Isaías Días García",
+    "estrellas": 5,
+    "proyecto": "libreria-bazar-chagui",
+    "texto": "recomedable es una persona centrada es su trabajo, nos ayudo con nuestra pagina, muy profecional es su trabajo"
+  },
+  {
+    "nombre": "Kathe Méndez",
+    "estrellas": 5,
+    "texto": "Muy detallista, sabe que necesito aunque yo no lo tenga totalmente claro"
+  },
+  {
+    "nombre": "Ronald Acosta",
+    "estrellas": 5,
+    "proyecto": "carrera-pueblo-viejo",
+    "texto": "Es un excelente desarrollador 100% recomendado. Nos encantó su trabajo"
+  }
+]

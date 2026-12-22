@@ -1,0 +1,18 @@
+---
+import Icon from '@/components/Icon.astro';
+import { getPath } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout lang="es" title="Página no encontrada | Brandon Carrillo" description="Esta página no existe o cambió de dirección." noindex>
+  <div class="wrap py-24 md:py-36">
+    <p class="technical-label">404</p>
+    <h1 class="mt-5 max-w-[16ch]">Esta página no existe.</h1>
+    <p class="mt-6 max-w-[52ch] text-lg text-muted">Puede que haya cambiado de dirección.</p>
+    <p class="mt-2 max-w-[52ch] text-lg text-muted" lang="en">This page doesn’t exist, or it has moved.</p>
+    <div class="mt-8 flex flex-wrap gap-x-10 gap-y-1">
+      <a class="link-arrow text-lg" href={getPath('projects', 'es')}>Ver los proyectos <Icon name="arrow" class="arrow" /></a>
+      <a class="link-arrow text-lg" href={getPath('projects', 'en')} lang="en" hreflang="en">See the projects <Icon name="arrow" class="arrow" /></a>
+    </div>
+  </div>
+</BaseLayout>

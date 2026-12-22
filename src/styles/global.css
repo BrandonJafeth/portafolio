@@ -1,0 +1,204 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/manrope/wght.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
+
+@theme {
+  --color-background: #101211;
+  --color-surface: #1b1f1d;
+  --color-surface-2: #343b37;
+  --color-surface-light: #e4e9e0;
+  --color-foreground: #f3f4ef;
+  --color-muted: #c3cbc5;
+  --color-primary: #8cd6af;
+  --color-primary-hover: #a5e4c2;
+  --color-on-primary: #101211;
+  --color-border: #343b37;
+  --color-border-interactive: #68736d;
+  --color-jade-ink: #2f6b4f;
+  --color-muted-ink: #434c47;
+  --color-line-ink: #b9c2b6;
+  --color-error: #f2a08f;
+  --font-sans: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --radius-sm: 4px;
+  --radius: 6px;
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: ease;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-background);
+    scrollbar-color: var(--color-border-interactive) var(--color-background);
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans text-base leading-[1.7];
+    -webkit-font-smoothing: antialiased;
+    font-synthesis: none;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold tracking-[-0.045em] leading-[1.08];
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(42px, 6vw, 84px);
+  }
+  h2 {
+    font-size: clamp(30px, 3.6vw, 48px);
+  }
+  h3 {
+    @apply text-[20px] tracking-[-0.02em] leading-[1.25] md:text-[24px];
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+  .on-light :focus-visible {
+    outline-color: var(--color-jade-ink);
+  }
+  button,
+  summary {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1320px] px-5 md:px-10;
+  }
+  .technical-label {
+    @apply font-mono text-xs leading-[1.6] tracking-[0.04em] text-muted;
+  }
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-[6px] px-5 py-3 text-base leading-tight font-bold transition-colors;
+  }
+  .btn-primary {
+    @apply bg-primary text-on-primary hover:bg-primary-hover;
+  }
+  .btn-secondary {
+    @apply border border-border-interactive text-foreground hover:border-foreground;
+  }
+  .btn[disabled] {
+    @apply cursor-progress opacity-60;
+  }
+  .link {
+    @apply text-primary underline-offset-4 hover:underline;
+  }
+  .on-light .link {
+    @apply text-jade-ink;
+  }
+  /* Flecha que se corre 4px al pasar por la fila o el enlace */
+  .arrow {
+    @apply inline-block shrink-0 transition-transform;
+  }
+  .group:hover .arrow,
+  .link-arrow:hover .arrow {
+    transform: translateX(4px);
+  }
+  .link-arrow {
+    @apply inline-flex min-h-11 items-center gap-2 font-semibold text-primary;
+  }
+  .link-arrow:hover {
+    @apply underline underline-offset-4;
+  }
+  .on-light .link-arrow {
+    @apply text-jade-ink;
+  }
+  .shot {
+    @apply rounded-sm border border-border bg-surface;
+  }
+  .field {
+    @apply w-full rounded-[6px] border border-border-interactive bg-surface px-4 py-3 text-base text-foreground caret-primary transition-colors hover:border-foreground;
+  }
+  .field[aria-invalid='true'] {
+    @apply border-error;
+  }
+
+  /* Rejilla de 1px cada 120px, solo en el hero */
+  .hero-grid {
+    position: relative;
+    isolation: isolate;
+  }
+  .hero-grid::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.06;
+    background-image:
+      linear-gradient(to right, var(--color-foreground) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-foreground) 1px, transparent 1px);
+    background-size: 120px 120px;
+    background-position: center top;
+  }
+
+  /* Cuerpo de los casos: título en la columna estrecha, contenido en la ancha */
+  .case-body {
+    @apply grid gap-x-6 md:grid-cols-12;
+  }
+  .case-body > * {
+    @apply md:col-span-8 md:col-start-5;
+  }
+  .case-body > h2 {
+    @apply mt-14 border-t border-border pt-6 text-[24px] tracking-[-0.03em] md:col-span-12 md:col-start-1 md:mt-16 md:text-[28px];
+  }
+  .case-body > h2:first-child {
+    @apply mt-0;
+  }
+  .case-body > h2 + * {
+    @apply mt-5 md:-mt-[31px];
+  }
+  .case-body p {
+    @apply max-w-[68ch] text-muted md:text-lg;
+  }
+  .case-body p + p,
+  .case-body ul + p {
+    @apply mt-5;
+  }
+  .case-body ul {
+    @apply max-w-[72ch];
+  }
+  .case-body li {
+    @apply border-b border-border py-3.5 text-muted first:pt-0 last:border-b-0 md:text-lg;
+  }
+}
+
+/* Entrada de secciones: una sola vez, 300ms. El JS solo la aplica a lo que está fuera de pantalla. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    transition: opacity 300ms ease;
+  }
+  .reveal[data-pending] {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation: none !important;
+  }
+}
+
+/* Fondo de fila al pasar el cursor: sobresale 16px a cada lado sin mover el contenido */
+@utility row-hover {
+  background-color: var(--color-surface);
+  box-shadow:
+    -16px 0 0 var(--color-surface),
+    16px 0 0 var(--color-surface);
+}

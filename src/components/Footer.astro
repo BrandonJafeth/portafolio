@@ -1,0 +1,57 @@
+---
+import Icon from './Icon.astro';
+import { site } from '@/data/site';
+import { getPath, t, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { nav, footer, common } = t(lang);
+const internal = (['projects', 'services', 'experience', 'contact'] as const).map((key) => [nav[key], getPath(key, lang)]);
+const external = [
+  ...(site.dataPortfolio.live ? [[footer.data, site.dataPortfolio.url]] : []),
+  ['GitHub', site.links.github],
+  ['LinkedIn', site.links.linkedin],
+  [footer.review, site.links.googleReview],
+];
+---
+
+<footer class="border-t border-border">
+  <div class="wrap grid gap-10 py-12 md:grid-cols-12 md:gap-6 md:py-16">
+    <div class="md:col-span-5">
+      <p class="text-[40px] leading-none font-bold tracking-[-0.045em]">BC<span class="text-primary">.</span></p>
+      <p class="mt-4 text-muted">{footer.line}</p>
+      <p class="technical-label mt-8">© {new Date().getFullYear()} {site.name}</p>
+    </div>
+    <nav class="md:col-span-7" aria-label={footer.navLabel}>
+      <ul class="columns-1 gap-6 sm:columns-2">
+        {
+          internal.map(([label, href]) => (
+            <li>
+              <a href={href} class="inline-flex min-h-11 items-center text-muted transition-colors hover:text-foreground">
+                {label}
+              </a>
+            </li>
+          ))
+        }
+        {
+          external.map(([label, href]) => (
+            <li>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener"
+                class="inline-flex min-h-11 items-center gap-1.5 text-muted transition-colors hover:text-foreground"
+              >
+                {label}
+                <Icon name="external" size={14} />
+                <span class="sr-only">{common.newTab}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</footer>

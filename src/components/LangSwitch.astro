@@ -1,0 +1,40 @@
+---
+import { alternatesFor, getPath, otherLang, t, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const other = otherLang(lang);
+const alternates = alternatesFor(Astro.url.pathname.replace(/\.html$/, ''));
+const href = alternates ? alternates[other] : getPath('home', other);
+---
+
+<div class="flex items-center font-mono text-xs tracking-[0.04em]">
+  {
+    (['es', 'en'] as const).map((code, i) => (
+      <>
+        {i > 0 && (
+          <span class="text-border-interactive" aria-hidden="true">
+            /
+          </span>
+        )}
+        {code === lang ? (
+          <span class="flex h-11 items-center px-2 text-foreground underline decoration-primary underline-offset-[6px]" aria-current="true">
+            {code.toUpperCase()}
+          </span>
+        ) : (
+          <a
+            class="flex h-11 items-center px-2 text-muted transition-colors hover:text-foreground"
+            href={href}
+            hreflang={code}
+            lang={code}
+            aria-label={`${code.toUpperCase()}, ${t(lang).nav.switchTo}`}
+          >
+            {code.toUpperCase()}
+          </a>
+        )}
+      </>
+    ))
+  }
+</div>

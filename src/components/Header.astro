@@ -1,0 +1,134 @@
+---
+import Icon from './Icon.astro';
+import LangSwitch from './LangSwitch.astro';
+import Logo from './Logo.astro';
+import StatusBar from './StatusBar.astro';
+import { site, waLink } from '@/data/site';
+import { getPath, t, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { nav } = t(lang);
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const links = (['projects', 'services', 'experience', 'contact'] as const).map((key) => {
+  const href = getPath(key, lang);
+  return { href, label: nav[key], current: path === href ? ('page' as const) : path.startsWith(`${href}/`) ? ('true' as const) : undefined };
+});
+// En español el botón va a WhatsApp; en inglés (reclutadores), a contacto
+const cta = lang === 'es' ? { href: waLink('home', 'es'), external: true } : { href: getPath('contact', 'en'), external: false };
+---
+
+<StatusBar lang={lang} />
+<header
+  class="sticky top-0 z-40 border-b border-transparent bg-background/95 transition-colors data-scrolled:border-border"
+  data-header
+>
+  <div class="wrap flex h-16 items-center gap-6">
+    <a href={getPath('home', lang)} class="-my-2 flex items-center py-2" aria-label={site.name}>
+      <Logo class="h-7 w-auto" />
+    </a>
+    <nav class="ml-auto hidden md:block" aria-label={nav.label}>
+      <ul class="flex items-center gap-1">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                aria-current={link.current}
+                class="flex h-11 items-center px-3 text-[15px] text-muted transition-colors hover:text-foreground aria-[current]:text-primary"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="ml-auto flex items-center gap-2 md:ml-0">
+      <LangSwitch lang={lang} />
+      <a
+        href={cta.href}
+        class="btn btn-primary hidden! min-h-10! px-4! py-2! text-[15px]! sm:inline-flex!"
+        target={cta.external ? '_blank' : undefined}
+        rel={cta.external ? 'noopener' : undefined}
+      >
+        {nav.cta}
+        {cta.external && <span class="sr-only">{t(lang).common.newTab}</span>}
+      </a>
+      <button
+        type="button"
+        class="-mr-2 flex size-11 items-center justify-center md:hidden"
+        aria-expanded="false"
+        aria-controls="menu"
+        aria-label={nav.open}
+        data-menu-button
+        data-label-open={nav.open}
+        data-label-close={nav.close}
+      >
+        <Icon name="menu" size={24} class="[[aria-expanded=true]_&]:hidden" />
+        <Icon name="close" size={24} class="hidden [[aria-expanded=true]_&]:block" />
+      </button>
+    </div>
+  </div>
+  <nav
+    id="menu"
+    class="absolute inset-x-0 top-full hidden border-b border-border bg-background transition-opacity data-open:block md:hidden! starting:opacity-0"
+    aria-label={nav.label}
+    data-menu
+  >
+    <ul class="wrap pb-6">
+      {
+        links.map((link) => (
+          <li class="border-t border-border">
+            <a href={link.href} aria-current={link.current} class="flex h-14 items-center text-xl font-semibold tracking-[-0.02em] aria-[current]:text-primary">
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+      <li class="border-t border-border pt-5">
+        <a href={cta.href} class="btn btn-primary w-full" target={cta.external ? '_blank' : undefined} rel={cta.external ? 'noopener' : undefined}>
+          {nav.cta}
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const button = header.querySelector<HTMLButtonElement>('[data-menu-button]')!;
+  const menu = header.querySelector<HTMLElement>('[data-menu]')!;
+
+  const setOpen = (open: boolean) => {
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', (open ? button.dataset.labelClose : button.dataset.labelOpen)!);
+    menu.toggleAttribute('data-open', open);
+  };
+  const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+
+  button.addEventListener('click', () => {
+    setOpen(!isOpen());
+    if (isOpen()) menu.querySelector('a')?.focus();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen()) {
+      setOpen(false);
+      button.focus();
+    }
+  });
+  // Al salir del menú con Tab o tocar fuera, se cierra
+  header.addEventListener('focusout', (event) => {
+    const next = event.relatedTarget as Node | null;
+    if (isOpen() && next && !header.contains(next)) setOpen(false);
+  });
+  document.addEventListener('click', (event) => {
+    if (isOpen() && !header.contains(event.target as Node)) setOpen(false);
+  });
+  matchMedia('(min-width: 48rem)').addEventListener('change', () => setOpen(false));
+
+  const onScroll = () => header.toggleAttribute('data-scrolled', header.getBoundingClientRect().top <= 0 && scrollY > 0);
+  addEventListener('scroll', onScroll, { passive: true });
+</script>

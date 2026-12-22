@@ -1,0 +1,42 @@
+---
+import { site } from '@/data/site';
+import { t, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<div class="hidden border-b border-border lg:block">
+  <div class="wrap technical-label flex h-9 items-center justify-between">
+    {
+      site.availability.open && (
+        <span class="flex items-center gap-2">
+          <span class="size-1.5 rounded-full bg-primary" />
+          {site.availability.label[lang]}
+        </span>
+      )
+    }
+    <span class="ml-auto">{t(lang).statusPlace} · <span data-clock class="tabular-nums"></span> GMT-6</span>
+  </div>
+</div>
+
+<script>
+  import { site } from '@/data/site';
+
+  const clocks = document.querySelectorAll<HTMLElement>('[data-clock]');
+  const format = new Intl.DateTimeFormat('es-CR', {
+    timeZone: site.timeZone,
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  });
+  const tick = () => {
+    const now = format.format(new Date());
+    clocks.forEach((clock) => (clock.textContent = now));
+    // Se alinea con el cambio de minuto
+    setTimeout(tick, 60_000 - (Date.now() % 60_000));
+  };
+  tick();
+</script>

@@ -1,0 +1,15 @@
+---
+import type { Lang } from '@/i18n';
+import { t } from '@/i18n';
+import { statusLabel, type Project } from '@/lib/projects';
+
+/** Estado del proyecto. Si es un evento con fecha, cambia solo al terminar (también sin volver a publicar). */
+interface Props {
+  project: Project;
+  lang: Lang;
+}
+const { project, lang } = Astro.props;
+const { endsAt } = project.data;
+---
+
+<span data-ends-at={endsAt} data-ended={endsAt ? t(lang).projects.eventDone : undefined}>{statusLabel(project, lang)}</span>

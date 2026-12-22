@@ -1,0 +1,53 @@
+---
+import Icon from './Icon.astro';
+import Status from './Status.astro';
+import { t, type Lang } from '@/i18n';
+import { joinDots, type Project } from '@/lib/projects';
+
+/** Ficha técnica del caso (tabla mono) */
+interface Props {
+  project: Project;
+  lang: Lang;
+}
+const { project, lang } = Astro.props;
+const { data } = project;
+const { caseUi } = t(lang).projects;
+const rows = [
+  [caseUi.role, data.role],
+  [caseUi.year, data.year],
+  [caseUi.client, [data.client, data.via && caseUi.via(data.via)].filter(Boolean).join(', ')],
+  [caseUi.team, data.team],
+  [caseUi.stack, joinDots(data.stack)],
+  [caseUi.hosting, data.hosting],
+].filter(([, value]) => value);
+const cell = 'grid grid-cols-[5.5rem_1fr] border-t border-border py-3 last:border-b';
+---
+
+<dl class="font-mono text-[13px] leading-[1.6]" aria-label={caseUi.specLabel}>
+  {
+    rows.map(([label, value]) => (
+      <div class={cell}>
+        <dt class="text-muted">{label}</dt>
+        <dd>{value}</dd>
+      </div>
+    ))
+  }
+  <div class={cell}>
+    <dt class="text-muted">{caseUi.status}</dt>
+    <dd><Status project={project} lang={lang} /></dd>
+  </div>
+  {
+    data.url && (
+      <div class={cell}>
+        <dt class="text-muted">{caseUi.link}</dt>
+        <dd>
+          <a class="link inline-flex items-center gap-1 break-all" href={data.url} target="_blank" rel="noopener">
+            {new URL(data.url).host.replace(/^www\./, '')}
+            <Icon name="external" size={13} class="shrink-0" />
+            <span class="sr-only">{t(lang).common.newTab}</span>
+          </a>
+        </dd>
+      </div>
+    )
+  }
+</dl>
