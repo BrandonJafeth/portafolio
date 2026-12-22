@@ -6,6 +6,10 @@
   "compatibility_flags": ["nodejs_compat"],
   // Los dominios (con y sin www) y las claves se manejan en el panel; un despliegue no los borra
   "keep_vars": true,
+  // Clave pública del captcha. La página usa la de Settings → Build; aquí va para que el panel y el archivo coincidan
+  "vars": {
+    "PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAG8uh7C77Y6ZPe_u"
+  },
   "assets": {
     "binding": "ASSETS",
     "directory": "./dist",
