@@ -1,7 +1,7 @@
 // @ts-check
 import { defineConfig, envField } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import vercel from '@astrojs/vercel';
+import cloudflare from '@astrojs/cloudflare';
 import tailwindcss from '@tailwindcss/vite';
 import { alternatesFor } from './src/i18n/routes.ts';
 
@@ -10,10 +10,10 @@ const site = 'https://www.brandoncarrillo.dev';
 export default defineConfig({
   site,
   output: 'static',
-  adapter: vercel(),
+  // Las capturas se optimizan al compilar; en Cloudflare no hay sharp
+  adapter: cloudflare({ imageService: 'compile', platformProxy: { enabled: false } }),
   trailingSlash: 'never',
-  // En Vercel, Astro arma la URL del request sin el dominio real y su chequeo de origen bloquearía el
-  // formulario sin JavaScript. /api/contact compara Origin con Host por su cuenta.
+  // /api/contact compara Origin con Host por su cuenta
   security: { checkOrigin: false },
   build: { inlineStylesheets: 'always' },
   i18n: {
