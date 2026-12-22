@@ -6,6 +6,8 @@ summary: "Cash register app for selling printed photos at events. It keeps worki
 seoTitle: "Offline event cash register | Brandon Carrillo"
 types: [system]
 featured: true
+short: Event POS
+layers: ["React + Capacitor", "Sells offline, syncs on its own", "Supabase"]
 order: 1
 status: private
 year: 2026

@@ -41,66 +41,38 @@ export const en: Dict = {
       description:
         'Full stack developer building websites and custom systems with Astro, React, Next.js, Supabase and .NET. Case studies, experience and CV.',
     },
-    label: 'Full stack developer — Nicoya, Costa Rica',
     h1: ['I build websites and systems', 'that businesses use every day.'],
-    text: 'I’m Brandon Carrillo, a systems engineer. I design, build and maintain websites, admin panels and custom tools for businesses in Costa Rica.',
-    paths: {
-      business: {
-        title: 'I have a business',
-        text: 'I need a website or a system.',
-        main: 'See services',
-        alt: 'Message me on WhatsApp',
-      },
-      hiring: {
-        title: 'I’m hiring',
-        text: 'I want to see your experience and CV.',
-        main: 'See experience',
-      },
-    },
-    facts: {
-      status: 'Status',
-      base: 'Based in',
-      baseValue: 'Nicoya, CR · GMT-6',
-      stack: 'Stack',
-      stackValue: 'Astro · React · Next.js · TypeScript · Supabase · .NET',
-      reviews: 'Reviews',
-      reviewsValue: (rating, count) => `${rating} on Google (${count})`,
-      languages: 'Languages',
-      languagesValue: 'Spanish · English',
-      languagesTodo: 'current English level',
-    },
+    text: 'I’m Brandon Carrillo. I design, build and maintain custom websites and systems.',
+    paths: { business: 'I have a business', hiring: 'I’m hiring' },
+    rating: (rating) => `${rating} on Google`,
+    demo: 'Demo with test data',
+    stackLabel: 'Live projects',
     work: {
       title: 'Selected work',
-      text: 'Projects in production, for real clients.',
       viewCase: 'Read case',
       all: 'See all projects',
     },
     services: {
-      index: 'Services',
       title: 'What I can do for your business',
       rows: [
         ['Websites', 'Fast pages, made so people find you on Google and message you on WhatsApp.'],
         ['Custom systems', 'Admin panels, catalogs, points of sale and internal tools.'],
         ['Maintenance', 'Changes, new content and monthly support after launch.'],
       ],
-      link: 'See services and process',
     },
     reviews: {
-      index: 'Reviews',
       title: 'What clients say',
-      label: (rating, count) => `${rating} on Google · ${count} reviews`,
       ask: 'Have we worked together? Leave me a review',
     },
     about: {
       title: 'About me',
-      text: 'I hold a bachelor’s degree in Information Systems Engineering from Universidad Nacional de Costa Rica (UNA) and I’m working on the licentiate, the next degree up. I work independently from Nicoya with businesses across the country, from the first meeting through maintenance. Before that I worked with Oracle APEX and PL/SQL at CRCCODING and was an academic tutor at UNA.',
+      text: 'Systems engineer from Universidad Nacional de Costa Rica. I work from Nicoya with businesses across the country, from the first meeting through maintenance.',
       photoAlt: 'Portrait of Brandon Carrillo',
       link: 'See full experience',
     },
     contact: {
       title: 'Have a project in mind?',
       text: 'Tell me what you need. I reply the same business day.',
-      todo: 'confirm the same-business-day reply promise is real',
     },
   },
   projects: {
@@ -110,7 +82,6 @@ export const en: Dict = {
         'Websites, systems and admin panels in production for businesses in Costa Rica. What each client needed, what I built and how.',
     },
     h1: 'Projects',
-    text: 'Websites and systems in production. Each case explains what the client needed, what I built and how.',
     filterLabel: 'Filter by type',
     filterParam: 'type',
     filters: {
@@ -121,7 +92,6 @@ export const en: Dict = {
     },
     countOne: '1 project',
     countMany: '{n} projects',
-    cols: { year: 'Year', project: 'Project', type: 'Type', stack: 'Stack', status: 'Status' },
     types: { web: 'Website', system: 'System', academic: 'Academic' },
     status: {
       live: 'Live',
@@ -134,7 +104,6 @@ export const en: Dict = {
     inProgress: 'In progress',
     caseUi: {
       role: 'Role',
-      year: 'Year',
       client: 'Client',
       via: (v) => `via ${v}`,
       team: 'Team',
@@ -222,7 +191,7 @@ export const en: Dict = {
         'Full stack developer in Costa Rica: freelance projects in production, Oracle APEX, PL/SQL and .NET backend work. Experience, education and resume.',
     },
     h1: 'Experience',
-    text: 'Full stack developer with freelance projects in production, Oracle APEX/PL/SQL work and .NET backend experience. Bachelor’s degree in Information Systems Engineering (UNA, 2026).',
+    text: 'Full stack developer: freelance projects in production, Oracle APEX/PL/SQL and .NET backends.',
     lookingTodo: 'complete “Looking for…”: role type, remote, full time',
     timelineTitle: 'Work history',
     timeline: [
@@ -276,7 +245,7 @@ export const en: Dict = {
     },
     h1: 'Contact',
     text: 'For projects, WhatsApp is fastest. For job opportunities, use email.',
-    rows: { whatsapp: 'WhatsApp', email: 'Email', location: 'Location', time: 'Local time' },
+    rows: { whatsapp: 'WhatsApp', email: 'Email' },
     location: 'Nicoya, Guanacaste, Costa Rica',
     form: {
       title: 'Send a message',

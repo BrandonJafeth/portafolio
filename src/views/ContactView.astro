@@ -2,6 +2,7 @@
 import ContactForm from '@/components/ContactForm.astro';
 import CopyEmail from '@/components/CopyEmail.astro';
 import Icon from '@/components/Icon.astro';
+import Mark3D from '@/components/Mark3D.astro';
 import { site, waLink } from '@/data/site';
 import { t, type Lang } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -11,50 +12,43 @@ interface Props {
 }
 const { lang } = Astro.props;
 const { contact, common } = t(lang);
-const handle = (url: string) => new URL(url).pathname.split('/').filter(Boolean).at(-1);
 const links = [
-  { label: contact.rows.whatsapp, text: site.whatsapp.display, href: waLink('home', lang) },
-  { label: 'LinkedIn', text: handle(site.links.linkedin), href: site.links.linkedin },
-  { label: 'GitHub', text: handle(site.links.github), href: site.links.github },
+  { label: 'LinkedIn', href: site.links.linkedin },
+  { label: 'GitHub', href: site.links.github },
 ];
-const cell = 'grid grid-cols-[5.25rem_1fr] items-center max-sm:text-[15px] sm:grid-cols-[6.5rem_1fr] border-t border-border py-1.5';
 ---
 
 <BaseLayout lang={lang} title={contact.seo.title} description={contact.seo.description}>
-  <div class="wrap pt-14 pb-20 md:pt-20 md:pb-28">
-    <h1>{contact.h1}</h1>
-    <p class="mt-6 max-w-[52ch] text-lg text-muted md:text-xl md:leading-[1.6]">{contact.text}</p>
-    <div class="mt-12 grid gap-x-6 gap-y-16 md:mt-16 lg:grid-cols-12">
-      <dl class="flex flex-col self-start border-b border-border lg:col-span-5">
-        <div class:list={[cell, lang === 'es' && 'order-1']}>
-          <dt class="technical-label">{contact.rows.email}</dt>
-          <dd><CopyEmail lang={lang} /></dd>
+  <div class="wrap overflow-clip pt-10 pb-20 md:pt-16 md:pb-28">
+    <h1 class="text-[clamp(56px,12.5vw,184px)] leading-[0.9] font-bold tracking-[-0.06em]">{contact.h1}</h1>
+    <div class="mt-10 grid gap-x-10 gap-y-14 md:mt-14 lg:grid-cols-12">
+      <div class="flex flex-col lg:col-span-5">
+        <p class="max-w-[32ch] text-xl leading-[1.5] text-muted">{contact.text}</p>
+        <div class:list={['mt-8 flex gap-y-5', lang === 'es' ? 'flex-col' : 'flex-col-reverse']}>
+          <a class="btn btn-primary min-h-14 self-start px-6 text-lg" href={waLink('home', lang)} target="_blank" rel="noopener">
+            {contact.rows.whatsapp} {site.whatsapp.display}
+            <span class="sr-only">{common.newTab}</span>
+          </a>
+          <div class="text-lg font-semibold"><CopyEmail lang={lang} /></div>
         </div>
-        {
-          links.map(({ label, text, href }, i) => (
-            <div class:list={[cell, i > 0 && 'order-2']}>
-              <dt class="technical-label">{label}</dt>
-              <dd>
-                <a class="inline-flex min-h-11 items-center gap-1.5 underline-offset-4 hover:underline" href={href} target="_blank" rel="noopener">
-                  {text}
-                  <Icon name="external" size={14} />
-                  <span class="sr-only">{common.newTab}</span>
-                </a>
-              </dd>
-            </div>
-          ))
-        }
-        <div class:list={[cell, 'order-3']}>
-          <dt class="technical-label">{contact.rows.location}</dt>
-          <dd class="py-2">{contact.location}</dd>
+        <div class="mt-4 flex flex-wrap gap-x-8">
+          {
+            links.map(({ label, href }) => (
+              <a class="link-arrow" href={href} target="_blank" rel="noopener">
+                {label}
+                <Icon name="external" size={16} />
+                <span class="sr-only">{common.newTab}</span>
+              </a>
+            ))
+          }
         </div>
-        <div class:list={[cell, 'order-3']}>
-          <dt class="technical-label">{contact.rows.time}</dt>
-          <dd class="py-2 font-mono text-sm leading-7"><span data-clock class="tabular-nums"></span> GMT-6</dd>
-        </div>
-      </dl>
-      <section class="lg:col-span-6 lg:col-start-7" aria-labelledby="form-title">
-        <h2 id="form-title" class="mb-8 text-[24px] tracking-[-0.03em] md:text-[28px]">{contact.form.title}</h2>
+        <p class="mt-4 text-muted">
+          {contact.location} · <span data-clock class="tabular-nums"></span> GMT-6
+        </p>
+        <Mark3D class="mt-14 hidden w-4/5 lg:block" />
+      </div>
+      <section class="panel content-start p-6 sm:p-9 md:p-12 lg:col-span-7" aria-labelledby="form-title">
+        <h2 id="form-title" class="mb-8">{contact.form.title}</h2>
         <ContactForm lang={lang} />
       </section>
     </div>

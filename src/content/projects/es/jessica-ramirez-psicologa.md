@@ -4,6 +4,8 @@ slug: jessica-ramirez-psicologa
 summary: "Sitio nuevo para una psicóloga en San José, hecho para aparecer en Google y recibir mensajes por WhatsApp."
 types: [web]
 featured: true
+short: Psicóloga
+layers: ["Astro + Tailwind", "WhatsApp directo y SEO local", "Cloudflare"]
 order: 3
 status: live
 year: 2026

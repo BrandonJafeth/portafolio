@@ -12,15 +12,19 @@ interface Props {
 const { lang, title, message, vars } = Astro.props;
 const { common } = t(lang);
 const es = lang === 'es';
+const main = 'btn min-h-14 bg-background px-6 text-lg text-foreground hover:bg-surface';
+const second = 'btn min-h-14 border border-background px-6 text-lg hover:bg-background hover:text-foreground';
 ---
 
-<section class="wrap reveal grid items-end gap-x-6 gap-y-8 py-20 md:grid-cols-12 md:py-28">
-  <h2 class="md:col-span-7">{title}</h2>
-  <div class="flex flex-wrap gap-3 md:col-span-5 md:justify-end">
-    {!es && <a class="btn btn-primary" href={getPath('contact', lang)}>{common.email}</a>}
-    <a class:list={['btn', es ? 'btn-primary' : 'btn-secondary']} href={waLink(message, lang, vars)} target="_blank" rel="noopener">
-      {common.whatsapp}
-      <span class="sr-only">{common.newTab}</span>
-    </a>
+<section class="wrap py-20 md:py-28">
+  <div class="panel panel-jade on-light unfold gap-10 p-7 md:p-14 lg:p-16">
+    <h2 class="max-w-[14ch] text-[clamp(40px,6.4vw,96px)] leading-none font-bold">{title}</h2>
+    <div class="flex flex-wrap gap-3">
+      {!es && <a class={main} href={getPath('contact', lang)}>{common.email}</a>}
+      <a class={es ? main : second} href={waLink(message, lang, vars)} target="_blank" rel="noopener">
+        {common.whatsapp}
+        <span class="sr-only">{common.newTab}</span>
+      </a>
+    </div>
   </div>
 </section>

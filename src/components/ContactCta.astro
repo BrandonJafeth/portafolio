@@ -1,8 +1,7 @@
 ---
 import CopyEmail from './CopyEmail.astro';
-import Icon from './Icon.astro';
-import Todo from './Todo.astro';
-import { site, waLink } from '@/data/site';
+import Mark3D from './Mark3D.astro';
+import { waLink } from '@/data/site';
 import { getPath, t, type Lang } from '@/i18n';
 
 /** Cierre del inicio. En español manda WhatsApp; en inglés, el correo. */
@@ -14,34 +13,26 @@ const { home, common } = t(lang);
 const es = lang === 'es';
 ---
 
-<section class="border-t border-border">
-  <div class="wrap reveal grid gap-x-6 py-20 md:grid-cols-12 md:py-32">
-    <div class="md:col-span-9">
-      <h2 class="text-[clamp(36px,5.4vw,72px)]">{home.contact.title}</h2>
-      <p class="mt-6 max-w-[52ch] text-lg text-muted">{home.contact.text}</p>
-      <Todo lang={lang} items={home.contact.todo} />
-      <div class:list={['mt-9 flex flex-wrap gap-3', !es && 'flex-row-reverse justify-end']}>
-        <a href={waLink('home', lang)} target="_blank" rel="noopener" class:list={['btn', es ? 'btn-primary' : 'btn-secondary']}>
+<section class="overflow-clip border-t border-border">
+  <div class="wrap grid items-center gap-x-6 gap-y-14 py-20 md:grid-cols-12 md:py-32">
+    <div class="relative z-10 md:col-span-8">
+      <h2 class="text-[clamp(44px,7.4vw,112px)] leading-[0.98] font-bold">{home.contact.title}</h2>
+      <p class="mt-6 max-w-[40ch] text-lg text-muted md:text-xl">{home.contact.text}</p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        {!es && <a href={getPath('contact', lang)} class="btn btn-primary min-h-14 px-6 text-lg">{common.email}</a>}
+        <a
+          href={waLink('home', lang)}
+          target="_blank"
+          rel="noopener"
+          class:list={['btn min-h-14 px-6 text-lg', es ? 'btn-primary' : 'btn-secondary']}
+        >
           {common.whatsapp}
           <span class="sr-only">{common.newTab}</span>
         </a>
-        <a href={getPath('contact', lang)} class:list={['btn', es ? 'btn-secondary' : 'btn-primary']}>{common.email}</a>
+        {es && <a href={getPath('contact', lang)} class="btn btn-secondary min-h-14 px-6 text-lg">{common.email}</a>}
       </div>
+      <p class="mt-6"><CopyEmail lang={lang} /></p>
     </div>
-    <div class="mt-14 flex flex-wrap items-center gap-x-8 gap-y-1 border-t border-border pt-5 font-mono text-sm md:col-span-12">
-      <CopyEmail lang={lang} />
-      {
-        [
-          ['GitHub', site.links.github],
-          ['LinkedIn', site.links.linkedin],
-        ].map(([label, href]) => (
-          <a href={href} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-1.5 text-muted transition-colors hover:text-foreground">
-            {label}
-            <Icon name="external" size={14} />
-            <span class="sr-only">{common.newTab}</span>
-          </a>
-        ))
-      }
-    </div>
+    <Mark3D class="mx-auto w-3/4 md:col-span-4 md:w-[120%]" />
   </div>
 </section>

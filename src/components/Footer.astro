@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import StatusLine from './StatusLine.astro';
 import { site } from '@/data/site';
 import { getPath, t, type Lang } from '@/i18n';
 
@@ -22,7 +23,8 @@ const external = [
     <div class="md:col-span-5">
       <p class="text-[40px] leading-none font-bold tracking-[-0.045em]">BC<span class="text-primary">.</span></p>
       <p class="mt-4 text-muted">{footer.line}</p>
-      <p class="technical-label mt-8">© {new Date().getFullYear()} {site.name}</p>
+      <StatusLine lang={lang} />
+      <p class="technical-label mt-2">© {new Date().getFullYear()} {site.name}</p>
     </div>
     <nav class="md:col-span-7" aria-label={footer.navLabel}>
       <ul class="columns-1 gap-6 sm:columns-2">

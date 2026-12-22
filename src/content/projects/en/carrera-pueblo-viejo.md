@@ -6,6 +6,8 @@ summary: "Website for a 7 km sports event in Nicoya, with an interactive map of 
 seoTitle: "Pueblo Viejo Race 2026 | Brandon Carrillo"
 types: [web]
 featured: true
+short: Race
+layers: ["Astro + Tailwind", "Route map and registration", "Cloudflare"]
 order: 4
 status: live
 endsAt: "2026-12-27T23:59:59-06:00"

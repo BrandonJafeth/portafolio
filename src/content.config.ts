@@ -35,6 +35,10 @@ const projects = defineCollection({
     coverAlt: z.string().optional(),
     gallery: z.array(z.object({ src: z.string(), alt: z.string() })).default([]),
     galleryNote: z.string().optional(),
+    /** Nombre corto para las pestañas del hero */
+    short: z.string().optional(),
+    /** Capas de la pila 3D del inicio: lo que ves, lo que hace, dónde vive (solo destacados) */
+    layers: z.tuple([z.string(), z.string(), z.string()]).optional(),
     /** Solo datos reales */
     metrics: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
     related: z.object({ slug: z.string(), label: z.string() }).optional(),

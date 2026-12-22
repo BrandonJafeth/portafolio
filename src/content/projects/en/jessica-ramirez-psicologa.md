@@ -5,6 +5,8 @@ slug: jessica-ramirez-psicologa
 summary: "New website for a psychologist in San José, built to show up on Google and get messages on WhatsApp."
 types: [web]
 featured: true
+short: Psychologist
+layers: ["Astro + Tailwind", "Direct WhatsApp and local SEO", "Cloudflare"]
 order: 3
 status: live
 year: 2026

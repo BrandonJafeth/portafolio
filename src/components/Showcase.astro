@@ -1,0 +1,207 @@
+---
+import { getImage } from 'astro:assets';
+import Icon from './Icon.astro';
+import { getProjectPath, t, type Lang } from '@/i18n';
+import type { Project } from '@/lib/projects';
+import { getShot } from '@/lib/shots';
+
+/**
+ * Hero: los sitios reales, cada uno en su ventana, apilados en profundidad.
+ * Al elegir otro proyecto la ventana de adelante se va y la pila avanza; el celular cambia con ella.
+ * Al bajar, la pila se endereza. Sin JavaScript queda la pila quieta con el primer proyecto.
+ */
+interface Props {
+  lang: Lang;
+  projects: Project[];
+}
+const { lang, projects } = Astro.props;
+const { home } = t(lang);
+const shot = async (src: string, width: number) => (await getImage({ src: getShot(src), width, format: 'webp', quality: 80 })).src;
+const items = await Promise.all(
+  projects.map(async ({ data }) => {
+    const screen = `${data.slug}/pantalla.webp`;
+    const phone = data.gallery.find(({ src }) => getShot(src).width < getShot(src).height)!.src;
+    return {
+      title: data.title,
+      short: data.short!,
+      href: getProjectPath(data.slug, lang),
+      where: data.url ? new URL(data.url).host.replace(/^www\./, '') : home.demo,
+      stack: data.layers!.join(' · '),
+      small: await shot(screen, 720),
+      large: await shot(screen, 1280),
+      phone: await shot(phone, 260),
+    };
+  }),
+);
+---
+
+<div class="show" data-show>
+  <div class="show-stage" aria-hidden="true">
+    <div class="show-tilt" data-tilt-layer>
+      <div class="show-rig" data-rig>
+        {
+          items.map((item, i) => (
+            <figure class="win" style={`--pos:${i}`} data-win data-front={i === 0 ? '' : undefined}>
+              <span class="win-bar">
+                <span class="win-dots">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span class="win-url">{item.where}</span>
+              </span>
+              <img
+                src={item.large}
+                srcset={`${item.small} 720w, ${item.large} 1280w`}
+                sizes={i === 0 ? '(min-width: 1024px) 560px, 80vw' : '(min-width: 1024px) 420px, 60vw'}
+                width="1280"
+                height="800"
+                alt=""
+                decoding="async"
+                fetchpriority={i === 0 ? 'high' : 'low'}
+              />
+              <span class="win-shade" data-shade />
+            </figure>
+          ))
+        }
+        <figure class="hand" data-hand>
+          {items.map((item, i) => <img src={item.phone} width="260" height="563" alt="" decoding="async" hidden={i > 0} data-phone />)}
+        </figure>
+      </div>
+    </div>
+  </div>
+  <script is:inline>
+    // Antes de pintar: lo que entra con animación arranca escondido (con salida de emergencia en CSS)
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.currentScript.previousElementSibling.classList.add('intro-wait');
+  </script>
+
+  <div class="show-tabs" role="group" aria-label={home.stackLabel}>
+    {
+      items.map((item, i) => (
+        <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-tab data-title={item.title} data-href={item.href} data-stack={item.stack}>
+          {item.short}
+          <span class="sr-only">: {item.title}</span>
+        </button>
+      ))
+    }
+    <a class="link-arrow ml-auto shrink-0" href={items[0].href} data-case>
+      {home.work.viewCase}<span class="sr-only" data-case-name>: {items[0].title}</span>
+      <Icon name="arrow" class="arrow" />
+    </a>
+  </div>
+  <p class="show-stack" data-caption>{items[0].stack}</p>
+</div>
+
+<script>
+  import { calm, gsap, hover, whenIdle } from '@/scripts/motion';
+
+  const root = document.querySelector<HTMLElement>('[data-show]')!;
+  const stage = root.querySelector<HTMLElement>('.show-stage')!;
+  const rig = root.querySelector<HTMLElement>('[data-rig]')!;
+  const tiltLayer = root.querySelector<HTMLElement>('[data-tilt-layer]')!;
+  const wins = [...root.querySelectorAll<HTMLElement>('[data-win]')];
+  const shades = wins.map((win) => win.querySelector<HTMLElement>('[data-shade]')!);
+  const hand = root.querySelector<HTMLElement>('[data-hand]')!;
+  const phones = [...root.querySelectorAll<HTMLImageElement>('[data-phone]')];
+  const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+  const caseLink = root.querySelector<HTMLAnchorElement>('[data-case]')!;
+  const caption = root.querySelector<HTMLElement>('[data-caption]')!;
+  const n = wins.length;
+  let current = 0;
+  let timeline: gsap.core.Timeline | undefined;
+
+  // Lugar de cada ventana según su turno: 0 adelante, las demás más atrás, más arriba y más oscuras
+  const place = (pos: number) => ({ x: 0, y: 0, xPercent: pos * 13, yPercent: pos * -15, z: pos * -120, zIndex: 10 - pos, autoAlpha: pos > 2 ? 0 : 1 });
+  const shade = (pos: number) => ({ opacity: Math.min(pos * 0.3, 0.8) });
+  wins.forEach((win, i) => gsap.set(win, place(i)));
+  shades.forEach((el, i) => gsap.set(el, shade(i)));
+  gsap.set(rig, { rotationY: -20, rotationX: 6 });
+
+  const show = (index: number) => {
+    if (index === current) return;
+    const previous = current;
+    current = index;
+    const tab = tabs[index];
+    tabs.forEach((el, i) => el.setAttribute('aria-pressed', String(i === index)));
+    caseLink.href = tab.dataset.href!;
+    caseLink.querySelector('[data-case-name]')!.textContent = `: ${tab.dataset.title}`;
+    caption.textContent = tab.dataset.stack!;
+    phones[index].hidden = false;
+
+    timeline?.progress(1).kill();
+    timeline = gsap.timeline({ defaults: { duration: calm ? 0 : 0.95, ease: 'expo.out' } });
+    wins.forEach((win, i) => {
+      const pos = (i - index + n) % n;
+      const was = (i - previous + n) % n;
+      if (was === 0 && !calm) {
+        // La de adelante se va hacia quien mira y reaparece al fondo
+        timeline!
+          .to(win, { yPercent: 14, z: 40, autoAlpha: 0, duration: 0.34, ease: 'power2.in' }, 0)
+          .set(win, { ...place(pos), autoAlpha: 0 })
+          .to(win, { autoAlpha: pos > 2 ? 0 : 1, duration: 0.6, ease: 'power1.out' }, 0.62);
+      } else {
+        timeline!.to(win, place(pos), calm ? 0 : 0.12);
+      }
+      timeline!.to(shades[i], shade(pos), calm ? 0 : 0.12);
+    });
+    timeline
+      .to(hand, { yPercent: 26, autoAlpha: 0, duration: calm ? 0 : 0.32, ease: 'power2.in' }, 0)
+      .add(() => phones.forEach((img, i) => (img.hidden = i !== index)))
+      .to(hand, { yPercent: 0, autoAlpha: 1 }, calm ? 0 : 0.42);
+  };
+
+  // Recorre los proyectos una sola vez y se detiene en cuanto alguien interactúa
+  let timer = 0;
+  const stop = () => clearInterval(timer);
+  if (!calm) {
+    let step = 0;
+    timer = window.setInterval(() => {
+      if (document.hidden || scrollY > innerHeight * 0.5) return;
+      if (++step >= n) stop();
+      show(step % n);
+    }, 5600);
+  }
+  tabs.forEach((tab, i) =>
+    tab.addEventListener('click', () => {
+      stop();
+      show(i);
+    }),
+  );
+  root.querySelector('.show-tabs')!.addEventListener('focusin', stop);
+  stage.addEventListener('pointerenter', stop, { once: true });
+
+  if (!calm) whenIdle(() => {
+    // Entrada: la pila se abre detrás de la ventana de adelante, que ya estaba pintada
+    const back = wins.filter((_, i) => i > 0 && i < 3);
+    gsap.set([...back, hand], { autoAlpha: 0 });
+    stage.classList.remove('intro-wait');
+    gsap
+      .timeline({ delay: 0.15, defaults: { ease: 'expo.out' } })
+      .from(rig, { rotationY: -4, rotationX: 2, duration: 1.8 }, 0)
+      .fromTo(back, { autoAlpha: 0, xPercent: 0, yPercent: 0, z: 0 }, { autoAlpha: 1, xPercent: (i) => (i + 1) * 13, yPercent: (i) => (i + 1) * -15, z: (i) => (i + 1) * -120, duration: 1.5, stagger: 0.12 }, 0.1)
+      .fromTo(hand, { autoAlpha: 0, yPercent: 30 }, { autoAlpha: 1, yPercent: 0, duration: 1.2 }, 0.55);
+
+    // Al bajar, la pila se endereza y se abre hacia quien mira
+    gsap.to(rig, {
+      rotationY: 0,
+      rotationX: 0,
+      yPercent: -6,
+      ease: 'none',
+      scrollTrigger: { trigger: root.closest('section'), start: 'top top', end: 'bottom 20%', scrub: 0.6 },
+    });
+
+    if (hover) {
+      const turnY = gsap.quickTo(tiltLayer, 'rotationY', { duration: 0.9, ease: 'power3.out' });
+      const turnX = gsap.quickTo(tiltLayer, 'rotationX', { duration: 0.9, ease: 'power3.out' });
+      root.closest('section')!.addEventListener(
+        'pointermove',
+        ({ clientX, clientY }) => {
+          turnY((clientX / innerWidth - 0.5) * 10);
+          turnX((0.5 - clientY / innerHeight) * 6);
+        },
+        { passive: true },
+      );
+    }
+  });
+  else stage.classList.remove('intro-wait');
+</script>

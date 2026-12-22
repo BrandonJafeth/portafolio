@@ -38,66 +38,38 @@ export const es = {
       description:
         'Sitios web y sistemas a la medida para negocios en Guanacaste y Costa Rica. Astro, React, Next.js, Supabase y .NET. Proyectos reales y reseñas.',
     },
-    label: 'Full stack developer — Nicoya, Costa Rica',
     h1: ['Construyo sitios web y sistemas', 'que los negocios usan todos los días.'],
-    text: 'Soy Brandon Carrillo, ingeniero en sistemas. Diseño, programo y mantengo sitios, paneles administrativos y herramientas a la medida para negocios en Costa Rica.',
-    paths: {
-      business: {
-        title: 'Tengo un negocio',
-        text: 'Necesito un sitio web o un sistema.',
-        main: 'Ver servicios',
-        alt: 'Escribir por WhatsApp',
-      },
-      hiring: {
-        title: 'Busco talento',
-        text: 'Quiero ver tu experiencia y tu CV.',
-        main: 'Ver experiencia',
-      },
-    },
-    facts: {
-      status: 'Estado',
-      base: 'Base',
-      baseValue: 'Nicoya, CR · GMT-6',
-      stack: 'Stack',
-      stackValue: 'Astro · React · Next.js · TypeScript · Supabase · .NET',
-      reviews: 'Reseñas',
-      reviewsValue: (rating: string, count: number) => `${rating} en Google (${count})`,
-      languages: 'Idiomas',
-      languagesValue: 'Español · Inglés',
-      languagesTodo: 'nivel actual de inglés',
-    },
+    text: 'Soy Brandon Carrillo. Diseño, programo y mantengo sitios y sistemas a la medida.',
+    paths: { business: 'Tengo un negocio', hiring: 'Busco talento' },
+    rating: (rating: string) => `${rating} en Google`,
+    demo: 'Demo con datos de prueba',
+    stackLabel: 'Proyectos en línea',
     work: {
       title: 'Trabajo seleccionado',
-      text: 'Proyectos en producción, con clientes reales.',
       viewCase: 'Ver caso',
       all: 'Ver todos los proyectos',
     },
     services: {
-      index: 'Servicios',
       title: 'Qué puedo hacer por tu negocio',
       rows: [
         ['Sitios web', 'Páginas rápidas, pensadas para que te encuentren en Google y te escriban por WhatsApp.'],
         ['Sistemas a la medida', 'Paneles administrativos, catálogos, puntos de venta y herramientas internas.'],
         ['Mantenimiento', 'Cambios, contenido nuevo y soporte mensual después de publicar.'],
       ],
-      link: 'Ver servicios y proceso',
     },
     reviews: {
-      index: 'Reseñas',
       title: 'Lo que dicen los clientes',
-      label: (rating: string, count: number) => `${rating} en Google · ${count} reseñas`,
       ask: '¿Trabajamos juntos? Déjame una reseña',
     },
     about: {
       title: 'Sobre mí',
-      text: 'Soy Bachiller en Ingeniería en Sistemas de Información por la Universidad Nacional de Costa Rica y estoy cursando la licenciatura. Trabajo por mi cuenta desde Nicoya con negocios de todo el país: desde la primera reunión hasta el mantenimiento. Antes trabajé con Oracle APEX y PL/SQL en CRCCODING y fui tutor académico en la UNA.',
+      text: 'Ingeniero en sistemas de la Universidad Nacional. Trabajo desde Nicoya con negocios de todo el país, de la primera reunión al mantenimiento.',
       photoAlt: 'Retrato de Brandon Carrillo',
       link: 'Ver experiencia completa',
     },
     contact: {
       title: '¿Tienes un proyecto en mente?',
       text: 'Cuéntame qué necesitas. Respondo el mismo día hábil.',
-      todo: 'confirmar que la promesa de responder el mismo día hábil es real',
     },
   },
   projects: {
@@ -107,7 +79,6 @@ export const es = {
         'Sitios web, sistemas y paneles administrativos en producción para negocios de Costa Rica. Qué necesitaba cada cliente, qué construí y cómo.',
     },
     h1: 'Proyectos',
-    text: 'Sitios y sistemas en producción. Cada caso explica qué necesitaba el cliente, qué construí y cómo.',
     filterLabel: 'Filtrar por tipo',
     filterParam: 'tipo',
     filters: {
@@ -118,7 +89,6 @@ export const es = {
     },
     countOne: '1 proyecto',
     countMany: '{n} proyectos',
-    cols: { year: 'Año', project: 'Proyecto', type: 'Tipo', stack: 'Stack', status: 'Estado' },
     types: { web: 'Sitio web', system: 'Sistema', academic: 'Académico' },
     status: {
       live: 'En línea',
@@ -131,7 +101,6 @@ export const es = {
     inProgress: 'En desarrollo',
     caseUi: {
       role: 'Rol',
-      year: 'Año',
       client: 'Cliente',
       via: (v: string) => `vía ${v}`,
       team: 'Equipo',
@@ -220,7 +189,7 @@ export const es = {
         'Desarrollador full stack en Costa Rica: proyectos freelance en producción, Oracle APEX, PL/SQL y backend en .NET. Trayectoria, educación, stack y CV.',
     },
     h1: 'Experiencia',
-    text: 'Desarrollador full stack con experiencia en proyectos freelance en producción, Oracle APEX/PL/SQL y backend en .NET. Bachiller en Ingeniería en Sistemas de Información (UNA, 2026).',
+    text: 'Desarrollador full stack: freelance en producción, Oracle APEX/PL/SQL y backend en .NET.',
     lookingTodo: 'completar “Busco…”: tipo de rol, remoto, tiempo completo',
     timelineTitle: 'Trayectoria',
     timeline: [
@@ -274,7 +243,7 @@ export const es = {
     },
     h1: 'Contacto',
     text: 'Para proyectos, lo más rápido es WhatsApp. Para oportunidades de trabajo, el correo.',
-    rows: { whatsapp: 'WhatsApp', email: 'Correo', location: 'Ubicación', time: 'Hora local' },
+    rows: { whatsapp: 'WhatsApp', email: 'Correo' },
     location: 'Nicoya, Guanacaste, Costa Rica',
     form: {
       title: 'Enviar un mensaje',

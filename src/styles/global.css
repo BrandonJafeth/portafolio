@@ -2,6 +2,7 @@
 @import '@fontsource-variable/manrope/wght.css';
 @import '@fontsource/ibm-plex-mono/latin-400.css';
 @import '@fontsource/ibm-plex-mono/latin-500.css';
+@import './depth.css';
 
 @theme {
   --color-background: #101211;
@@ -28,6 +29,17 @@
 }
 
 @layer base {
+  /* Lenis: el scroll suave lo maneja el script, no el navegador */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
   html {
     color-scheme: dark;
     background: var(--color-background);
@@ -128,24 +140,6 @@
     @apply border-error;
   }
 
-  /* Rejilla de 1px cada 120px, solo en el hero */
-  .hero-grid {
-    position: relative;
-    isolation: isolate;
-  }
-  .hero-grid::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    opacity: 0.06;
-    background-image:
-      linear-gradient(to right, var(--color-foreground) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--color-foreground) 1px, transparent 1px);
-    background-size: 120px 120px;
-    background-position: center top;
-  }
-
   /* Cuerpo de los casos: título en la columna estrecha, contenido en la ancha */
   .case-body {
     @apply grid gap-x-6 md:grid-cols-12;
@@ -154,38 +148,36 @@
     @apply md:col-span-8 md:col-start-5;
   }
   .case-body > h2 {
-    @apply mt-14 border-t border-border pt-6 text-[24px] tracking-[-0.03em] md:col-span-12 md:col-start-1 md:mt-16 md:text-[28px];
+    @apply mt-16 text-[28px] tracking-[-0.03em] md:col-span-4 md:col-start-1 md:mt-24 md:text-[34px];
   }
   .case-body > h2:first-child {
     @apply mt-0;
   }
   .case-body > h2 + * {
-    @apply mt-5 md:-mt-[31px];
+    @apply mt-5 md:mt-25;
+  }
+  .case-body > h2:first-child + * {
+    @apply md:mt-1;
   }
   .case-body p {
-    @apply max-w-[68ch] text-muted md:text-lg;
+    @apply max-w-[62ch] text-lg text-muted;
+  }
+  /* El problema se cuenta en grande */
+  .case-body > h2:first-child + p:not(:last-child) {
+    @apply max-w-[30ch] text-[clamp(24px,2.7vw,38px)] leading-[1.25] font-medium tracking-[-0.025em] text-foreground;
   }
   .case-body p + p,
   .case-body ul + p {
-    @apply mt-5;
+    @apply mt-6;
   }
   .case-body ul {
-    @apply max-w-[72ch];
+    @apply grid gap-x-6 gap-y-7 sm:grid-cols-2;
   }
   .case-body li {
-    @apply border-b border-border py-3.5 text-muted first:pt-0 last:border-b-0 md:text-lg;
+    @apply border-t-2 border-primary pt-4 text-lg leading-[1.55] text-muted;
   }
 }
 
-/* Entrada de secciones: una sola vez, 300ms. El JS solo la aplica a lo que está fuera de pantalla. */
-@media (prefers-reduced-motion: no-preference) {
-  .reveal {
-    transition: opacity 300ms ease;
-  }
-  .reveal[data-pending] {
-    opacity: 0;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -193,12 +185,4 @@
     transition-duration: 0s !important;
     animation: none !important;
   }
-}
-
-/* Fondo de fila al pasar el cursor: sobresale 16px a cada lado sin mover el contenido */
-@utility row-hover {
-  background-color: var(--color-surface);
-  box-shadow:
-    -16px 0 0 var(--color-surface),
-    16px 0 0 var(--color-surface);
 }

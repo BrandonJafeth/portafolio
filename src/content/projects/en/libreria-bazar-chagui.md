@@ -5,6 +5,8 @@ slug: libreria-bazar-chagui
 summary: "Online catalog for a stationery store in Hatillo, San José, and the panel they use to manage their products."
 types: [web, system]
 featured: true
+short: Bookstore
+layers: ["Astro + React", "Catalog and product admin", "Supabase + Cloudinary"]
 order: 2
 status: live
 year: 2026

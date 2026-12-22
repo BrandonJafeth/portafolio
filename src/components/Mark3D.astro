@@ -1,0 +1,14 @@
+---
+import Logo from './Logo.astro';
+
+/** El monograma con volumen: copias del mismo trazo a distinta profundidad. */
+interface Props {
+  class?: string;
+}
+---
+
+<div class:list={['mark3d', Astro.props.class]} aria-hidden="true">
+  <div class="mark3d-body">
+    {Array.from({ length: 14 }, (_, i) => <span style={`--i:${i}`}><Logo class="h-auto w-full" /></span>)}
+  </div>
+</div>

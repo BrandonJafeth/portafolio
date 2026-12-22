@@ -5,6 +5,8 @@ summary: "App de caja para vender fotos impresas en eventos, que sigue funcionan
 seoTitle: "Caja para eventos sin conexión | Brandon Carrillo"
 types: [system]
 featured: true
+short: Caja
+layers: ["React + Capacitor", "Vende sin señal y sincroniza sola", "Supabase"]
 order: 1
 status: private
 year: 2026

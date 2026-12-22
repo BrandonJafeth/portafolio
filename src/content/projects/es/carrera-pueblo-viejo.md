@@ -5,6 +5,8 @@ summary: "Sitio de un evento deportivo de 7 km en Nicoya, con mapa interactivo d
 seoTitle: "Carrera Pueblo Viejo 2026 | Brandon Carrillo"
 types: [web]
 featured: true
+short: Carrera
+layers: ["Astro + Tailwind", "Mapa de la ruta e inscripción", "Cloudflare"]
 order: 4
 status: live
 endsAt: "2026-12-27T23:59:59-06:00"
