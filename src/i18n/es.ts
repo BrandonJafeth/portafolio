@@ -190,10 +190,10 @@ export const es = {
         text: 'Paneles administrativos, CRM, catálogos con inventario, puntos de venta y apps internas, incluso para trabajar sin internet.',
         includes: '',
         examples: [
+          ['GuanaPOS', 'guanapos'],
           ['Caja para eventos', 'caja-eventos-photographic-chagui'],
           ['Portal Chaguí', 'libreria-bazar-chagui'],
           ['Roca Business', 'roca-business'],
-          ['Calculadora de Metas', 'calculadora-de-metas'],
         ],
       },
       {
@@ -352,7 +352,7 @@ export const es = {
         role: 'Desarrollador full stack freelance',
         place: 'One Out Solutions · Guanacaste',
         points: [
-          'Punto de venta de escritorio para librerías: ventas, inventario, apartados e impresión de tiquetes.',
+          'GuanaPOS, punto de venta de escritorio en uso diario en una librería: ventas, inventario, apartados y cierre de caja, con Rust y React.',
           'Sitio y panel de una librería con más de 700 productos, en producción y con mejoras continuas.',
           'Registro de ventas y tiquetes que reemplazó un proceso manual en Excel.',
           'Base de datos del sistema administrativo de una constructora en SQL Server: modelo en 3FN, procedimientos, vistas y triggers en T-SQL.',
@@ -406,7 +406,7 @@ export const es = {
       ['Pruebas y equipo', 'xUnit · Swagger · Docker · Azure DevOps · Scrum · ClickUp'],
       ['Datos', 'PostgreSQL · Supabase · SQL Server · MySQL · Oracle / PL/SQL · Prisma'],
       ['Infra', 'Cloudflare (Workers, Pages, R2) · Vercel · Cloudinary · Resend · Git'],
-      ['Móvil', 'Capacitor · Tauri (escritorio)'],
+      ['Móvil y escritorio', 'Capacitor · Tauri · Rust'],
     ],
     languagesTitle: 'Idiomas',
     languages: 'Español (nativo) · Inglés básico (A2)',

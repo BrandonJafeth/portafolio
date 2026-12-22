@@ -40,4 +40,4 @@ metrics:
 - Portal administrativo para productos, categorías y contenido.
 - Mantenimiento mensual: mejoras de navegación, paginación y grillas.
 
-También es uno de los negocios para los que desarrollo el punto de venta de escritorio.
+En el mostrador usan [GuanaPOS](/proyectos/guanapos), el punto de venta de escritorio que les desarrollé.

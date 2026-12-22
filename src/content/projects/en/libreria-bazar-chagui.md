@@ -41,4 +41,4 @@ metrics:
 - Admin portal for products, categories and content.
 - Monthly maintenance: improvements to navigation, pagination and product grids.
 
-This store is also one of the businesses I’m building the desktop point of sale for.
+At the counter they use [GuanaPOS](/en/projects/guanapos), the desktop point of sale I built for them.

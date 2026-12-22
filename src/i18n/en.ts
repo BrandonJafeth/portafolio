@@ -193,10 +193,10 @@ export const en: Dict = {
         text: 'Admin panels, CRMs, catalogs with inventory, points of sale and internal apps, including ones that work offline.',
         includes: '',
         examples: [
+          ['GuanaPOS', 'guanapos'],
           ['Event cash register', 'caja-eventos-photographic-chagui'],
           ['Chaguí admin portal', 'libreria-bazar-chagui'],
           ['Roca Business', 'roca-business'],
-          ['Sales Goal Calculator', 'calculadora-de-metas'],
         ],
       },
       {
@@ -353,7 +353,7 @@ export const en: Dict = {
         role: 'Freelance full stack developer',
         place: 'One Out Solutions · Guanacaste',
         points: [
-          'Desktop point of sale for bookstores: sales, inventory, layaways and receipt printing.',
+          'GuanaPOS, a desktop point of sale in daily use at a bookstore: sales, inventory, layaways and cash closing, with Rust and React.',
           'Website and admin panel for a bookstore with over 700 products, live and continuously improved.',
           'Sales and ticket log that replaced a manual Excel process.',
           'Database for a construction company’s admin system in SQL Server: 3NF model, stored procedures, views and triggers in T-SQL.',
@@ -407,7 +407,7 @@ export const en: Dict = {
       ['Testing and teamwork', 'xUnit · Swagger · Docker · Azure DevOps · Scrum · ClickUp'],
       ['Data', 'PostgreSQL · Supabase · SQL Server · MySQL · Oracle / PL/SQL · Prisma'],
       ['Infra', 'Cloudflare (Workers, Pages, R2) · Vercel · Cloudinary · Resend · Git'],
-      ['Mobile', 'Capacitor · Tauri (desktop)'],
+      ['Mobile and desktop', 'Capacitor · Tauri · Rust'],
     ],
     languagesTitle: 'Languages',
     languages: 'Spanish (native) · Basic English (A2)',
