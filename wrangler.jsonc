@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portafolio",
+  "main": "./dist/_worker.js/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Los dominios (con y sin www) y las claves se manejan en el panel; un despliegue no los borra
+  "keep_vars": true,
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist",
+    // Las direcciones van sin barra final, igual que las canónicas y el sitemap
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true }
+  }
+}

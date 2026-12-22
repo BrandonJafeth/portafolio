@@ -5,6 +5,8 @@
 /dist
 /.astro
 /.vercel
+/.wrangler
+/.dev.vars
 
 # impeccable (archivos de trabajo)
 /.impeccable/review

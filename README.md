@@ -10,7 +10,8 @@ npm install
 npm run dev      # desarrollo; aquí se ven los datos pendientes ("Pendiente: …")
 npm run check    # tipos
 npm test         # enlaces de WhatsApp, longitudes de SEO, portadas, pares ES/EN y formulario
-npm run build    # genera .vercel/output
+npm run build    # genera dist/
+npm run preview  # el sitio compilado, corriendo como en Cloudflare
 ```
 
 ## Dónde se cambia cada cosa
@@ -29,13 +30,17 @@ Para agregar un proyecto: crear el `.md` en los dos idiomas con el mismo nombre 
 
 ## Variables de entorno
 
-Ver `.env.example`. Se configuran en Vercel:
+Ver `.env.example`. En Cloudflare (Worker `portafolio`) van en dos lugares: `PUBLIC_TURNSTILE_SITE_KEY` en **Settings → Build**, y las demás en **Settings → Variables and Secrets**, sin comillas.
 
 - `RESEND_API_KEY`: envío de correos. Sin ella el formulario muestra un error y ofrece el correo directo.
 - `RESEND_FROM`: remitente, de un dominio verificado en Resend.
 - `PUBLIC_TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY`: antispam de Cloudflare. La pública se incluye al compilar: después de cambiarla hay que volver a desplegar.
 
 El correo de confirmación solo se envía cuando Turnstile verificó a la persona.
+
+## Publicación
+
+Cada push a `master` se publica solo en Cloudflare Workers: `npm run build` y luego `npx wrangler deploy`, con lo que dice `wrangler.jsonc`.
 
 ## Contenido del sitio anterior
 
