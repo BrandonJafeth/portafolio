@@ -68,7 +68,7 @@ const filters = Object.values(text.filters);
                   {data.title}
                 </a>
               </h2>
-              {big && <p class="mt-1.5 max-w-[48ch] leading-[1.5] max-md:hidden">{data.summary}</p>}
+              <p class="mt-1.5 max-w-[48ch] leading-[1.5] max-md:hidden">{data.summary}</p>
               <p class:list={['mt-1 text-muted', !big && 'max-md:text-sm']}>{[typeLabel(project, lang), data.year].filter(Boolean).join(' · ')}</p>
             </li>
           );

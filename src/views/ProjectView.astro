@@ -12,7 +12,7 @@ import Todo from '@/components/Todo.astro';
 import { site } from '@/data/site';
 import { getProjectPath, t, type Lang } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { joinDots, typeLabel, type Project } from '@/lib/projects';
+import { getProjects, joinDots, moreCases, typeLabel, type Project } from '@/lib/projects';
 import { projectSchema } from '@/lib/schema';
 import { getShot, ratio } from '@/lib/shots';
 
@@ -38,6 +38,7 @@ if (tall.length === 1 && wide.length > 0) rows.push([wide.shift()!, tall.shift()
 if (rows.length && wide.length === 3) rows.push(wide.splice(0));
 if (wide.length % 2) rows.push(wide.splice(0, 1));
 while (wide.length) rows.push(wide.splice(0, 2));
+const more = moreCases((await getProjects(lang)).filter((p) => p.data.page), project);
 const heading = 'text-[24px] tracking-[-0.03em] md:text-[28px]';
 const links = [{ label: caseUi.visit, href: data.url }].filter((link) => link.href);
 ---
@@ -203,6 +204,22 @@ const links = [{ label: caseUi.visit, href: data.url }].filter((link) => link.hr
         </a>
       </div>
     </div>
+
+    <nav class="wrap mt-16 md:mt-24" aria-labelledby="mas-proyectos">
+      <h2 class={heading} id="mas-proyectos">{caseUi.more}</h2>
+      <ul class="mt-6 grid gap-x-6 gap-y-6 md:grid-cols-3">
+        {
+          more.map((other) => (
+            <li class="group relative border-t border-border pt-4">
+              <a class="text-lg font-semibold transition-colors group-hover:text-primary after:absolute after:inset-0" href={getProjectPath(other.data.slug, lang)}>
+                {other.data.title}
+              </a>
+              <p class="mt-1.5 leading-[1.5] text-muted">{other.data.summary}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
   </article>
 
   <ClosingCta lang={lang} title={caseUi.ctaTitle} message="case" vars={{ title: data.title }} />

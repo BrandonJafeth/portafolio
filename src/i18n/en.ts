@@ -165,6 +165,7 @@ export const en: Dict = {
       code: 'Code',
       built: 'How it’s built',
       next: 'Next project',
+      more: 'More projects',
       ctaTitle: 'Need something similar?',
       review: 'Client review',
     },
