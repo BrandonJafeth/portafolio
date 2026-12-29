@@ -162,6 +162,7 @@ export const es = {
       code: 'Código',
       built: 'Cómo está hecho',
       next: 'Siguiente proyecto',
+      more: 'Más proyectos',
       ctaTitle: '¿Necesitas algo parecido?',
       review: 'Reseña del cliente',
     },

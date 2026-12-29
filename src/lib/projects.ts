@@ -20,6 +20,16 @@ export function typeLabel(project: Project, lang: Lang): string {
   return project.data.types.map((type) => t(lang).projects.types[type]).join(' + ');
 }
 
+/**
+ * Otros casos para enlazar desde uno: los que vienen después del siguiente, en círculo,
+ * así todos reciben la misma cantidad de enlaces internos.
+ */
+export function moreCases(cases: Project[], current: Project, count = 3): Project[] {
+  const i = cases.findIndex((p) => p.id === current.id);
+  const rest = [...cases.slice(i + 1), ...cases.slice(0, i)].slice(1);
+  return rest.filter((p) => p.data.slug !== current.data.related?.slug).slice(0, count);
+}
+
 /** Rutas de los casos de estudio, cada uno con el siguiente de la lista. */
 export async function projectPaths(lang: Lang) {
   const cases = (await getProjects(lang)).filter((p) => p.data.page);
