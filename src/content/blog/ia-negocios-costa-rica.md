@@ -7,7 +7,7 @@ category: negocios
 date: 2026-12-29
 order: 5
 related: [respaldo-datos-negocio, negocio-no-sale-en-google]
-draft: true
+draft: false
 ---
 
 Si le preguntas a Microsoft, la mitad de las pymes de Costa Rica ya usa inteligencia artificial. Si miras los indicadores del Micitt, es el 24,3 % de las empresas.

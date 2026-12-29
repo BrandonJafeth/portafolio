@@ -7,7 +7,7 @@ category: negocios
 date: 2026-12-29
 order: 4
 related: [negocio-no-sale-en-google, cuando-pagar-google-ads]
-draft: true
+draft: false
 ---
 
 Una landing básica conmigo cuesta ₡50.000, con el dominio aparte. Lo pongo de primero porque a mí también me cansa leer una página entera para terminar en «depende».

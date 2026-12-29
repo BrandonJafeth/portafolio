@@ -7,7 +7,7 @@ category: negocios
 date: 2026-12-29
 order: 6
 related: [ia-negocios-costa-rica, monolito-o-microservicios]
-draft: true
+draft: false
 ---
 
 Imagina que mañana llegas a abrir y la computadora no enciende. ¿Sabes quién te debe? ¿Cuánto inventario tienes? ¿Cuánto vendiste en diciembre?

@@ -7,7 +7,7 @@ category: negocios
 date: 2026-12-29
 order: 7
 related: [negocio-no-sale-en-google]
-draft: true
+draft: false
 ---
 
 A un cliente Google le rechazó el video para verificar su negocio. Había hecho lo que haría cualquiera: empezar afuera, grabar la entrada y caminar hasta adentro. El lugar existe, ahí atiende, y aun así le dijeron que no.
