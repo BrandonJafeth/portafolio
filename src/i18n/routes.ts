@@ -21,6 +21,22 @@ export function getProjectPath(slug: string, lang: Lang): string {
   return `${routes.projects[lang]}/${slug}`;
 }
 
+/** Páginas que solo existen en español. */
+export const servicePages = {
+  web: '/servicios/paginas-web',
+  systems: '/servicios/sistemas-a-la-medida',
+  pos: '/servicios/punto-de-venta',
+} as const;
+export const blogPath = '/blog';
+
+/** A dónde lleva el botón de idioma: el par de la página o, si no existe, lo más parecido. */
+export function langHref(pathname: string, to: Lang): string {
+  const pair = alternatesFor(pathname);
+  if (pair) return pair[to];
+  if (pathname.startsWith(`${routes.services.es}/`)) return routes.services[to];
+  return routes.home[to];
+}
+
 /** Las dos versiones (es/en) de una ruta, o null si no tiene par (ej. /404). */
 export function alternatesFor(pathname: string): Record<Lang, string> | null {
   const path = pathname.replace(/\/+$/, '') || '/';

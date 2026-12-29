@@ -20,6 +20,16 @@ stack:
   - "Supabase"
   - "TanStack Query"
   - "Zustand"
+built:
+  - title: "Architecture"
+    items:
+      - "React, Vite and TypeScript with Capacitor: Android and iOS from one codebase."
+      - "Supabase for authentication, Postgres and row-level security (RLS)."
+      - "Feature-based architecture: service, hook, component."
+  - title: "Offline"
+    items:
+      - "TanStack Query with a persisted cache and offline-first settings: 5-minute stale time, 7-day cache and no refetch on focus."
+      - "Pending sales queue stored in IndexedDB and mirrored to the interface with Zustand. A sync manager retries it, in order, when it detects a network (@capacitor/network)."
 cover: caja-eventos-photographic-chagui/pantalla.webp
 coverAlt: "Sales screen of the app with the manager’s menu and the photo packages"
 gallery:
@@ -42,6 +52,8 @@ related:
   slug: photographic-chagui
   label: "Same client: the Photographic Chaguí website and admin panel"
 todos:
+  - "Pruebas: qué se prueba y cómo"
+  - "Resultado para el negocio"
   - "Status: in use or pilot?"
   - "Metrics: events covered or sales recorded, if the client allows it"
 ---
@@ -50,17 +62,9 @@ todos:
 
 Printed photo packages are sold on the spot at baptisms, graduations and other events. Venues often have a poor signal, there are several shifts, and the client needed to know what was sold, how much paper was used and how much money came in at each event.
 
-## What I built
+## The solution
 
 - Sales by package, with prices set per venue.
 - Offline mode: sales are saved in a queue on the device and sync on their own when the signal returns.
 - Paper counts per event and shift, expenses and reports.
 - Four roles: printer (paper count only), cashier (sales and history), venue manager (their venue, reports and access) and super admin (packages and prices for every venue).
-
-## Technical decisions
-
-- React, Vite and TypeScript with Capacitor: Android and iOS from one codebase.
-- Supabase for authentication, Postgres and row-level security (RLS).
-- TanStack Query with a persisted cache and offline-first settings: 5-minute stale time, 7-day cache and no refetch on focus.
-- Pending sales queue stored in IndexedDB and mirrored to the interface with Zustand. A sync manager retries it, in order, when it detects a network (@capacitor/network).
-- Feature-based architecture: service, hook, component.

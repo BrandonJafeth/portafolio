@@ -1,0 +1,150 @@
+---
+import { getImage } from 'astro:assets';
+import ClosingCta from '@/components/ClosingCta.astro';
+import Faq from '@/components/Faq.astro';
+import Icon from '@/components/Icon.astro';
+import Prices from '@/components/Prices.astro';
+import Row from '@/components/Row.astro';
+import Shot from '@/components/Shot.astro';
+import type { ServicePage } from '@/data/service-pages';
+import { site, waLink } from '@/data/site';
+import { getPath, getProjectPath, t } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getProjects } from '@/lib/projects';
+import { serviceSchema } from '@/lib/schema';
+import { getShot } from '@/lib/shots';
+
+interface Props {
+  page: ServicePage;
+}
+const { page } = Astro.props;
+const { services, common, nav } = t('es');
+
+const all = await getProjects('es');
+const projects = page.projects.map(({ slug, shot }) => {
+  const project = all.find((p) => p.data.slug === slug);
+  if (!project) throw new Error(`${page.path}: no existe el proyecto ${slug}`);
+  const { data } = project;
+  const gallery = data.gallery.find((g) => g.src === shot);
+  return { data, src: shot ?? data.cover!, alt: gallery?.alt ?? data.coverAlt!, href: getProjectPath(slug, 'es') };
+});
+const og = await getImage({ src: getShot(projects[0].src), width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpg', quality: 80 });
+const h2 = 'text-[clamp(32px,4.2vw,60px)]';
+---
+
+<BaseLayout lang="es" title={page.title} description={page.description} image={og.src} schema={serviceSchema(page)}>
+  <div class="wrap pt-6 pb-14 md:pt-10 md:pb-20">
+    <nav aria-label="Migas de pan">
+      <ol class="flex flex-wrap items-center gap-x-2 text-muted">
+        <li>
+          <a class="inline-flex min-h-11 items-center underline-offset-4 hover:text-foreground hover:underline" href={getPath('services', 'es')}>{nav.services}</a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">{page.name}</li>
+      </ol>
+    </nav>
+    <h1 class="mt-4 max-w-[18ch] text-[clamp(40px,6.4vw,92px)] leading-[0.98] font-bold tracking-[-0.05em]">{page.h1}</h1>
+    <p class="mt-6 max-w-[48ch] text-lg text-muted md:mt-8 md:text-xl md:leading-[1.5]">{page.intro}</p>
+    <a class="btn btn-primary mt-8 min-h-14 px-6 text-lg" href={waLink(page.wa)} target="_blank" rel="noopener">
+      {common.whatsapp}
+      <span class="sr-only">{common.newTab}</span>
+    </a>
+  </div>
+
+  {/* Dentro de un div: son secciones cortas y el `content-visibility` de motion.css dejaría huecos al bajar */}
+  <div>
+  <section class="wrap pb-16 md:pb-28">
+    <div class="border-t border-border pt-12 md:pt-20">
+    <h2 class={h2}>{page.projectsTitle}</h2>
+    {
+      page.key === 'web' && (
+        <ul class="mt-8 grid gap-x-6 gap-y-10 md:mt-12 md:grid-cols-3">
+          {projects.map(({ data, src, alt, href }) => (
+            <li class="group relative">
+              <Shot src={src} alt={alt} widths={[320, 480, 640, 900]} sizes="(min-width: 1320px) 400px, (min-width: 768px) 30vw, 92vw" class="w-full transition-colors group-hover:border-primary" />
+              <h3 class="mt-4">
+                <a class="transition-colors group-hover:text-primary after:absolute after:inset-0" href={href}>{data.title}</a>
+              </h3>
+              <p class="mt-2 max-w-[44ch] leading-[1.55] text-muted">{data.summary}</p>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    {
+      page.key === 'systems' && (
+        <ul class="mt-8 grid gap-y-14 md:mt-12 md:gap-y-20">
+          {projects.map(({ data, src, alt, href }) => (
+            <li class="group relative grid items-center gap-x-10 gap-y-5 md:grid-cols-12">
+              <div class="max-md:order-2 md:col-span-4">
+                <h3 class="text-[clamp(24px,2.6vw,36px)]">
+                  <a class="transition-colors group-hover:text-primary after:absolute after:inset-0" href={href}>{data.title}</a>
+                </h3>
+                <p class="mt-3 max-w-[40ch] text-lg leading-[1.5] text-muted">{data.summary}</p>
+              </div>
+              <Shot src={src} alt={alt} sizes="(min-width: 1320px) 800px, (min-width: 768px) 62vw, 92vw" class="w-full transition-colors group-hover:border-primary md:col-span-8" />
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    {
+      page.key === 'pos' &&
+        projects.map(({ data, src, alt, href }) => (
+          <div class="mt-8 md:mt-12">
+            <Shot src={src} alt={alt} sizes="(min-width: 1320px) 1240px, 92vw" class="w-full" />
+            <div class="mt-4 md:mt-6">
+              <Row shots={data.gallery.slice(0, 2)} />
+            </div>
+            {data.galleryNote && <p class="mt-3 text-sm text-muted">{data.galleryNote}</p>}
+            <a class="link-arrow mt-4 text-lg" href={href}>
+              Ver el caso de {data.title}
+              <Icon name="arrow" class="arrow" />
+            </a>
+          </div>
+        ))
+    }
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="border-t border-border pt-12 md:pt-20">
+    <h2 class={h2}>{page.includesTitle}</h2>
+    <dl class:list={['mt-8 grid gap-x-6 gap-y-8 md:mt-12', page.key === 'systems' ? 'md:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3']}>
+      {
+        page.includes.map(([term, detail]) => (
+          <div class="border-t-2 border-primary pt-4">
+            <dt class="text-xl font-semibold tracking-[-0.02em]">{term}</dt>
+            <dd class="mt-2 max-w-[44ch] leading-[1.6] text-muted">{detail}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    </div>
+  </section>
+
+  {
+    page.priceGroups.length > 0 ? (
+      <Prices lang="es" only={page.priceGroups} />
+    ) : (
+      <section class="wrap grid gap-x-6 gap-y-4 pt-20 md:grid-cols-12 md:pt-28" id="precios">
+        <h2 class:list={[h2, 'md:col-span-5']}>Precio</h2>
+        <p class="max-w-[36ch] text-2xl leading-[1.35] font-semibold md:col-span-7">{page.priceNote}</p>
+      </section>
+    )
+  }
+
+  <section class="wrap grid gap-x-6 gap-y-4 pt-20 md:grid-cols-12 md:pt-28">
+    <h2 class:list={[h2, 'md:col-span-5']}>{services.faq.title}</h2>
+    <div class="md:col-span-7">
+      <Faq items={page.faq} />
+      <a class="link-arrow mt-4" href={getPath('services', 'es')}>
+        Todos los servicios de {site.name}
+        <Icon name="arrow" class="arrow" />
+      </a>
+    </div>
+  </section>
+
+  <ClosingCta lang="es" title={page.cta} message={page.wa} />
+  </div>
+</BaseLayout>

@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { blogSchema } from './lib/blog-schema';
 
 const projects = defineCollection({
   loader: glob({
@@ -27,6 +28,8 @@ const projects = defineCollection({
     team: z.string().optional(),
     role: z.string().optional(),
     stack: z.array(z.string()),
+    /** «Cómo está hecho», para quien contrata: arquitectura, decisiones, pruebas… */
+    built: z.array(z.object({ title: z.string(), items: z.array(z.string()).min(1) })).default([]),
     hosting: z.string().optional(),
     url: z.string().url().optional(),
     repo: z.string().url().optional(),
@@ -65,4 +68,9 @@ const reviews = defineCollection({
   }),
 });
 
-export const collections = { projects, reviews };
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  schema: blogSchema,
+});
+
+export const collections = { projects, reviews, blog };

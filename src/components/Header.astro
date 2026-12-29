@@ -3,7 +3,8 @@ import Icon from './Icon.astro';
 import LangSwitch from './LangSwitch.astro';
 import Logo from './Logo.astro';
 import { site, waLink } from '@/data/site';
-import { getPath, t, type Lang } from '@/i18n';
+import { blogPath, getPath, t, type Lang } from '@/i18n';
+import { getPublishedPosts } from '@/lib/blog';
 
 interface Props {
   lang: Lang;
@@ -11,10 +12,14 @@ interface Props {
 const { lang } = Astro.props;
 const { nav } = t(lang);
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
-const links = (['projects', 'services', 'experience', 'contact'] as const).map((key) => {
-  const href = getPath(key, lang);
-  return { href, label: nav[key], current: path === href ? ('page' as const) : path.startsWith(`${href}/`) ? ('true' as const) : undefined };
-});
+const items = (['projects', 'services', 'experience', 'contact'] as const).map((key) => ({ href: getPath(key, lang) as string, label: nav[key] as string }));
+// El blog sale solo en español
+if (lang === 'es' && (await getPublishedPosts()).length) items.splice(3, 0, { href: blogPath, label: nav.blog });
+const links = items.map(({ href, label }) => ({
+  href,
+  label,
+  current: path === href ? ('page' as const) : path.startsWith(`${href}/`) ? ('true' as const) : undefined,
+}));
 // En español el botón va a WhatsApp; en inglés (reclutadores), a contacto
 const cta = lang === 'es' ? { href: waLink('home', 'es'), external: true } : { href: getPath('contact', 'en'), external: false };
 ---

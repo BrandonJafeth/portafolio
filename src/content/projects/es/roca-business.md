@@ -17,6 +17,12 @@ stack:
   - "Cloudinary"
 hosting: "Vercel"
 url: https://www.rocabusiness.net/
+built:
+  - title: "Decisiones técnicas"
+    items:
+      - "Astro para el sitio público y Next.js para el sistema interno."
+      - "Supabase como base de datos y backend."
+      - "Cloudinary para las imágenes y Vercel para el despliegue."
 cover: roca-business/cover.webp
 coverAlt: "Página de inicio de Roca Business, bienes raíces en Guanacaste"
 gallery:
@@ -46,12 +52,6 @@ La información de propiedades y clientes estaba repartida entre redes sociales 
 - Panel administrativo interno para gestionar propiedades y clientes.
 - Inicio de sesión por usuario y paneles distintos según el tipo de usuario: cada uno ve solo lo suyo.
 - Seguimiento del avance de cada cliente.
-
-## Decisiones técnicas
-
-- Astro para el sitio público y Next.js para el sistema interno.
-- Supabase como base de datos y backend.
-- Cloudinary para las imágenes y Vercel para el despliegue.
 
 ## Proceso
 

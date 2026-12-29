@@ -4,7 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 import { describe, expect, it } from 'vitest';
 import reviews from '@/data/reviews.json';
 import { cvFor, site, waLink } from '@/data/site';
-import { alternatesFor, getProjectPath, routes, t, type Lang } from '@/i18n';
+import { alternatesFor, getProjectPath, langHref, routes, t, type Lang } from '@/i18n';
 
 const langs: Lang[] = ['es', 'en'];
 
@@ -68,7 +68,7 @@ describe('proyectos', () => {
           .filter((p) => p.id.startsWith(`${lang}/`))
           .map(({ data }) => [
             data.slug,
-            { ...data, title: 0, summary: 0, seoTitle: 0, short: Boolean(data.short), layers: data.layers?.length, coverAlt: 0, client: 0, role: 0, team: 0, galleryNote: 0, todos: 0, stack: data.stack.length, hosting: 0, metrics: data.metrics.length, related: data.related?.slug, phases: (data.phases ?? []).map((p) => p.days), gallery: data.gallery.map((g) => g.src) },
+            { ...data, title: 0, summary: 0, seoTitle: 0, short: Boolean(data.short), layers: data.layers?.length, built: (data.built ?? []).map((b) => b.items.length), coverAlt: 0, client: 0, role: 0, team: 0, galleryNote: 0, todos: 0, stack: data.stack.length, hosting: 0, metrics: data.metrics.length, related: data.related?.slug, phases: (data.phases ?? []).map((p) => p.days), gallery: data.gallery.map((g) => g.src) },
           ]),
       );
     expect(facts('en')).toEqual(facts('es'));
@@ -94,8 +94,10 @@ describe('proyectos', () => {
           .map(({ id, data }) => ({ name: id, title: data.seoTitle ?? `${data.title} | ${site.name}`, description: data.summary })),
       ];
     });
+    /** Texto pedido literal por Brandon: Google lo puede recortar */
+    const literal = new Set(['Páginas web y sistemas para negocios en Costa Rica | Brandon Carrillo']);
     it.each(pages)('$name', ({ title, description }) => {
-      expect(title.length).toBeLessThanOrEqual(60);
+      if (!literal.has(title)) expect(title.length).toBeLessThanOrEqual(60);
       expect(description.length).toBeLessThanOrEqual(155);
     });
     it('no se repiten títulos dentro de un idioma', () => {
@@ -118,12 +120,19 @@ describe('idiomas', () => {
       en: '/en/projects/roca-business',
     });
     expect(alternatesFor('/404')).toBeNull();
+    // Sin par en inglés no hay hreflang, y el botón EN lleva a algo que sí existe
+    for (const path of ['/servicios/punto-de-venta', '/blog', '/blog/un-articulo']) expect(alternatesFor(path)).toBeNull();
+    expect(langHref('/servicios/punto-de-venta', 'en')).toBe('/en/services');
+    expect(langHref('/blog/un-articulo', 'en')).toBe('/en');
+    expect(langHref('/proyectos', 'en')).toBe('/en/projects');
   });
 
   it('cada archivo de src/pages (menos /404) está en el mapa de rutas', () => {
     const files = (readdirSync('src/pages', { recursive: true }) as string[])
       .map((f) => f.replaceAll('\\', '/'))
-      .filter((f) => f.endsWith('.astro') && f !== '404.astro');
+      .filter((f) => f.endsWith('.astro') && f !== '404.astro')
+      // Las páginas por servicio y el blog existen solo en español
+      .filter((f) => !/^(servicios|blog)\//.test(f));
     for (const file of files) {
       const path = `/${file.replace(/\.astro$/, '').replace('[slug]', 'x')}`.replace(/\/index$/, '') || '/';
       expect(alternatesFor(path), file).not.toBeNull();

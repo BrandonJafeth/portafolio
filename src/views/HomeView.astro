@@ -10,7 +10,7 @@ import Row from '@/components/Row.astro';
 import Stars from '@/components/Stars.astro';
 import Town from '@/components/Town.astro';
 import { cvFor, site } from '@/data/site';
-import { getPath, getProjectPath, t, type Lang } from '@/i18n';
+import { getPath, getProjectPath, servicePages, t, type Lang } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getProjects } from '@/lib/projects';
 import { homeSchema } from '@/lib/schema';
@@ -33,14 +33,21 @@ const paths = [
 if (lang === 'en') paths.reverse();
 
 const demos = ['site', 'system', 'auto', 'care'] as const;
+const servicesPath = getPath('services', lang);
+// Las páginas por servicio existen solo en español
+const serviceLinks =
+  lang === 'es'
+    ? [servicePages.web, servicePages.systems, `${servicesPath}#automatizaciones`, `${servicesPath}#mantenimiento`]
+    : demos.map(() => servicesPath);
 const panels = ['panel-ink', 'panel-light', 'panel-jade', ''];
 // La librería abre: su captura es la más clara y su edificio queda al fondo a la izquierda
 const [first, second, ...rest] = featured;
 const stacked = [second, first, ...rest];
 const cv = cvFor(lang);
+// En inglés llega quien contrata: ahí se dice qué busco. En español, lo ve en /experiencia
 const facts = [
   [about.now, experience.timeline[0].role],
-  [experience.lookingLabel, experience.looking],
+  ...(lang === 'en' ? [[experience.lookingLabel, experience.looking]] : []),
   [experience.educationTitle, `${experience.education[1][0]}, ${experience.education[1][1]}`],
   [experience.stackTitle, experience.stack.slice(0, 2).map(([, list]) => list).join(' · ').replaceAll(' / ', '\u00a0/\u00a0').replaceAll(' · ', '\u00a0· ')],
 ];
@@ -139,7 +146,7 @@ const shotsOf = ({ data }: (typeof featured)[number]) => {
           <li class:list={['group relative', i % 3 ? 'lg:col-span-5' : 'lg:col-span-7']}>
             <Demo kind={demos[i]} lang={lang} class="h-64 md:h-80" />
             <h3 class="mt-5 text-[clamp(26px,2.6vw,38px)] leading-[1.08] tracking-[-0.035em]">
-              <a class="transition-colors group-hover:text-primary after:absolute after:inset-0" href={getPath('services', lang)}>
+              <a class="transition-colors group-hover:text-primary after:absolute after:inset-0" href={serviceLinks[i]}>
                 {title}
               </a>
             </h3>
@@ -148,6 +155,14 @@ const shotsOf = ({ data }: (typeof featured)[number]) => {
         ))
       }
     </ul>
+    {
+      lang === 'es' && (
+        <a class="link-arrow mt-10 text-lg" href={servicePages.pos}>
+          {services.posLink}
+          <Icon name="arrow" class="arrow" />
+        </a>
+      )
+    }
   </section>
 
   <ReviewList lang={lang} />

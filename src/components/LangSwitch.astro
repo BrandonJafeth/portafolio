@@ -1,13 +1,12 @@
 ---
-import { alternatesFor, getPath, otherLang, t, type Lang } from '@/i18n';
+import { langHref, otherLang, t, type Lang } from '@/i18n';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const other = otherLang(lang);
-const alternates = alternatesFor(Astro.url.pathname.replace(/\.html$/, ''));
-const href = alternates ? alternates[other] : getPath('home', other);
+const href = langHref(Astro.url.pathname.replace(/\.html$/, ''), other);
 ---
 
 <div class="flex items-center font-mono text-xs tracking-[0.04em]">

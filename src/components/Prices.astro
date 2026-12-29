@@ -6,10 +6,13 @@ import { t, type Lang } from '@/i18n';
 /** Lista de precios: cada servicio muestra desde cuánto y se abre para ver sus niveles. */
 interface Props {
   lang: Lang;
+  /** Índices de los grupos a mostrar; sin esto, todos */
+  only?: number[];
 }
-const { lang } = Astro.props;
+const { lang, only } = Astro.props;
 const { prices: text } = t(lang).services;
 const month = (group: number) => (group === MONTHLY ? ` ${text.month}` : '');
+const shown = text.groups.map((group, g) => ({ ...group, g })).filter(({ g }) => !only || only.includes(g));
 ---
 
 <section class="wrap grid gap-x-6 gap-y-8 pt-20 md:grid-cols-12 md:pt-28" id="precios">
@@ -19,8 +22,8 @@ const month = (group: number) => (group === MONTHLY ? ` ${text.month}` : '');
   </div>
   <div class="md:col-span-7">
     {
-      text.groups.map(({ title, rows }, g) => (
-        <details class="group/price border-b border-border" open={g === 0}>
+      shown.map(({ title, rows, g }) => (
+        <details class="group/price border-b border-border" open={g === shown[0].g}>
           <summary class="flex min-h-16 list-none items-center gap-4 py-3 hover:text-primary [&::-webkit-details-marker]:hidden">
             <h3 class="mr-auto text-lg leading-[1.2] md:text-2xl">{title}</h3>
             <span class="price text-right text-muted">{text.from} {colones(prices[g][0], lang)}{month(g)}</span>

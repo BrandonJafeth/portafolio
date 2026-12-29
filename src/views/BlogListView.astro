@@ -1,0 +1,61 @@
+---
+import Todo from '@/components/Todo.astro';
+import { blogPath } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { longDate, postPath, type Post } from '@/lib/blog';
+import { blogCategories, type BlogCategory } from '@/lib/blog-schema';
+
+interface Props {
+  posts: Post[];
+  categories: BlogCategory[];
+  category?: BlogCategory;
+}
+const { posts, categories, category } = Astro.props;
+const seo = {
+  all: { h1: 'Blog', title: 'Blog | Brandon Carrillo', description: 'Consejos para negocios en Costa Rica y notas de desarrollo, escritos desde Nicoya.' },
+  negocios: { h1: 'Negocios', title: 'Blog para negocios | Brandon Carrillo', description: 'Cómo hacer que tu negocio se encuentre y trabaje mejor: casos reales y pasos concretos.' },
+  desarrollo: { h1: 'Desarrollo', title: 'Blog de desarrollo | Brandon Carrillo', description: 'Decisiones técnicas y aprendizajes de proyectos en producción.' },
+}[category ?? 'all'];
+const filters = [{ href: blogPath as string, label: 'Todo' }, ...categories.map((c) => ({ href: `${blogPath}/${c}`, label: blogCategories[c] }))];
+const current = category ? `${blogPath}/${category}` : blogPath;
+---
+
+<BaseLayout lang="es" title={seo.title} description={seo.description}>
+  <div class="wrap pt-10 pb-20 md:pt-16 md:pb-28">
+    <h1 class="text-[clamp(52px,9vw,128px)] leading-[0.95] font-bold tracking-[-0.055em]">{seo.h1}</h1>
+    <nav class="mt-6" aria-label="Categorías">
+      <ul class="flex flex-wrap gap-x-6">
+        {
+          filters.map(({ href, label }) => (
+            <li>
+              <a href={href} aria-current={href === current ? 'page' : undefined} class="inline-flex min-h-11 items-center text-muted underline-offset-8 hover:text-foreground aria-[current]:text-primary aria-[current]:underline">
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <ul class="mt-8 md:mt-12">
+      {
+        posts.map(({ data }) => (
+          <li class="group relative grid gap-x-6 gap-y-2 border-t border-border py-8 md:grid-cols-12">
+            <p class="font-mono text-sm text-primary md:col-span-3">
+              <time datetime={data.date.toISOString().slice(0, 10)}>{longDate(data.date)}</time>
+              {!category && <span class="text-muted"> · {blogCategories[data.category]}</span>}
+            </p>
+            <div class="md:col-span-9">
+              <h2 class="max-w-[24ch] text-[clamp(26px,3vw,40px)]">
+                <a class="transition-colors group-hover:text-primary after:absolute after:inset-0" href={postPath(data.slug)}>
+                  {data.title}
+                </a>
+              </h2>
+              <p class="mt-3 max-w-[60ch] text-lg leading-[1.55] text-muted">{data.description}</p>
+              {data.draft && <Todo lang="es" items="Borrador: no sale en producción" />}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>

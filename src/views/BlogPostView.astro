@@ -1,0 +1,67 @@
+---
+import { render } from 'astro:content';
+import Todo from '@/components/Todo.astro';
+import { site } from '@/data/site';
+import { blogPath, getPath } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPosts, longDate, postPath, readingMinutes, type Post } from '@/lib/blog';
+import { blogCategories } from '@/lib/blog-schema';
+import { blogPostingSchema } from '@/lib/schema';
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const { data } = post;
+const { Content } = await render(post);
+// getPosts ya deja fuera los borradores en producción
+const visible = await getPosts();
+const related = data.related.flatMap((slug) => visible.find((p) => p.data.slug === slug) ?? []);
+const iso = (date: Date) => date.toISOString().slice(0, 10);
+const crumb = 'inline-flex min-h-11 items-center underline-offset-4 hover:text-foreground hover:underline';
+---
+
+<BaseLayout lang="es" type="article" title={data.seoTitle ?? `${data.title} | ${site.name}`} description={data.description} schema={blogPostingSchema(data)}>
+  <article class="wrap pt-6 pb-20 md:pt-10 md:pb-28">
+    <div class="mx-auto max-w-[33rem]">
+      <nav aria-label="Migas de pan">
+        <ol class="flex flex-wrap items-center gap-x-2 text-muted">
+          <li><a class={crumb} href={blogPath}>Blog</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a class={crumb} href={`${blogPath}/${data.category}`}>{blogCategories[data.category]}</a></li>
+        </ol>
+      </nav>
+      <h1 class="mt-4 text-[clamp(34px,5vw,56px)] leading-[1.06] font-bold">{data.title}</h1>
+      <p class="mt-5 font-mono text-sm text-muted">
+        <time datetime={iso(data.date)}>{longDate(data.date)}</time>
+        · {readingMinutes(post.body ?? '')} min de lectura
+        {data.updated && <> · Actualizado el <time datetime={iso(data.updated)}>{longDate(data.updated)}</time></>}
+      </p>
+      {data.draft && <Todo lang="es" items="Borrador: no sale en producción" />}
+
+      <div class="post-body mt-10"><Content /></div>
+
+      <footer class="mt-14 border-t border-border pt-8">
+        <p>
+          Escrito por <a class="link font-semibold" href={getPath('experience', 'es')}>{site.name}</a>, desarrollador full stack en Nicoya.
+        </p>
+        {
+          related.length > 0 && (
+            <section class="mt-12">
+              <h2 class="text-[24px] tracking-[-0.03em]">Artículos relacionados</h2>
+              <ul class="mt-3">
+                {related.map((other) => (
+                  <li class="border-t border-border">
+                    <a class="flex min-h-14 items-center py-2 text-lg font-semibold leading-[1.4] transition-colors hover:text-primary" href={postPath(other.data.slug)}>
+                      {other.data.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+      </footer>
+    </div>
+  </article>
+</BaseLayout>

@@ -19,6 +19,16 @@ stack:
   - "Supabase"
   - "TanStack Query"
   - "Zustand"
+built:
+  - title: "Arquitectura"
+    items:
+      - "React, Vite y TypeScript con Capacitor: Android y iOS desde la misma base."
+      - "Supabase para autenticación, Postgres y permisos por fila (RLS)."
+      - "Arquitectura por features: servicio, hook y componente."
+  - title: "Sin conexión"
+    items:
+      - "TanStack Query con caché persistida y configuración offline-first: datos frescos por 5 minutos, caché de 7 días y sin recargar al volver a la pantalla."
+      - "Cola de ventas pendientes guardada en IndexedDB y reflejada en la interfaz con Zustand. Un gestor de sincronización la reintenta, en orden, al detectar red (@capacitor/network)."
 cover: caja-eventos-photographic-chagui/pantalla.webp
 coverAlt: "Pantalla de venta de la caja con el menú del encargado y los paquetes de fotos"
 gallery:
@@ -41,6 +51,8 @@ related:
   slug: photographic-chagui
   label: "Mismo cliente: sitio y panel de Photographic Chaguí"
 todos:
+  - "Pruebas: qué se prueba y cómo"
+  - "Resultado para el negocio"
   - "Estado: ¿en uso o piloto?"
   - "Métricas: eventos atendidos o ventas registradas, si el cliente lo permite"
 ---
@@ -49,17 +61,9 @@ todos:
 
 En bautizos, graduaciones y otros eventos se venden paquetes de fotos impresas en el momento. Los lugares suelen tener mala señal, hay varios turnos y hacía falta saber qué se vendió, cuánto papel se gastó y cuánto dinero entró en cada evento.
 
-## Qué construí
+## La solución
 
 - Ventas por paquetes con precios configurables por lugar.
 - Modo sin conexión: las ventas se guardan en una cola en el dispositivo y se sincronizan solas cuando vuelve la señal.
 - Cortes de papel por evento y turno, gastos y reportes.
 - Cuatro roles: impresor (solo corte de papel), cajero (ventas e historial), encargado de lugar (su lugar, reportes y accesos) y super admin (paquetes y precios de todos los lugares).
-
-## Decisiones técnicas
-
-- React, Vite y TypeScript con Capacitor: Android y iOS desde la misma base.
-- Supabase para autenticación, Postgres y permisos por fila (RLS).
-- TanStack Query con caché persistida y configuración offline-first: datos frescos por 5 minutos, caché de 7 días y sin recargar al volver a la pantalla.
-- Cola de ventas pendientes guardada en IndexedDB y reflejada en la interfaz con Zustand. Un gestor de sincronización la reintenta, en orden, al detectar red (@capacitor/network).
-- Arquitectura por features: servicio, hook y componente.

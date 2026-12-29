@@ -2,7 +2,7 @@
 title: "GuanaPOS"
 slug: guanapos
 summary: "Sistema de caja para Windows que funciona sin internet: ventas, inventario, apartados y cierre de caja. Hoy lo usa una librería real todos los días."
-seoTitle: "GuanaPOS: punto de venta sin internet en Costa Rica"
+seoTitle: "GuanaPOS: caso de desarrollo | Brandon Carrillo"
 types: [system]
 order: 4.5
 status: in-use
@@ -16,6 +16,20 @@ stack:
   - "TypeScript"
   - "SQLite cifrado (SQLCipher)"
   - "ESC/POS"
+built:
+  - title: "Arquitectura"
+    items:
+      - "La lógica de dinero, permisos e inventario vive en Rust; la interfaz en React solo muestra y pide datos. Así, ninguna regla importante depende de la pantalla."
+      - "Base de datos local cifrada: no necesita servidor ni conexión."
+  - title: "Decisiones"
+    items:
+      - "Lo que cambia entre negocios va en configuración, no en código, para poder reutilizarlo."
+  - title: "Pruebas"
+    items:
+      - "Pruebas automáticas en Rust y TypeScript que verifican, entre otras cosas, que el cierre de caja siempre cuadre."
+  - title: "Lo que aprendí"
+    items:
+      - "A diseñar un sistema donde los errores cuestan dinero real: validar todo en el backend, evitar que un doble clic cobre dos veces, migrar la base sin perder datos y probarlo con el cajero en el mostrador, no solo en mi computadora."
 cover: guanapos/cover.webp
 coverAlt: "Pantalla de venta de GuanaPOS con productos por departamento y tiquete de la venta"
 gallery:
@@ -50,9 +64,7 @@ La librería usaba un sistema de caja de escritorio cuyo desarrollador ya no dab
 
 ## La solución
 
-GuanaPOS es un punto de venta de escritorio para negocios pequeños de Costa Rica. Funciona sin conexión a internet y guarda todo en una base de datos local cifrada. La lógica de dinero, permisos e inventario vive en Rust; la interfaz en React solo muestra y pide datos. Así, ninguna regla importante depende de la pantalla.
-
-## Qué hace
+GuanaPOS es un punto de venta de escritorio para negocios pequeños de Costa Rica. Funciona sin conexión a internet y guarda todo en una base de datos local cifrada.
 
 - Venta rápida con teclado y lector de código de barras: ventas en espera, descuentos con autorización del dueño y pago mixto (efectivo, tarjeta, SINPE Móvil y transferencia).
 - Control de caja pensado contra robos: conteo ciego al abrir y al cerrar, gaveta que solo se abre por causas permitidas y un cierre Z que separa lo vendido del dinero recibido.
@@ -66,9 +78,3 @@ GuanaPOS es un punto de venta de escritorio para negocios pequeños de Costa Ric
 
 - Reemplazó al sistema anterior en la caja del negocio.
 - Sin mensualidad para el cliente: pago único y soporte solo cuando lo necesita.
-- Las pruebas automáticas, en Rust y TypeScript, verifican entre otras cosas que el cierre de caja siempre cuadre.
-- Pensado para reutilizarse: lo que cambia entre negocios va en configuración, no en código.
-
-## Lo que aprendí
-
-A diseñar un sistema donde los errores cuestan dinero real: validar todo en el backend, evitar que un doble clic cobre dos veces, migrar la base sin perder datos y probarlo con el cajero en el mostrador, no solo en mi computadora.

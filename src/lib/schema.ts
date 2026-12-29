@@ -1,4 +1,5 @@
 import { prices, serviceGroups } from '@/data/prices';
+import type { ServicePage } from '@/data/service-pages';
 import { site } from '@/data/site';
 import { getPath, getProjectPath, t, type Lang } from '@/i18n';
 import type { RouteKey } from '@/i18n/routes';
@@ -36,13 +37,7 @@ export function servicesSchema(lang: Lang) {
         description: text,
         url: site.url + getPath('services', lang),
         areaServed: { '@type': 'Country', name: 'Costa Rica' },
-        offers: {
-          '@type': 'AggregateOffer',
-          priceCurrency: 'CRC',
-          lowPrice: Math.min(...serviceGroups[i].flatMap((g) => prices[g])),
-          highPrice: Math.max(...serviceGroups[i].flatMap((g) => prices[g])),
-          offerCount: serviceGroups[i].flatMap((g) => prices[g]).length,
-        },
+        offers: offers(serviceGroups[i]),
         provider: { '@type': 'LocalBusiness', '@id': businessId, name: `${site.name} — Desarrollo web`, url: site.url, telephone: `+${site.whatsapp.number}`, address },
       })),
       {
@@ -51,6 +46,47 @@ export function servicesSchema(lang: Lang) {
       },
       crumbs(lang, 'services'),
     ],
+  };
+}
+
+/** Precios de partida de unos grupos, como rango. */
+function offers(groups: number[]) {
+  const amounts = groups.flatMap((g) => prices[g]);
+  return { '@type': 'AggregateOffer', priceCurrency: 'CRC', lowPrice: Math.min(...amounts), highPrice: Math.max(...amounts), offerCount: amounts.length };
+}
+
+/** Página de un servicio: el servicio y sus migas. Solo lo que se ve en la página. */
+export function serviceSchema(page: ServicePage) {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Service',
+        name: page.name,
+        serviceType: page.name,
+        description: page.intro,
+        url: site.url + page.path,
+        areaServed: { '@type': 'Country', name: 'Costa Rica' },
+        provider: { '@type': 'LocalBusiness', '@id': businessId, name: `${site.name} — Desarrollo web`, url: site.url, telephone: `+${site.whatsapp.number}`, address },
+        ...(page.priceGroups.length && { offers: offers(page.priceGroups) }),
+      },
+      crumbs('es', 'services', { name: page.name, path: page.path }),
+    ],
+  };
+}
+
+export function blogPostingSchema(data: { title: string; slug: string; date: Date; updated?: Date }) {
+  const url = `${site.url}/blog/${data.slug}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: data.title,
+    url,
+    mainEntityOfPage: url,
+    inLanguage: 'es',
+    datePublished: data.date.toISOString().slice(0, 10),
+    ...(data.updated && { dateModified: data.updated.toISOString().slice(0, 10) }),
+    author: { '@type': 'Person', '@id': personId, name: site.name, url: site.url + getPath('experience', 'es') },
   };
 }
 

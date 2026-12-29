@@ -9,6 +9,7 @@ export const en: Dict = {
     services: 'Services',
     experience: 'Experience',
     contact: 'Contact',
+    blog: 'Blog',
     cta: 'Get in touch',
     open: 'Open menu',
     close: 'Close menu',
@@ -102,6 +103,7 @@ export const en: Dict = {
         ['Automation', 'What you copy by hand today moves on its own.'],
         ['Maintenance', 'Changes, new content and monthly support after launch.'],
       ],
+      posLink: 'Offline point of sale',
     },
     reviews: {
       title: 'What clients say',
@@ -161,6 +163,7 @@ export const en: Dict = {
       phases: 'How long each phase took',
       visit: 'Visit site',
       code: 'Code',
+      built: 'How it’s built',
       next: 'Next project',
       ctaTitle: 'Need something similar?',
       review: 'Client review',
@@ -328,7 +331,7 @@ export const en: Dict = {
       title: 'Common questions',
       items: [
         ['Do you work with businesses outside Guanacaste?', 'Yes. I work remotely with businesses all over Costa Rica.'],
-        ['How much does a website cost?', 'A landing page starts at ₡75,000. A full website starts at ₡250,000 and an online store at ₡450,000. You pay for the domain separately.'],
+        ['How much does a website cost?', 'A landing page starts at ₡50,000. A full website starts at ₡250,000 and an online store at ₡450,000. You pay for the domain separately.'],
         ['Will the domain and the site be in my name?', 'Yes, both are in your name. The cost of the domain is on you.'],
         ['Can I update the content myself?', 'Yes. I show you how to use it when we launch.'],
         ['How long does a website take?', 'It depends on the website you want and its requirements. The proposal gives you the timeline in writing.'],
@@ -351,13 +354,21 @@ export const en: Dict = {
       {
         date: 'Jan 2024 — today',
         role: 'Freelance full stack developer',
-        place: 'One Out Solutions · Guanacaste',
+        place: 'Self-employed · Guanacaste',
         points: [
           'GuanaPOS, a desktop point of sale in daily use at a bookstore: sales, inventory, layaways and cash closing, with Rust and React.',
           'Website and admin panel for a bookstore with over 700 products, live and continuously improved.',
           'Sales and ticket log that replaced a manual Excel process.',
           'Database for a construction company’s admin system in SQL Server: 3NF model, stored procedures, views and triggers in T-SQL.',
         ] as string[],
+      },
+      {
+        // TODO: end date missing (Brandon has it)
+        date: 'Joined Jan 2024',
+        role: 'Freelance full stack developer',
+        place: 'One Out Solutions · Guanacaste',
+        points: ['Roca Business and EM y Asociados, in a team of two developers.'] as string[],
+        todo: 'Fecha de salida de One Out Solutions',
       },
       {
         date: 'Jul — Nov 2025',

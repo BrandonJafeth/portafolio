@@ -170,6 +170,7 @@
     @apply max-w-[30ch] text-[clamp(24px,2.7vw,38px)] leading-[1.25] font-medium tracking-[-0.025em] text-foreground;
   }
   .case-body p + p,
+  .case-body p + ul,
   .case-body ul + p {
     @apply mt-6;
   }
@@ -178,6 +179,76 @@
   }
   .case-body li {
     @apply border-t-2 border-primary pt-4 text-lg leading-[1.55] text-muted;
+  }
+}
+
+@layer components {
+  /* Artículos del blog: 18px y no más de 70 letras por línea */
+  .post-body {
+    @apply max-w-[28.5em] text-lg leading-[1.7] text-foreground;
+  }
+  .post-body > * + * {
+    @apply mt-5;
+  }
+  .post-body h2 {
+    @apply mt-12 text-[clamp(24px,3vw,32px)];
+  }
+  .post-body h3 {
+    @apply mt-8;
+  }
+  .post-body ol,
+  .post-body ul {
+    @apply grid gap-3 pl-6 marker:text-primary;
+  }
+  .post-body ol {
+    @apply list-decimal;
+  }
+  .post-body ul {
+    @apply list-disc;
+  }
+  .post-body a:not(.btn) {
+    @apply text-primary underline underline-offset-4;
+  }
+  .post-body .post-actions {
+    @apply mt-10 flex flex-wrap gap-3;
+  }
+  .post-body table {
+    @apply w-full border-collapse text-left text-base leading-[1.55];
+  }
+  .post-body th,
+  .post-body td {
+    @apply border-b border-border py-3 pr-4 align-top text-left;
+  }
+  .post-body td:first-child {
+    @apply font-semibold;
+  }
+  /* En el celular cada fila se apila, con el nombre de la columna */
+  @media (max-width: 40rem) {
+    .post-body table,
+    .post-body tbody,
+    .post-body tr,
+    .post-body td {
+      @apply block;
+    }
+    .post-body thead {
+      @apply sr-only;
+    }
+    .post-body tr {
+      @apply border-t-2 border-primary py-3;
+    }
+    .post-body td {
+      @apply border-0 py-1 pr-0;
+    }
+    .post-body td:not(:first-child)::before {
+      content: attr(data-label);
+      @apply block text-sm text-muted;
+    }
+  }
+  .post-body hr {
+    @apply mt-12 border-border;
+  }
+  .post-body hr + p {
+    @apply text-base text-muted;
   }
 }
 

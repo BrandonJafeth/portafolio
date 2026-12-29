@@ -18,6 +18,12 @@ stack:
   - "Cloudinary"
 hosting: "Cloudflare (dominio)"
 url: https://libreriafchagui.com/
+built:
+  - title: "Arquitectura"
+    items:
+      - "Sitio público con Astro y React."
+      - "Datos en Supabase e imágenes en Cloudinary."
+      - "Portal administrativo aparte para productos, categorías y contenido."
 cover: libreria-bazar-chagui/cover.webp
 coverAlt: "Página de inicio del sitio de Librería y Bazar Chaguí, en Hatillo"
 gallery:
@@ -32,9 +38,13 @@ gallery:
 metrics:
   - label: "Productos en el catálogo"
     value: "~719"
+todos:
+  - "Pruebas: qué se prueba y cómo"
+  - "Resultado para el negocio"
+  - "El problema que tenía la librería"
 ---
 
-## Qué construí
+## La solución
 
 - Sitio público con cerca de 719 productos, imágenes en Cloudinary y datos en Supabase.
 - Portal administrativo para productos, categorías y contenido.

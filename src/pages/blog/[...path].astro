@@ -1,0 +1,31 @@
+---
+import { blogCategories, type BlogCategory } from '@/lib/blog-schema';
+import { getPosts, type Post } from '@/lib/blog';
+import BlogListView from '@/views/BlogListView.astro';
+import BlogPostView from '@/views/BlogPostView.astro';
+
+// Un solo archivo para /blog, las categorías y los artículos: sin nada que mostrar, ninguna página existe
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  if (!posts.length) return [];
+  const categories = (Object.keys(blogCategories) as BlogCategory[]).filter((c) => posts.some((p) => p.data.category === c));
+  return [
+    { params: { path: undefined }, props: { posts, categories } },
+    ...categories.map((category) => ({
+      params: { path: category },
+      props: { posts: posts.filter((p) => p.data.category === category), categories, category },
+    })),
+    ...posts.map((post) => ({ params: { path: post.data.slug }, props: { post } })),
+  ];
+}
+
+interface Props {
+  posts?: Post[];
+  categories?: BlogCategory[];
+  category?: BlogCategory;
+  post?: Post;
+}
+const { posts, categories, category, post } = Astro.props;
+---
+
+{post ? <BlogPostView post={post} /> : <BlogListView posts={posts!} categories={categories!} category={category} />}
