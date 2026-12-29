@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import cloudflare from '@astrojs/cloudflare';
 import tailwindcss from '@tailwindcss/vite';
 import { alternatesFor } from './src/i18n/routes.ts';
+import { remarkBlog } from './src/lib/remark-blog.ts';
 
 const site = 'https://www.brandoncarrillo.dev';
 
@@ -16,6 +17,7 @@ export default defineConfig({
   // /api/contact compara Origin con Host por su cuenta
   security: { checkOrigin: false },
   build: { inlineStylesheets: 'always' },
+  markdown: { remarkPlugins: [remarkBlog] },
   i18n: {
     locales: ['es', 'en'],
     defaultLocale: 'es',

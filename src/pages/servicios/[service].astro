@@ -1,0 +1,11 @@
+---
+import { serviceDetails, type ServicePage } from '@/data/service-pages';
+import ServiceDetailView from '@/views/ServiceDetailView.astro';
+
+export function getStaticPaths() {
+  return serviceDetails.map((page) => ({ params: { service: page.path.split('/').pop()! }, props: { page } }));
+}
+const { page } = Astro.props as { page: ServicePage };
+---
+
+<ServiceDetailView page={page} />

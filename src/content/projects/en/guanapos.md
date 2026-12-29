@@ -17,6 +17,20 @@ stack:
   - "TypeScript"
   - "Encrypted SQLite (SQLCipher)"
   - "ESC/POS"
+built:
+  - title: "Architecture"
+    items:
+      - "The logic for money, permissions and inventory lives in Rust; the React interface only displays and requests data, so no important rule depends on the screen."
+      - "Encrypted local database: no server or connection needed."
+  - title: "Decisions"
+    items:
+      - "What changes between businesses is configuration, not code, so it can be reused."
+  - title: "Tests"
+    items:
+      - "Automated tests in Rust and TypeScript check, among other things, that the cash closing always balances."
+  - title: "What I learned"
+    items:
+      - "How to design a system where mistakes cost real money: validate everything in the backend, keep a double click from charging twice, migrate the database without losing data, and test it with the cashier at the counter, not only on my computer."
 cover: guanapos/cover.webp
 coverAlt: "GuanaPOS sales screen with products by department and the current ticket"
 gallery:
@@ -45,17 +59,13 @@ todos:
   - "Real photo of the printed receipt and the counter, with the client’s permission"
 ---
 
-<!-- Revisar inglés -->
-
 ## The problem
 
 The bookstore ran a desktop checkout system whose developer no longer supported it. If the computer failed, nobody could recover the data. The alternatives charged a monthly fee, and the owner wanted to pay once and get support when needed.
 
 ## The solution
 
-GuanaPOS is a desktop point of sale for small businesses in Costa Rica. It works without an internet connection and keeps everything in an encrypted local database. The logic for money, permissions and inventory lives in Rust; the React interface only displays and requests data, so no important rule depends on the screen.
-
-## What it does
+GuanaPOS is a desktop point of sale for small businesses in Costa Rica. It works without an internet connection and keeps everything in an encrypted local database.
 
 - Fast checkout with keyboard and barcode scanner: sales on hold, discounts that need the owner’s approval and split payments (cash, card, SINPE Móvil and bank transfer).
 - Cash control designed to prevent theft: blind counts at opening and closing, a drawer that only opens for allowed reasons and a Z report that separates sales from money received.
@@ -69,9 +79,3 @@ GuanaPOS is a desktop point of sale for small businesses in Costa Rica. It works
 
 - Replaced the previous system at the store’s checkout.
 - No monthly fee for the client: a one-time payment, with support only when needed.
-- Automated tests in Rust and TypeScript check, among other things, that the cash closing always balances.
-- Built to be reused: what changes between businesses is configuration, not code.
-
-## What I learned
-
-How to design a system where mistakes cost real money: validate everything in the backend, keep a double click from charging twice, migrate the database without losing data, and test it with the cashier at the counter, not only on my computer.

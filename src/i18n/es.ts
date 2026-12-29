@@ -6,6 +6,7 @@ export const es = {
     services: 'Servicios',
     experience: 'Experiencia',
     contact: 'Contacto',
+    blog: 'Blog',
     cta: 'Escríbeme',
     open: 'Abrir menú',
     close: 'Cerrar menú',
@@ -54,7 +55,7 @@ export const es = {
   },
   home: {
     seo: {
-      title: 'Brandon Carrillo | Desarrollador full stack en Costa Rica',
+      title: 'Páginas web y sistemas para negocios en Costa Rica | Brandon Carrillo',
       description:
         'Diseño páginas web y sistemas a la medida para negocios. Trabajo desde Nicoya, Guanacaste, para todo Costa Rica. Proyectos reales, precios y reseñas.',
     },
@@ -99,6 +100,7 @@ export const es = {
         ['Automatizaciones', 'Lo que hoy copias a mano pasa solo de un lado a otro.'],
         ['Mantenimiento', 'Cambios, contenido nuevo y soporte mensual después de publicar.'],
       ],
+      posLink: 'Punto de venta sin internet',
     },
     reviews: {
       title: 'Lo que dicen los clientes',
@@ -158,6 +160,7 @@ export const es = {
       phases: 'Cuánto tomó cada fase',
       visit: 'Ver sitio',
       code: 'Código',
+      built: 'Cómo está hecho',
       next: 'Siguiente proyecto',
       ctaTitle: '¿Necesitas algo parecido?',
       review: 'Reseña del cliente',
@@ -327,7 +330,7 @@ export const es = {
       /** Sin respuesta (null) = pendiente de Brandon; solo se ve en desarrollo */
       items: [
         ['¿Trabajas con negocios fuera de Guanacaste?', 'Sí. Trabajo remoto con negocios de todo Costa Rica.'],
-        ['¿Cuánto cuesta una página web en Costa Rica?', 'Una landing page cuesta desde ₡75 000. Un sitio completo, desde ₡250 000, y una tienda en línea, desde ₡450 000. El dominio lo pagas tú aparte.'],
+        ['¿Cuánto cuesta una página web en Costa Rica?', 'Una landing page cuesta desde ₡50 000. Un sitio completo, desde ₡250 000, y una tienda en línea, desde ₡450 000. El dominio lo pagas tú aparte.'],
         ['¿El dominio y el sitio quedan a mi nombre?', 'Sí, los dos quedan a tu nombre. El costo del dominio corre por tu cuenta.'],
         ['¿Puedo actualizar el contenido yo mismo?', 'Sí. Al publicar te enseño a usarlo.'],
         ['¿Cuánto tarda un sitio?', 'Depende de la web que quieras y de sus requerimientos. En la propuesta te doy los tiempos por escrito.'],
@@ -337,7 +340,7 @@ export const es = {
   },
   experience: {
     seo: {
-      title: 'Experiencia y CV | Brandon Carrillo',
+      title: 'Brandon Carrillo | Desarrollador full stack y datos',
       description:
         'Desarrollador full stack y analista programador .NET en Costa Rica: C#, SQL Server, Oracle PL/SQL, React y TypeScript. Trayectoria, educación y CV.',
     },
@@ -350,13 +353,21 @@ export const es = {
       {
         date: 'Ene 2024 — hoy',
         role: 'Desarrollador full stack freelance',
-        place: 'One Out Solutions · Guanacaste',
+        place: 'Por cuenta propia · Guanacaste',
         points: [
           'GuanaPOS, punto de venta de escritorio en uso diario en una librería: ventas, inventario, apartados y cierre de caja, con Rust y React.',
           'Sitio y panel de una librería con más de 700 productos, en producción y con mejoras continuas.',
           'Registro de ventas y tiquetes que reemplazó un proceso manual en Excel.',
           'Base de datos del sistema administrativo de una constructora en SQL Server: modelo en 3FN, procedimientos, vistas y triggers en T-SQL.',
         ] as string[],
+      },
+      {
+        // TODO: falta la fecha de salida (la da Brandon)
+        date: 'Ingreso: ene 2024',
+        role: 'Desarrollador full stack freelance',
+        place: 'One Out Solutions · Guanacaste',
+        points: ['Roca Business y EM y Asociados, en equipo de dos desarrolladores.'] as string[],
+        todo: 'Fecha de salida de One Out Solutions',
       },
       {
         date: 'Jul — Nov 2025',

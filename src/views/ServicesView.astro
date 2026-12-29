@@ -1,12 +1,13 @@
 ---
 import Demo from '@/components/Demo.astro';
+import Faq from '@/components/Faq.astro';
 import Icon from '@/components/Icon.astro';
 import Prices from '@/components/Prices.astro';
 import Quote from '@/components/Quote.astro';
 import ReviewList from '@/components/ReviewList.astro';
 import Shot from '@/components/Shot.astro';
 import Todo from '@/components/Todo.astro';
-import { getProjectPath, t, type Lang } from '@/i18n';
+import { getProjectPath, servicePages, t, type Lang } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getProjects } from '@/lib/projects';
 import { servicesSchema } from '@/lib/schema';
@@ -25,6 +26,18 @@ const panels: Record<string, string> = {
   'roca-business': 'roca-business/panel-propiedades.webp',
 };
 const shotOf = (service: number, slug: string) => (service === 1 && panels[slug]) || covers.get(slug)!;
+// Anclas y páginas por servicio, en el orden de `services.list`
+const anchors = ['sitios-web', 'sistemas', 'automatizaciones', 'mantenimiento'];
+const details =
+  lang === 'es'
+    ? [
+        [['Más sobre páginas web', servicePages.web]],
+        [
+          ['Más sobre sistemas a la medida', servicePages.systems],
+          ['Punto de venta sin internet', servicePages.pos],
+        ],
+      ]
+    : [];
 const answered = faq.items.filter(([, answer]) => answer);
 const pending = faq.items.filter(([, answer]) => !answer).map(([question]) => question);
 ---
@@ -41,13 +54,23 @@ const pending = faq.items.filter(([, answer]) => !answer).map(([question]) => qu
         // Sin ejemplos publicados, el servicio se explica con su demostración
         const demo = i === 2 ? 'auto' : i === 3 ? 'care' : undefined;
         return (
-        <section class="border-t border-border py-12 md:py-20">
+        <section id={anchors[i]} class="border-t border-border py-12 md:py-20">
           <div class="grid gap-x-6 gap-y-4 md:grid-cols-12">
             <h2 class:list={['text-[clamp(36px,4.6vw,68px)] md:col-span-6', demo && 'md:self-end']}>{title}</h2>
             {demo && <Demo kind={demo} lang={lang} class="h-64 max-md:order-3 max-md:mt-3 md:col-span-6 md:row-span-2 md:h-96" />}
             <div class:list={['md:col-span-6', !demo && 'md:pt-2']}>
               <p class="max-w-[44ch] text-lg md:text-xl md:leading-[1.5]">{text}</p>
               {includes && <p class="mt-3 max-w-[52ch] leading-[1.6] text-muted">{includes}</p>}
+              {details[i] && (
+                <p class="mt-4 flex flex-wrap gap-x-8">
+                  {details[i].map(([label, href]) => (
+                    <a class="link-arrow" href={href}>
+                      {label}
+                      <Icon name="arrow" class="arrow" />
+                    </a>
+                  ))}
+                </p>
+              )}
             </div>
           </div>
           {examples.length > 0 && (
@@ -105,17 +128,7 @@ const pending = faq.items.filter(([, answer]) => !answer).map(([question]) => qu
   <section class="wrap grid gap-x-6 gap-y-4 pb-20 md:grid-cols-12 md:pb-32">
     <h2 class="md:col-span-5">{faq.title}</h2>
     <div class="md:col-span-7">
-      {
-        answered.map(([question, answer]) => (
-          <details open={answered.length === 1} class="group/faq">
-            <summary class="flex min-h-14 list-none items-center justify-between gap-6 py-2 text-lg font-semibold hover:text-primary md:text-xl [&::-webkit-details-marker]:hidden">
-              {question}
-              <Icon name="plus" class="shrink-0 transition-transform group-open/faq:rotate-45" />
-            </summary>
-            <p class="max-w-[48ch] pb-6 text-lg text-muted">{answer}</p>
-          </details>
-        ))
-      }
+      <Faq items={answered} />
       <Todo lang={lang} items={pending} />
     </div>
   </section>

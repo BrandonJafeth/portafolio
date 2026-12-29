@@ -12,7 +12,7 @@ import Todo from '@/components/Todo.astro';
 import { site } from '@/data/site';
 import { getProjectPath, t, type Lang } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { typeLabel, type Project } from '@/lib/projects';
+import { joinDots, typeLabel, type Project } from '@/lib/projects';
 import { projectSchema } from '@/lib/schema';
 import { getShot, ratio } from '@/lib/shots';
 
@@ -39,10 +39,7 @@ if (rows.length && wide.length === 3) rows.push(wide.splice(0));
 if (wide.length % 2) rows.push(wide.splice(0, 1));
 while (wide.length) rows.push(wide.splice(0, 2));
 const heading = 'text-[24px] tracking-[-0.03em] md:text-[28px]';
-const links = [
-  { label: caseUi.visit, href: data.url },
-  { label: caseUi.code, href: data.repo },
-].filter((link) => link.href);
+const links = [{ label: caseUi.visit, href: data.url }].filter((link) => link.href);
 ---
 
 <BaseLayout
@@ -139,6 +136,47 @@ const links = [
         </section>
       )
     }
+
+    <section class="wrap mt-16 grid gap-x-6 gap-y-8 border-t border-border pt-12 md:mt-24 md:grid-cols-12 md:pt-16" id="como-esta-hecho">
+      <h2 class="text-[28px] tracking-[-0.03em] md:col-span-4 md:text-[34px]">{caseUi.built}</h2>
+      <div class="md:col-span-8">
+        <dl class="grid gap-x-6 gap-y-6 leading-[1.5] sm:grid-cols-2">
+          <div>
+            <dt class="text-sm text-muted">{caseUi.stack}</dt>
+            <dd class="mt-1 font-semibold">{joinDots(data.stack)}</dd>
+          </div>
+          {
+            data.hosting && (
+              <div>
+                <dt class="text-sm text-muted">{caseUi.hosting}</dt>
+                <dd class="mt-1 font-semibold">{data.hosting}</dd>
+              </div>
+            )
+          }
+        </dl>
+        {
+          data.built.map(({ title, items }) => (
+            <div class="mt-10">
+              <h3>{title}</h3>
+              <ul class="mt-3 grid max-w-[62ch] list-disc gap-2 pl-5 text-lg leading-[1.55] text-muted marker:text-primary">
+                {items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+        {
+          data.repo && (
+            <a class="link-arrow mt-8" href={data.repo} target="_blank" rel="noopener">
+              {caseUi.code}
+              <Icon name="external" size={16} />
+              <span class="sr-only">{common.newTab}</span>
+            </a>
+          )
+        }
+      </div>
+    </section>
 
     <div class="wrap mt-16 md:mt-24">
       <div class="flex flex-wrap items-center gap-x-8 gap-y-1">

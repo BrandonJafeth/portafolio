@@ -9,7 +9,8 @@ Astro 5, Tailwind CSS v4 y TypeScript. Sitio estático en español (`/`) e ingl�
 npm install
 npm run dev      # desarrollo; aquí se ven los datos pendientes ("Pendiente: …")
 npm run check    # tipos
-npm test         # enlaces de WhatsApp, longitudes de SEO, portadas, pares ES/EN y formulario
+npm run lint     # ESLint
+npm test         # WhatsApp, SEO, portadas, pares ES/EN, borradores, servicios y formulario
 npm run build    # genera dist/
 npm run preview  # el sitio compilado, corriendo como en Cloudflare
 ```
@@ -21,12 +22,23 @@ npm run preview  # el sitio compilado, corriendo como en Cloudflare
 | Contacto, redes, disponibilidad, CV, mensajes de WhatsApp | `src/data/site.ts` |
 | Textos de la interfaz | `src/i18n/es.ts` y `src/i18n/en.ts` |
 | Casos de estudio | `src/content/projects/{es,en}/<slug>.md` |
+| Páginas de servicio (solo español) | `src/data/service-pages.ts` |
+| Precios | `src/data/prices.ts` |
+| Artículos del blog (solo español) | `src/content/blog/<slug>.md` |
 | Capturas | `src/assets/projects/<slug>/` |
 | Reseñas | `src/data/reviews.json` (texto tal cual está en Google) |
 | Colores y tipografía | `src/styles/global.css` |
 | Rutas en cada idioma | `src/i18n/routes.ts` |
 
 Para agregar un proyecto: crear el `.md` en los dos idiomas con el mismo nombre de archivo y poner la portada (16:10) en `src/assets/projects/<slug>/cover.webp`. `hidden: true` lo saca del sitio sin borrarlo.
+
+## Blog
+
+Cada artículo es un `.md` con `title`, `description`, `slug` (igual al nombre del archivo), `category` (`negocios` o `desarrollo`), `date` y `draft`; opcionales `seoTitle`, `updated`, `order` y `related`. Un campo que falta o mal escrito detiene la compilación.
+
+- `draft: true` se ve con `npm run dev` y no existe en producción. Para publicar: `draft: false` y subir a `master`.
+- «Blog» aparece en el menú y el pie cuando hay al menos un artículo publicado.
+- Los enlaces que van solos en su párrafo, justo antes de la última línea `---`, salen como botones.
 
 ## Variables de entorno
 

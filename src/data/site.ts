@@ -40,6 +40,18 @@ export const site = {
         es: 'Hola Brandon, quiero información sobre un sitio web o sistema para mi negocio.',
         en: 'Hi Brandon, I would like information about a website or system for my business.',
       },
+      web: {
+        es: 'Hola Brandon, quiero una página web para mi negocio.',
+        en: 'Hi Brandon, I would like a website for my business.',
+      },
+      systems: {
+        es: 'Hola Brandon, quiero un sistema a la medida para mi negocio.',
+        en: 'Hi Brandon, I would like a custom system for my business.',
+      },
+      pos: {
+        es: 'Hola Brandon, quiero información sobre el punto de venta GuanaPOS.',
+        en: 'Hi Brandon, I would like information about the GuanaPOS point of sale.',
+      },
       case: {
         es: 'Hola Brandon, vi el proyecto {title} y quiero algo parecido.',
         en: 'Hi Brandon, I saw the {title} project and I need something similar.',

@@ -48,11 +48,12 @@ const cvs = [lang, otherLang(lang)].flatMap((l) => (site.cv[l] ? [{ href: site.c
     <h2 class="sr-only">{text.timelineTitle}</h2>
     <ol class="grid gap-y-16 md:gap-y-24">
       {
-        text.timeline.map(({ date, role, place, points }, i) => (
-          <li class={['', 'md:ml-[16.6%]', 'md:ml-[33.3%]', ''][i]}>
+        text.timeline.map(({ date, role, place, points, ...entry }, i) => (
+          <li class={['', 'md:ml-[16.6%]', 'md:ml-[33.3%]', 'md:ml-[16.6%]', ''][i]}>
             <p class="font-mono text-sm text-primary">{date}</p>
             <h3 class="mt-2 max-w-[18ch] text-[clamp(30px,4.6vw,68px)] leading-[1.02] tracking-[-0.045em]">{role}</h3>
             <p class="mt-3 text-lg font-semibold">{place}</p>
+            {'todo' in entry && <Todo lang={lang} items={entry.todo as string} />}
             {points.length > 0 && (
               <ul class="mt-4 grid max-w-[58ch] list-disc gap-2 pl-5 text-lg leading-[1.5] text-muted marker:text-primary">
                 {points.map((point) => <li>{point}</li>)}

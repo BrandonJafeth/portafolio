@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+
+/** Preguntas que se abren y cierran sin JavaScript. */
+interface Props {
+  items: (readonly [string, string | null])[];
+}
+const { items } = Astro.props;
+---
+
+{
+  items.map(([question, answer]) => (
+    <details open={items.length === 1} class="group/faq">
+      <summary class="flex min-h-14 list-none items-center justify-between gap-6 py-2 text-lg font-semibold hover:text-primary md:text-xl [&::-webkit-details-marker]:hidden">
+        {question}
+        <Icon name="plus" class="shrink-0 transition-transform group-open/faq:rotate-45" />
+      </summary>
+      <p class="max-w-[48ch] pb-6 text-lg text-muted">{answer}</p>
+    </details>
+  ))
+}

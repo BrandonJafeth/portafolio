@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 import Status from './Status.astro';
 import { t, type Lang } from '@/i18n';
-import { joinDots, type Project } from '@/lib/projects';
+import type { Project } from '@/lib/projects';
 
 /** Ficha del caso en una franja horizontal */
 interface Props {
@@ -16,8 +16,6 @@ const rows = [
   [caseUi.role, data.role],
   [caseUi.client, [data.client, data.via && caseUi.via(data.via)].filter(Boolean).join(', ')],
   [caseUi.team, data.team],
-  [caseUi.stack, joinDots(data.stack)],
-  [caseUi.hosting, data.hosting],
 ].filter(([, value]) => value);
 ---
 

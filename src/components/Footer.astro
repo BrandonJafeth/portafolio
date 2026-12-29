@@ -2,14 +2,16 @@
 import Icon from './Icon.astro';
 import StatusLine from './StatusLine.astro';
 import { site } from '@/data/site';
-import { getPath, t, type Lang } from '@/i18n';
+import { blogPath, getPath, t, type Lang } from '@/i18n';
+import { getPublishedPosts } from '@/lib/blog';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const { nav, footer, common } = t(lang);
-const internal = (['projects', 'services', 'experience', 'contact'] as const).map((key) => [nav[key], getPath(key, lang)]);
+const internal: [string, string][] = (['projects', 'services', 'experience', 'contact'] as const).map((key) => [nav[key], getPath(key, lang)]);
+if (lang === 'es' && (await getPublishedPosts()).length) internal.splice(3, 0, [nav.blog, blogPath]);
 const external = [
   ...(site.dataPortfolio.live ? [[footer.data, site.dataPortfolio.url]] : []),
   ['GitHub', site.links.github],
