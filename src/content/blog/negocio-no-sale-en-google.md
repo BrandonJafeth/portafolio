@@ -7,7 +7,7 @@ category: negocios
 date: 2026-12-29
 order: 1
 related: [cuanto-cuesta-pagina-web-costa-rica, cuando-pagar-google-ads, google-rechazo-video-verificacion]
-draft: true
+draft: false
 ---
 
 Sábado, siete de la noche. Una familia que anda paseando por Guanacaste busca en el celular dónde comer. Google les muestra tres lugares con fotos, horario y reseñas. Tu soda queda a dos cuadras y está abierta, pero no salió.

@@ -7,7 +7,7 @@ category: negocios
 date: 2026-12-29
 order: 2
 related: [negocio-no-sale-en-google]
-draft: true
+draft: false
 ---
 
 En diciembre puse ₡3.000 en un anuncio mío. Me escribieron dos personas y una me contrató.

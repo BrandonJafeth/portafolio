@@ -7,7 +7,7 @@ category: desarrollo
 date: 2026-12-29
 order: 3
 related: [respaldo-datos-negocio]
-draft: true
+draft: false
 ---
 
 GuanaPOS es un punto de venta para Windows. Una librería lo usa todos los días para vender, llevar el inventario y cerrar caja, con internet o sin él.
